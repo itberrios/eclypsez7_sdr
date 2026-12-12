@@ -1,3 +1,13 @@
+"""
+    This is a special script to model a Polyphase Channelizer for FM Radio for the Eclpyse Z7 Zmod SDR module
+
+    Main Workflow:
+        - Downconvert 2nd Nyquist zone aliased FM Radio band (14.88 - 34.88 MHz) to Baseband (i.e. Complex Mix with 24.98 MHz)
+        - Fractional FIR Decimation 5/24 (122.88 Msps --> 25.6 Msps) ==> COE GENERATED
+        - Polyphase Filter Bank 128 channels (14 pad channels on each side) 200 kHz per channel ==> COE GENERATED
+
+"""
+
 import numpy as np
 import scipy.signal as signal
 import matplotlib.pyplot as plt
@@ -136,6 +146,7 @@ def compute_sinad_thd(audio_sig, fs_audio, f_tone=1000.0, n_harmonics=5):
 # 2. Filter Design, Quantization, and .coe Generation
 # ==============================================================================
 # --- A. 5/24 Rational Resampler LPF (Designed at fs_int = 614.4 MHz) ---
+# Nyquist is 12.8, these pass/stop bands make a nice filter shape that still rejects energy in the stopband
 f_pass_resamp = 10.2e6
 f_stop_resamp = 15.4e6
 trans_width_resamp = (f_stop_resamp - f_pass_resamp) / (fs_int / 2)

@@ -93,57 +93,63 @@ def plot_filter_response(h_float: np.ndarray, h_quant_norm: np.ndarray, meta: di
 
     mag_float_db = 20.0 * np.log10(np.maximum(np.abs(H_float), 1e-12))
     mag_quant_db = 20.0 * np.log10(np.maximum(np.abs(H_quant), 1e-12))
-    freqs_khz = freqs_hz / 1e3
+    freqs_mhz = freqs_hz / 1e6
 
-    f_pass_khz = meta["f_pass"] / 1e3
-    f_nyq_out_khz = meta["f_nyq_out"] / 1e3
+    f_pass_mhz = meta["f_pass"] / 1e6
+    f_nyq_out_mhz = meta["f_nyq_out"] / 1e6
+    f_stop_mhz = meta.get("f_stop", 2.0 * meta["f_nyq_out"] - meta["f_pass"]) / 1e6
 
-    fig, axes = plt.subplots(3, 1, figsize=(11, 10), constrained_layout=True)
+    # Compute worst-case folded aliasing into [0, f_nyq_out] across all M Nyquist zones
+    base_mask = freqs_hz <= meta["f_nyq_out"]
+    f_base_hz = freqs_hz[base_mask]
+    folded_alias_db = np.full_like(f_base_hz, -150.0)
+    fs_out = meta["fs_out"]
+    M = int(meta["decimation_factor"])
+
+    for k in range(1, (M // 2) + 2):
+        for f_alias in (k * fs_out - f_base_hz, k * fs_out + f_base_hz):
+            valid = (f_alias >= meta["f_nyq_out"]) & (f_alias <= meta["f_nyq_in"])
+            if np.any(valid):
+                aliased_mag = np.interp(f_alias[valid], freqs_hz, mag_quant_db)
+                folded_alias_db[valid] = np.maximum(folded_alias_db[valid], aliased_mag)
+
+    fig, axes = plt.subplots(2, 1, figsize=(11, 10), constrained_layout=True)
     fig.suptitle(
-        f"Polyphase FIR Decimator (M = {meta['decimation_factor']}, "
+        f"Polyphase FIR Decimator (M = {M}, "
         f"{meta['num_taps']} Taps, {meta['coef_bits']}-bit)\n"
-        f"{meta['fs_hz']/1e3:.1f} kSPS -> {meta['fs_out']/1e3:.1f} kSPS "
-        f"(Passband = {f_pass_khz:.1f} kHz, Nyquist = {f_nyq_out_khz:.1f} kHz)",
+        f"{meta['fs_hz']/1e6:.2f} MSPS -> {fs_out/1e6:.2f} MSPS "
+        f"(Passband = {f_pass_mhz:.2f} MHz, Nyquist = {f_nyq_out_mhz:.2f} MHz)",
         fontsize=12.5,
         fontweight="bold",
     )
 
     ax1 = axes[0]
-    ax1.plot(freqs_khz, mag_float_db, label="Float64", linewidth=1.5, color="#1f77b4")
-    ax1.plot(freqs_khz, mag_quant_db, label=f"Quantized ({meta['coef_bits']}-bit)", linestyle="--", color="#ff7f0e")
-    ax1.axvline(f_nyq_out_khz, color="red", linestyle=":", label=f"Output Nyquist ({f_nyq_out_khz:.1f} kHz)")
-    ax1.set_xlim(0, meta["f_nyq_in"] / 1e3)
+    ax1.plot(freqs_mhz, mag_float_db, label="Float64", linewidth=1.4, color="#1f77b4")
+    ax1.plot(freqs_mhz, mag_quant_db, label=f"Quantized ({meta['coef_bits']}-bit)", linestyle="--", linewidth=1.4, color="#ff7f0e")
+    ax1.plot(f_base_hz / 1e6, folded_alias_db, label="Worst-Case Folded Alias", color="crimson", linestyle="-.", linewidth=1.4)
+    ax1.axvspan(f_pass_mhz, f_stop_mhz, color="orange", alpha=0.15, label="Transition Band")
+    ax1.axvline(f_pass_mhz, color="green", linestyle="--", linewidth=1.2, label=f"Passband Edge ({f_pass_mhz:.2f} MHz)")
+    ax1.axvline(f_stop_mhz, color="red", linestyle="--", linewidth=1.2, label=f"Stopband Edge ({f_stop_mhz:.2f} MHz)")
+    ax1.axvline(f_nyq_out_mhz, color="black", linestyle=":", label=f"Output Nyquist ({f_nyq_out_mhz:.2f} MHz)")
+    ax1.set_xlim(0, meta["f_nyq_in"] / 1e6)
     ax1.set_ylim(-130, 5)
-    ax1.set_xlabel("Frequency (kHz)")
+    ax1.set_xlabel("Frequency (MHz)")
     ax1.set_ylabel("Magnitude (dB)")
     ax1.grid(True, which="both", alpha=0.4)
-    ax1.legend(loc="upper right")
+    ax1.legend(loc="upper right", fontsize=8.5, ncol=2)
 
     ax2 = axes[1]
-    ax2.plot(freqs_khz, mag_float_db, label="Float64", linewidth=1.5, color="#1f77b4")
-    ax2.plot(freqs_khz, mag_quant_db, label=f"Quantized ({meta['coef_bits']}-bit)", linestyle="--", color="#ff7f0e")
-    ax2.axvline(f_pass_khz, color="green", linestyle="--", label=f"Passband ({f_pass_khz:.1f} kHz)")
-    ax2.axvline(f_nyq_out_khz, color="red", linestyle=":", label=f"Output Nyquist ({f_nyq_out_khz:.1f} kHz)")
-    ax2.axvspan(f_nyq_out_khz, 2 * f_nyq_out_khz - f_pass_khz, color="red", alpha=0.1, label="First Alias Zone")
-    ax2.set_xlim(0, min(4.0 * f_nyq_out_khz, meta["f_nyq_in"] / 1e3))
-    ax2.set_ylim(-120, 5)
-    ax2.set_xlabel("Frequency (kHz)")
+    pass_mask = freqs_mhz <= f_pass_mhz
+    ax2.plot(freqs_mhz[pass_mask], mag_float_db[pass_mask], label="Float64", linewidth=1.5, color="#1f77b4")
+    ax2.plot(freqs_mhz[pass_mask], mag_quant_db[pass_mask], label=f"Quantized ({meta['coef_bits']}-bit)", linestyle="--", color="#ff7f0e")
+    max_ripple = np.max(np.abs(mag_quant_db[pass_mask]))
+    ax2.set_title(f"In-Band Passband Ripple (Peak Deviation: +/- {max_ripple:.4f} dB)")
+    ax2.set_xlim(0, f_pass_mhz)
+    ax2.set_ylim(-max(0.05, max_ripple * 2.0), max(0.05, max_ripple * 2.0))
+    ax2.set_xlabel("Frequency (MHz)")
     ax2.set_ylabel("Magnitude (dB)")
     ax2.grid(True, which="both", alpha=0.4)
     ax2.legend(loc="upper right")
-
-    ax3 = axes[2]
-    pass_mask = freqs_khz <= f_pass_khz
-    ax3.plot(freqs_khz[pass_mask], mag_float_db[pass_mask], label="Float64", linewidth=1.5, color="#1f77b4")
-    ax3.plot(freqs_khz[pass_mask], mag_quant_db[pass_mask], label=f"Quantized ({meta['coef_bits']}-bit)", linestyle="--", color="#ff7f0e")
-    max_ripple = np.max(np.abs(mag_quant_db[pass_mask]))
-    ax3.set_title(f"In-Band Passband Ripple (Peak Deviation: +/- {max_ripple:.4f} dB)")
-    ax3.set_xlim(0, f_pass_khz)
-    ax3.set_ylim(-max(0.05, max_ripple * 2.0), max(0.05, max_ripple * 2.0))
-    ax3.set_xlabel("Frequency (kHz)")
-    ax3.set_ylabel("Magnitude (dB)")
-    ax3.grid(True, which="both", alpha=0.4)
-    ax3.legend(loc="upper right")
 
     plt.show()
 
@@ -152,13 +158,13 @@ if __name__ == "__main__":
     # =========================================================================
     # HARDCODED CONFIGURATION PARAMETERS (Single-Stage 384k -> 48k Audio LPF)
     # =========================================================================
-    FS_HZ             = 384e3   # Input sample rate in Hz (from phase differentiator)
-    DECIMATION_FACTOR = 8       # Decimation factor M (384 kSPS / 8 = 48 kSPS)
-    TAPS_PER_PHASE    = 24      # Taps per polyphase branch (Total taps = M * 24 - 1 = 191)
-    COEF_BITS         = 18      # Coefficient quantization bit width (18-bit for DSP48E1)
-    PASSBAND_RATIO    = 0.625   # Usable passband fraction of output Nyquist (e.g. 0.625 * 24 kHz = 15 kHz)
-    STOPBAND_ATTEN_DB = 90.0    # Target Kaiser window stopband attenuation in dB
-    OUTPUT_FILE       = Path(f"fir_audio_decim_{DECIMATION_FACTOR}x_{COEF_BITS}b.coe")
+    FS_HZ             = 122.88e6   # Input sample rate in Hz (from phase differentiator)
+    DECIMATION_FACTOR = 4         # Decimation factor M (e.g. 384 kSPS / 8 = 48 kSPS)
+    TAPS_PER_PHASE    = 24        # Taps per polyphase branch (Total taps = DECIMATION_FACTOR * TAPS_PER_PHASE - 1)
+    COEF_BITS         = 18        # Coefficient quantization bit width (18-bit for DSP48E1)
+    PASSBAND_RATIO    = 0.8       # Usable passband fraction of output Nyquist (e.g. 0.625 * 24 kHz = 15 kHz)
+    STOPBAND_ATTEN_DB = 90.0      # Target Kaiser window stopband attenuation in dB
+    OUTPUT_FILE       = Path(f"fir_decim_{DECIMATION_FACTOR}x_{COEF_BITS}b.coe")
     # =========================================================================
 
     h_flt, h_q_int, h_q_norm, info = design_decimation_fir(

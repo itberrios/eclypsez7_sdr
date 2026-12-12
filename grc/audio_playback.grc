@@ -69,7 +69,7 @@ blocks:
     alias: ''
     begin_tag: pmt.PMT_NIL
     comment: ''
-    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/scripts/data_capture/data_records/sdr_ch1_audio_48k_s32_20261121_202811.bin
+    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/scripts/data_capture/data_records/sdr_ch2_audio_48k_f32_20261205_101732/bin115_100.5MHz.bin
     length: '0'
     maxoutbuf: '0'
     minoutbuf: '0'
@@ -120,7 +120,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [376, 212.0]
+    coordinate: [400, 196.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_x_0

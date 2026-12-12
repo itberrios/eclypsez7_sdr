@@ -247,8 +247,8 @@ if __name__ == "__main__":
     # HARDCODED CONFIGURATION PARAMETERS
     # =========================================================================
     FS_IN_HZ        = 122.88e6  # ADC input sample rate in Hz
-    R_CIC           = 160       # Programmable CIC decimation factor (122.88M / 160 = 768 kSPS)
-    N_STAGES        = 5         # Number of CIC stages (N)
+    R_CIC           = 4         # Programmable CIC decimation factor (122.88M / 160 = 768 kSPS)
+    N_STAGES        = 3         # Number of CIC stages (N)
     DIFF_DELAY      = 1         # CIC differential delay (D = 1 or 2)
     M_FIR           = 2         # CIC-comp FIR decimation factor (768k / 2 = 384 kSPS)
     NUM_TAPS        = 63        # Number of FIR taps (odd Type-I symmetric)
