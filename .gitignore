@@ -105,7 +105,7 @@ ide_fws/
 
 # --- Hardware / Platform Related ---
 # Ignore the expanded platform folders (regenerated from XSA)
-*.xsa
+# *.xsa
 # If you prefer to version control the hardware definition (.xsa), 
 # uncomment the line below to ensure it is not tracked:
 # !*.xsa

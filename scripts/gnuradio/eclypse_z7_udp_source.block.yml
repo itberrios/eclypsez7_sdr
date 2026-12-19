@@ -1,0 +1,75 @@
+id: eclypse_z7_udp_source
+label: Eclypse Z7 UDP Source
+category: '[Eclypse Z7]'
+
+parameters:
+  - id: board_ip
+    label: Board IP
+    dtype: string
+    default: '"192.168.1.100"'
+  - id: ctrl_port
+    label: Control UDP Port
+    dtype: int
+    default: 5002
+  - id: data_port
+    label: Data UDP Port
+    dtype: int
+    default: 5001
+  - id: channel_mode
+    label: Channel Mode
+    dtype: enum
+    options: [ch1, ch2, both]
+    option_labels: ['Ch1 Only', 'Ch2 Only', 'Both (Ch1 & Ch2)']
+    default: ch1
+  - id: freq
+    label: Center Freq (Hz)
+    dtype: real
+    default: 95.9e6
+  - id: cic_decim
+    label: CIC Decimation
+    dtype: int
+    default: 16
+  - id: digital_gain
+    label: Digital Gain
+    dtype: real
+    default: 1.0
+  - id: auto_conjugate
+    label: Auto-Conjugate Even Zones
+    dtype: bool
+    default: 'True'
+  - id: payload_big_endian
+    label: Payload Big-Endian (>f4)
+    dtype: bool
+    default: 'False'
+  - id: enable_ctrl
+    label: Enable UDP Control
+    dtype: bool
+    default: 'False'
+
+outputs:
+  - label: out
+    domain: stream
+    dtype: complex
+    multiplicity: ${ 2 if channel_mode == 'both' else 1 }
+
+templates:
+  imports: import eclypse_z7_udp
+  make: >-
+    eclypse_z7_udp.udp_source(
+        board_ip=${board_ip},
+        ctrl_port=${ctrl_port},
+        data_port=${data_port},
+        channel_mode='${channel_mode}',
+        freq=${freq},
+        cic_decim=${cic_decim},
+        digital_gain=${digital_gain},
+        auto_conjugate=${auto_conjugate},
+        payload_big_endian=${payload_big_endian},
+        enable_ctrl=${enable_ctrl},
+    )
+  callbacks:
+    - set_freq(${freq})
+    - set_cic_decim(${cic_decim})
+    - set_digital_gain(${digital_gain})
+
+file_format: 1

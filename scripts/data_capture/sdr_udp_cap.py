@@ -10,7 +10,7 @@ import numpy as np
 # ==============================================================================
 
 # 1440 - Nominal Fixed max UDP payload size (bytes), 1040 - adjust sz for spectrum output byte alignment
-MAX_UDP_BUFFER_SZ  = 1040 # 1440       # Fixed max UDP payload size (bytes)
+MAX_UDP_BUFFER_SZ  = 1440       # Fixed max UDP payload size (bytes)
 DATA_OFFSET        = 16         # Header size: pkt_id (4) + sync (4) + timestamp (8)
 DATAWIDTH          = 32         # Bits per channel sample: 16, 32, or 64
 NUM_SDR_CHANNELS   = 2          # Parallel channels packed per beat (Ch1, Ch2)

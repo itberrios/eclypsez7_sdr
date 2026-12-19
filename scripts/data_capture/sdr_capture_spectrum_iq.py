@@ -35,8 +35,13 @@ def get_mode_layout(mode: str, start_bin: int):
         bins = sorted((68 + i) % 128 for i in range(120))
         return bins, 3, 1, 1440
     if mode == "opt3a":
-        bins = sorted((start_bin + i) % 128 for i in range(64))
-        return bins, 2, 2, 1024
+        # bins = sorted((start_bin + i) % 128 for i in range(64))
+        # return bins, 2, 2, 1024
+
+        # 60 passband bins
+        bins = sorted((start_bin + i) % 128 for i in range(60))
+        return bins, 3, 2, 1440
+
     return list(range(128)), 1, 2, 1024
 
 

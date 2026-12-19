@@ -136,6 +136,21 @@ blocks:
     coordinate: [1336, 284.0]
     rotation: 0
     state: enabled
+- name: blocks_conjugate_cc_0
+  id: blocks_conjugate_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [344, 368.0]
+    rotation: 0
+    state: enabled
 - name: blocks_file_source_0
   id: blocks_file_source
   parameters:
@@ -143,7 +158,7 @@ blocks:
     alias: ''
     begin_tag: pmt.PMT_NIL
     comment: ''
-    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/sdr_ch2_iq_20261108_211354.bin
+    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/sdr_ch2_iq_20261213_115109.bin
     length: '0'
     maxoutbuf: '0'
     minoutbuf: '0'
@@ -581,10 +596,11 @@ blocks:
 connections:
 - [analog_wfm_rcv_0, '0', blocks_multiply_const_vxx_0, '0']
 - [analog_wfm_rcv_0, '0', qtgui_freq_sink_x_1_0, '0']
+- [blocks_conjugate_cc_0, '0', freq_xlating_fir_filter_xxx_0, '0']
+- [blocks_conjugate_cc_0, '0', qtgui_freq_sink_x_0, '0']
 - [blocks_file_source_0, '0', blocks_throttle2_0, '0']
 - [blocks_multiply_const_vxx_0, '0', rational_resampler_xxx_0, '0']
-- [blocks_throttle2_0, '0', freq_xlating_fir_filter_xxx_0, '0']
-- [blocks_throttle2_0, '0', qtgui_freq_sink_x_0, '0']
+- [blocks_throttle2_0, '0', blocks_conjugate_cc_0, '0']
 - [freq_xlating_fir_filter_xxx_0, '0', analog_wfm_rcv_0, '0']
 - [freq_xlating_fir_filter_xxx_0, '0', qtgui_freq_sink_x_1, '0']
 - [freq_xlating_fir_filter_xxx_0, '0', qtgui_time_sink_x_0, '0']
