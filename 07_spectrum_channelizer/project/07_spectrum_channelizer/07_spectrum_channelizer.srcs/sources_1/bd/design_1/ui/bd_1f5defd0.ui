@@ -1,0 +1,144 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"1.5786",
+   "Default View_TopLeft":"2310,766",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port DDR -pg 1 -lvl 19 -x 6970 -y 360 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 19 -x 6970 -y 380 -defaultsOSRD
+preplace port CDCE_IIC_0 -pg 1 -lvl 19 -x 6970 -y 1200 -defaultsOSRD
+preplace port port-id_DcoClkIn_0 -pg 1 -lvl 0 -x 0 -y 1420 -defaultsOSRD
+preplace port port-id_aZmodSync_0 -pg 1 -lvl 19 -x 6970 -y 1360 -defaultsOSRD
+preplace port port-id_sZmodSDR_SDIO_0 -pg 1 -lvl 19 -x 6970 -y 1380 -defaultsOSRD
+preplace port port-id_sZmodSDR_CS_0 -pg 1 -lvl 19 -x 6970 -y 1400 -defaultsOSRD
+preplace port port-id_sZmodSDR_Sclk_0 -pg 1 -lvl 19 -x 6970 -y 1420 -defaultsOSRD
+preplace port port-id_CG_InputClk_p_0 -pg 1 -lvl 19 -x 6970 -y 1440 -defaultsOSRD
+preplace port port-id_CG_InputClk_n_0 -pg 1 -lvl 19 -x 6970 -y 1460 -defaultsOSRD
+preplace port port-id_aREFSEL_0 -pg 1 -lvl 19 -x 6970 -y 1480 -defaultsOSRD
+preplace port port-id_aHW_SW_CTRL_0 -pg 1 -lvl 19 -x 6970 -y 1500 -defaultsOSRD
+preplace port port-id_sPDNout_n_0 -pg 1 -lvl 19 -x 6970 -y 1520 -defaultsOSRD
+preplace portBus diZmodSDR_Data_0 -pg 1 -lvl 0 -x 0 -y 1400 -defaultsOSRD
+preplace portBus GPIO1 -pg 1 -lvl 0 -x 0 -y 290 -defaultsOSRD
+preplace portBus GPIO4 -pg 1 -lvl 0 -x 0 -y 1290 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 18 -x 6700 -y 440 -defaultsOSRD
+preplace inst axi_dma_0 -pg 1 -lvl 16 -x 5790 -y 450 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 2 -x 440 -y 380 -defaultsOSRD
+preplace inst rst_ps7_0_100M -pg 1 -lvl 17 -x 6260 -y 760 -defaultsOSRD
+preplace inst axi_mem_intercon -pg 1 -lvl 17 -x 6260 -y 150 -defaultsOSRD
+preplace inst ZmodSDRController_0 -pg 1 -lvl 18 -x 6700 -y 1360 -defaultsOSRD
+preplace inst zmod_sdr_pll_logic -pg 1 -lvl 17 -x 6260 -y 1320 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 130 -y 1220 -defaultsOSRD
+preplace inst proc_sys_reset_122_88M -pg 1 -lvl 2 -x 440 -y 1290 -defaultsOSRD
+preplace inst xlconstant_0 -pg 1 -lvl 1 -x 130 -y 1350 -defaultsOSRD
+preplace inst zmod_cdc_fifo -pg 1 -lvl 3 -x 840 -y 1020 -defaultsOSRD
+preplace inst axis_data_fifo_0 -pg 1 -lvl 15 -x 5340 -y 900 -defaultsOSRD
+preplace inst ch_1_2_splitter -pg 1 -lvl 4 -x 1220 -y 1010 -defaultsOSRD
+preplace inst ch1_nco -pg 1 -lvl 4 -x 1220 -y 1310 -defaultsOSRD
+preplace inst ch2_nco -pg 1 -lvl 4 -x 1220 -y 1160 -defaultsOSRD
+preplace inst sdr_controller -pg 1 -lvl 3 -x 840 -y 1210 -defaultsOSRD
+preplace inst ch1_mixer -pg 1 -lvl 5 -x 1560 -y 1160 -defaultsOSRD
+preplace inst ch2_mixer -pg 1 -lvl 5 -x 1560 -y 880 -defaultsOSRD
+preplace inst ch1_i_cic -pg 1 -lvl 7 -x 2240 -y 1310 -defaultsOSRD
+preplace inst ch1_iq_splitter -pg 1 -lvl 6 -x 1880 -y 1180 -defaultsOSRD
+preplace inst ch2_iq_splitter -pg 1 -lvl 6 -x 1880 -y 1040 -defaultsOSRD
+preplace inst ch1_q_cic -pg 1 -lvl 7 -x 2240 -y 1030 -defaultsOSRD
+preplace inst ch2_i_cic -pg 1 -lvl 7 -x 2240 -y 890 -defaultsOSRD
+preplace inst ch2_q_cic -pg 1 -lvl 7 -x 2240 -y 1150 -defaultsOSRD
+preplace inst axis_combiner_1 -pg 1 -lvl 8 -x 2600 -y 1120 -defaultsOSRD
+preplace inst fir_downsampler -pg 1 -lvl 9 -x 2940 -y 1130 -defaultsOSRD
+preplace inst ch1_2_post_fir_splitter -pg 1 -lvl 10 -x 3280 -y 1090 -defaultsOSRD
+preplace inst ch1_polyphase_fir -pg 1 -lvl 11 -x 3730 -y 1100 -defaultsOSRD
+preplace inst ch2_polyphase_fir -pg 1 -lvl 11 -x 3730 -y 1290 -defaultsOSRD
+preplace inst pfb_config_splitter -pg 1 -lvl 10 -x 3280 -y 1290 -defaultsOSRD
+preplace inst pfb_axis_config_init_0 -pg 1 -lvl 9 -x 2940 -y 1280 -defaultsOSRD
+preplace inst ch1_xfft -pg 1 -lvl 12 -x 4200 -y 500 -defaultsOSRD
+preplace inst xfft_config_splitter -pg 1 -lvl 11 -x 3730 -y 720 -defaultsOSRD
+preplace inst xfft_static_config_0 -pg 1 -lvl 10 -x 3280 -y 700 -defaultsOSRD
+preplace inst ch2_xfft -pg 1 -lvl 12 -x 4200 -y 740 -defaultsOSRD
+preplace inst axis_channel_combiner -pg 1 -lvl 13 -x 4670 -y 850 -defaultsOSRD
+preplace inst xconst_0 -pg 1 -lvl 12 -x 4200 -y 920 -defaultsOSRD
+preplace inst axis_spectrum_cap_ctrl -pg 1 -lvl 14 -x 5050 -y 870 -defaultsOSRD
+preplace inst system_ila_0 -pg 1 -lvl 16 -x 5790 -y 1040 -defaultsOSRD
+preplace netloc DcoClkIn_0_1 1 0 18 NJ 1420 240J 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 NJ 1390 6470J
+preplace netloc Net 1 18 1 NJ 1380
+preplace netloc Op1_0_1 1 0 17 20J 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 NJ 280 6000J
+preplace netloc Op2_0_1 1 0 17 NJ 1290 240J 1190 620J 1310 1060J 1240 1380J 1260 NJ 1260 2080J 1230 NJ 1230 2780J 1210 3120J 1190 NJ 1190 NJ 1190 NJ 1190 NJ 1190 NJ 1190 5530J 1330 NJ
+preplace netloc ZmodSDRController_0_CG_InputClk_n 1 18 1 NJ 1460
+preplace netloc ZmodSDRController_0_CG_InputClk_p 1 18 1 NJ 1440
+preplace netloc ZmodSDRController_0_ZmodDcoClkOut 1 0 19 20 1030 NJ 1030 650 790 NJ 790 NJ 790 NJ 790 NJ 790 NJ 790 NJ 790 NJ 790 3530J 800 3980J 860 4430J 1030 NJ 1030 5210J 800 NJ 800 5980J 860 NJ 860 6930
+preplace netloc ZmodSDRController_0_aHW_SW_CTRL 1 18 1 NJ 1500
+preplace netloc ZmodSDRController_0_aREFSEL 1 18 1 NJ 1480
+preplace netloc ZmodSDRController_0_aZmodSync 1 18 1 NJ 1360
+preplace netloc ZmodSDRController_0_sPDNout_n 1 18 1 NJ 1520
+preplace netloc ZmodSDRController_0_sZmodDcoPLL_Lock 1 2 17 680 800 NJ 800 NJ 800 NJ 800 NJ 800 2430J 980 NJ 980 NJ 980 NJ 980 NJ 980 NJ 980 NJ 980 NJ 980 5460J 860 5970J 870 NJ 870 6940
+preplace netloc ZmodSDRController_0_sZmodSDR_CS 1 18 1 NJ 1400
+preplace netloc ZmodSDRController_0_sZmodSDR_Sclk 1 18 1 NJ 1420
+preplace netloc axi_dma_0_s2mm_introut 1 16 2 N 480 NJ
+preplace netloc axi_dma_0_s2mm_prmry_reset_out_n 1 2 15 670 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 NJ 340 5970
+preplace netloc clk_wiz_0_clk_out1 1 1 17 260 930 640 930 1050 930 1420 960 1710 960 2070 960 2390 1000 2790 1000 3100 770 3520 640 4010 620 4460 960 4910 990 5220 990 5600 560 6070 440 6440
+preplace netloc clk_wiz_0_locked 1 1 1 250 1230n
+preplace netloc diZmodSDR_Data_0_1 1 0 18 20J 1410 260J 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ 1400 NJ
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 2 15 650 1110 1040 1090 1400J 1080 1720 820 NJ 820 2410 1010 2760 1010 3110 780 3510 630 3990 380 4470 970 4930 970 5190 790 5560 240 6080
+preplace netloc processing_system7_0_FCLK_CLK0 1 16 3 6080 660 6470 660 6940
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 16 3 6070 580 NJ 580 6930
+preplace netloc rst_ps7_0_100M_peripheral_aresetn 1 17 1 6460 800n
+preplace netloc sdr_controller_pkt_enable 1 3 15 N 1230 1390J 1270 NJ 1270 2090J 1240 NJ 1240 2770J 1200 NJ 1200 NJ 1200 NJ 1200 NJ 1200 NJ 1200 NJ 1200 5460J 1220 NJ 1220 6450J
+preplace netloc util_vector_logic_0_Res 1 17 1 6440 1320n
+preplace netloc xconst_0_dout 1 12 1 4450 880n
+preplace netloc xlconstant_0_dout 1 1 1 260J 1270n
+preplace netloc ZmodSDRController_0_CDCE_IIC 1 18 1 NJ 1200
+preplace netloc ZmodSDRController_0_DataStream 1 2 17 660 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 NJ 310 6440J 290 6950
+preplace netloc axi_dma_0_M_AXI_S2MM 1 16 1 5990 80n
+preplace netloc axi_dma_0_M_AXI_SG 1 16 1 5980 60n
+preplace netloc axi_mem_intercon_M00_AXI 1 17 1 6470 150n
+preplace netloc axi_smc_M00_AXI 1 2 14 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ 360 5610
+preplace netloc axi_smc_M01_AXI 1 2 1 630 380n
+preplace netloc axi_smc_M02_AXI 1 2 12 620J 370 NJ 370 NJ 370 NJ 370 NJ 370 NJ 370 NJ 370 NJ 370 NJ 370 NJ 370 NJ 370 4930
+preplace netloc axis_broadcaster_0_M00_AXIS 1 10 1 3440 1090n
+preplace netloc axis_broadcaster_0_M01_AXIS 1 10 1 3450 1280n
+preplace netloc axis_channel_combiner_m_axis 1 13 3 4920 960 5200J 810 5610J
+preplace netloc axis_combiner_1_M_AXIS 1 8 1 N 1120
+preplace netloc axis_data_fifo_0_M_AXIS 1 15 1 5590 420n
+preplace netloc axis_spectrum_captur_0_m_axis 1 14 2 5220 820 5570
+preplace netloc ch1_2_post_fir_splitter_M00_AXIS 1 10 6 3490 1010 3930J 1020 NJ 1020 NJ 1020 NJ 1020 5570J
+preplace netloc ch1_2_post_fir_splitter_M01_AXIS 1 10 6 3530 1000 NJ 1000 NJ 1000 NJ 1000 NJ 1000 NJ
+preplace netloc ch1_i_cic_M_AXIS_DATA 1 7 1 2430 1070n
+preplace netloc ch1_iq_splitter_M00_AXIS 1 6 1 2040 1170n
+preplace netloc ch1_iq_splitter_M01_AXIS 1 6 1 2050 1020n
+preplace netloc ch1_mixer_M_AXIS_DOUT 1 5 1 N 1160
+preplace netloc ch1_nco_M_AXIS_DATA 1 4 1 1410 1160n
+preplace netloc ch1_polyphase_fir_M_AXIS_DATA 1 11 5 3970 1010 NJ 1010 NJ 1010 NJ 1010 5580J
+preplace netloc ch1_q_cic_M_AXIS_DATA 1 7 1 2400 1020n
+preplace netloc ch1_xfft_M_AXIS_DATA 1 12 4 4440 1040 NJ 1040 NJ 1040 NJ
+preplace netloc ch2_i_cic_M_AXIS_DATA 1 7 1 2420 880n
+preplace netloc ch2_iq_splitter_M00_AXIS 1 6 1 2040 880n
+preplace netloc ch2_iq_splitter_M01_AXIS 1 6 1 2060 1050n
+preplace netloc ch2_mixer_M_AXIS_DOUT 1 5 1 1700 880n
+preplace netloc ch2_nco_M_AXIS_DATA 1 4 1 1390 880n
+preplace netloc ch2_polyphase_fir_M_AXIS_DATA 1 11 5 4000 1050 NJ 1050 NJ 1050 NJ 1050 5470
+preplace netloc ch2_q_cic_M_AXIS_DATA 1 7 1 2440 1130n
+preplace netloc ch2_xfft_M_AXIS_DATA 1 12 4 4420 1080 NJ 1080 NJ 1080 NJ
+preplace netloc ch_1_2_splitter_M00_AXIS 1 4 1 1410 1000n
+preplace netloc ch_1_2_splitter_M01_AXIS 1 4 1 1380 860n
+preplace netloc fir_downsampler_M_AXIS_DATA 1 9 7 3090 990 NJ 990 3940J 1060 NJ 1060 NJ 1060 NJ 1060 5460
+preplace netloc pfb_axis_config_init_0_m_axis_config 1 9 1 N 1270
+preplace netloc processing_system7_0_DDR 1 18 1 NJ 360
+preplace netloc processing_system7_0_FIXED_IO 1 18 1 NJ 380
+preplace netloc processing_system7_0_M_AXI_GP0 1 1 18 260 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 NJ 290 6080J 300 NJ 300 6930
+preplace netloc sdr_ctrl_regs_0_m_axis_dds1 1 3 1 1000 1190n
+preplace netloc sdr_ctrl_regs_0_m_axis_dds2 1 3 1 1060 1150n
+preplace netloc xfft_config_splitter_M00_AXIS 1 11 1 3980 490n
+preplace netloc xfft_config_splitter_M01_AXIS 1 11 1 N 730
+preplace netloc xfft_static_config_0_m_axis_config 1 10 1 N 700
+preplace netloc zmod_cdc_fifo_M_AXIS 1 3 1 1000 990n
+levelinfo -pg 1 0 130 440 840 1220 1560 1880 2240 2600 2940 3280 3730 4200 4670 5050 5340 5790 6260 6700 6970
+pagesize -pg 1 -db -bbox -sgen -240 0 7160 1580
+"
+}
+{
+   "da_axi4_cnt":"9",
+   "da_board_cnt":"3",
+   "da_clkrst_cnt":"6",
+   "da_ps7_cnt":"2"
+}
