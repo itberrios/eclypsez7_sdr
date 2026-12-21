@@ -33,6 +33,22 @@ options:
     state: enabled
 
 blocks:
+- name: Base_freq
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: None
+    gui_hint: 0,7,1,1
+    label: '<b>First Nyquist Zone Freq: </b>'
+    type: real
+    value: base_freq
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1120, 12.0]
+    rotation: 0
+    state: enabled
 - name: Current_Sample_Rate
   id: variable_qtgui_label
   parameters:
@@ -47,6 +63,79 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [752, 12.0]
+    rotation: 0
+    state: enabled
+- name: Nyquist_Zone
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: None
+    gui_hint: 0,6,1,1
+    label: '<b>Nyquist Zone: </b>'
+    type: real
+    value: nyquist_zone
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [936, 12.0]
+    rotation: 0
+    state: enabled
+- name: Possible_Frequencies
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: None
+    gui_hint: 1,5,4,4
+    label: '<b>Possible Freqs (MHz): </b>'
+    type: raw
+    value: '[helpers.get_freqeuncy(1, base_freq, nyquist)/(1e6), helpers.get_freqeuncy(2,
+      base_freq, nyquist)/(1e6), helpers.get_freqeuncy(3, base_freq, nyquist)/(1e6),
+      helpers.get_freqeuncy(4, base_freq, nyquist)/(1e6), helpers.get_freqeuncy(5,
+      base_freq, nyquist)/(1e6),helpers.get_freqeuncy(6, base_freq, nyquist)/(1e6),helpers.get_freqeuncy(7,
+      base_freq, nyquist)/(1e6),helpers.get_freqeuncy(8, base_freq, nyquist)/(1e6)]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 100.0]
+    rotation: 0
+    state: enabled
+- name: base_freq
+  id: variable
+  parameters:
+    comment: ''
+    value: helpers.get_base_freqeuncy(nyquist_zone, freq, nyquist)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [312, 252.0]
+    rotation: 0
+    state: enabled
+- name: base_freq_0
+  id: variable
+  parameters:
+    comment: ''
+    value: ((nyquist_zone*nyquist ) - freq) if (nyquist_zone % 2 == 0) else ((nyquist_zone
+      - 1)*nyquist) + freq
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [192, 252.0]
+    rotation: 0
+    state: enabled
+- name: base_freq_1
+  id: variable
+  parameters:
+    comment: ''
+    value: helpers.get_freqeuncy(nyquist_zone, base_freq, nyquist)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [520, 268.0]
     rotation: 0
     state: enabled
 - name: base_samp_rate
@@ -112,9 +201,9 @@ blocks:
     min_len: '200'
     orient: QtCore.Qt.Horizontal
     rangeType: float
-    start: 87e6
+    start: 100e3
     step: 100e3
-    stop: 108e6
+    stop: 500e6
     value: 95.9e6
     widget: counter_slider
   states:
@@ -122,6 +211,30 @@ blocks:
     bus_source: false
     bus_structure: null
     coordinate: [448, 12.0]
+    rotation: 0
+    state: enabled
+- name: nyquist
+  id: variable
+  parameters:
+    comment: ''
+    value: base_samp_rate / 2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [192, 180.0]
+    rotation: 0
+    state: enabled
+- name: nyquist_zone
+  id: variable
+  parameters:
+    comment: ''
+    value: int(freq // nyquist) + 1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [304, 180.0]
     rotation: 0
     state: enabled
 - name: samp_rate
@@ -158,7 +271,32 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [136, 284.0]
+    coordinate: [104, 452.0]
+    rotation: 0
+    state: enabled
+- name: helpers
+  id: epy_module
+  parameters:
+    alias: ''
+    comment: ''
+    source_code: "# this module will be imported in the into your flowgraph\n\ndef\
+      \ get_freqeuncy(nyquist_zone, base_freqeuncy, nyquist_freq=61.44e6):\n    \"\
+      \"\" Obtains relative freqeuncy in desired Nyquist Zone\"\"\"\n    \n    freq\
+      \ = None\n    if ((nyquist_zone % 2) == 0):\n        # even Nyquist Zone is\
+      \ flipped\n        freq = (nyquist_zone*nyquist_freq) - base_freqeuncy\n   \
+      \ else:\n        # odd Nyquist Zone is not flipped\n        freq = ((nyquist_zone\
+      \ - 1)*nyquist_freq) + base_freqeuncy\n\n    return freq\n\n\ndef get_base_freqeuncy(nyquist_zone,\
+      \ freq, nyquist_freq=61.44e6):\n    \"\"\" Obtains relative freqeuncy in desired\
+      \ Nyquist Zone\"\"\"\n    \n    base_freqeuncy = None\n    if ((nyquist_zone\
+      \ % 2) == 0):\n        # even Nyquist Zone is flipped\n        base_freqeuncy\
+      \ = (nyquist_zone*nyquist_freq) - freq\n    else:\n        # odd Nyquist Zone\
+      \ is not flipped\n        base_freqeuncy = freq - ((nyquist_zone - 1)*nyquist_freq)\n\
+      \n    return base_freqeuncy\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [520, 204.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_x_0
@@ -192,8 +330,8 @@ blocks:
     color9: '"dark green"'
     comment: ''
     ctrlpanel: 'True'
-    fc: '0'
-    fftsize: '1024'
+    fc: freq
+    fftsize: '4096'
     freqhalf: 'True'
     grid: 'False'
     gui_hint: ''
@@ -211,7 +349,7 @@ blocks:
     legend: 'True'
     maxoutbuf: '0'
     minoutbuf: '0'
-    name: '""'
+    name: '"Tuned Frequency"'
     nconnections: '1'
     norm_window: 'False'
     showports: 'False'
@@ -239,12 +377,156 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [632, 308.0]
+    coordinate: [600, 476.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    average: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'True'
+    fc: base_freq
+    fftsize: '4096'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"First Nyquist Zone Frequnecy"'
+    nconnections: '1'
+    norm_window: 'False'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_BLACKMAN_hARRIS
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 580.0]
+    rotation: 0
+    state: disabled
+- name: qtgui_waterfall_sink_x_0
+  id: qtgui_waterfall_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '0'
+    color10: '0'
+    color2: '0'
+    color3: '0'
+    color4: '0'
+    color5: '0'
+    color6: '0'
+    color7: '0'
+    color8: '0'
+    color9: '0'
+    comment: ''
+    fc: freq
+    fftsize: '4096'
+    freqhalf: 'True'
+    grid: 'False'
+    gui_hint: ''
+    int_max: '10'
+    int_min: '-140'
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '""'
+    nconnections: '1'
+    showports: 'False'
+    type: complex
+    update_time: '0.10'
+    wintype: window.WIN_BLACKMAN_hARRIS
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [608, 748.0]
     rotation: 0
     state: enabled
 
 connections:
 - [eclypse_z7_udp_source_0, '0', qtgui_freq_sink_x_0, '0']
+- [eclypse_z7_udp_source_0, '0', qtgui_freq_sink_x_0_0, '0']
+- [eclypse_z7_udp_source_0, '0', qtgui_waterfall_sink_x_0, '0']
 
 metadata:
   file_format: 1
