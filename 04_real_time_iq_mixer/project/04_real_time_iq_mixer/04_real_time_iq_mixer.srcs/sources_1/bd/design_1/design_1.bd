@@ -3676,7 +3676,7 @@
             "value": "COE_File"
           },
           "Coefficient_File": {
-            "value": "../../../../../../../../../03_iq_mixer/dsp/fir_cic_comp_5_6_LOADED.coe"
+            "value": "../../../../../../../../dsp/fir_cic_comp_5_6_LOADED.coe"
           },
           "Coefficient_Fractional_Bits": {
             "value": "18"

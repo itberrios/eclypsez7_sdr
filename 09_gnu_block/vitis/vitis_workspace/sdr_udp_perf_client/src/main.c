@@ -190,7 +190,6 @@ int main_thread()
 	xil_printf("\r\n");
 
 	/* start the application*/
-	// start_sdr_ctrl_task();
 	start_application();
 
 	vTaskDelete(NULL);

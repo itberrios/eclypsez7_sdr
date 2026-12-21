@@ -3,7 +3,7 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "/home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr0/09_gnu_block/vitis/design_1_wrapper.xsa",
+    "xsa": "/home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/09_gnu_block/vitis/design_1_wrapper.xsa",
     "xsaPathInPlatform": "eclypse_z7_udp_platform/hw/design_1_wrapper.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",

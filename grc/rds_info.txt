@@ -1,2 +1,2 @@
-RDS Information - Started at 2026-12-21 15:08:38
---------------------------------------------------
+Updated: 2026-12-21 15:43:37
+[RDS] PI=0xA1D0 (KAIA) | PS='Faith &' | RT='Air1'
