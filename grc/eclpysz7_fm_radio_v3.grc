@@ -1,0 +1,2535 @@
+options:
+  parameters:
+    author: ''
+    catch_exceptions: 'True'
+    category: '[GRC Hier Blocks]'
+    cmake_opt: ''
+    comment: ''
+    copyright: ''
+    description: ''
+    gen_cmake: 'On'
+    gen_linking: dynamic
+    generate_options: qt_gui
+    hier_block_src_path: '.:'
+    id: eclpysz7_fm_radio_v3
+    max_nouts: '0'
+    output_language: python
+    placement: (0,0)
+    qt_qss_theme: ''
+    realtime_scheduling: ''
+    run: 'True'
+    run_command: '{python} -u {filename}'
+    run_options: prompt
+    sizing_mode: fixed
+    thread_safe_setters: ''
+    title: Not titled yet
+    window_size: (1000,1000)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [8, 8]
+    rotation: 0
+    state: enabled
+
+blocks:
+- name: Base_freq
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: None
+    gui_hint: 0,9,1,1
+    label: '<b>First Nyquist Zone Freq: </b>'
+    type: real
+    value: freq
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 188.0]
+    rotation: 0
+    state: enabled
+- name: Current_Sample_Rate
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: None
+    gui_hint: 0,7,1,1
+    label: '<b>Current Sample Rate: </b>'
+    type: real
+    value: samp_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 16.0]
+    rotation: 0
+    state: enabled
+- name: Nyquist_Zone
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: None
+    gui_hint: 0,8,1,1
+    label: '<b>Nyquist Zone: </b>'
+    type: real
+    value: nyquist_zone
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [752, 100.0]
+    rotation: 0
+    state: enabled
+- name: Possible_Frequencies
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: 'lambda d: "<div style=''font-size: 18pt;''>" + "<br>".join([f"<b>{k}:</b>
+      <b>{v}:</b>" for k, v in d.items()]) + "</div>"'
+    gui_hint: 1,8,4,4
+    label: '<div style=''font-size: 18pt;''> <b>Possible Freqs (MHz):       </b>'
+    type: raw
+    value: '{"Zone 1" : helpers.get_freqeuncy(1, freq, nyquist)/(1e6), "Zone 2" :
+      helpers.get_freqeuncy(2, freq, nyquist)/(1e6), "Zone 3" : helpers.get_freqeuncy(3,
+      freq, nyquist)/(1e6), "Zone 4" : helpers.get_freqeuncy(4, freq, nyquist)/(1e6),
+      "Zone 5" : helpers.get_freqeuncy(5, freq, nyquist)/(1e6), "Zone 6" : helpers.get_freqeuncy(6,
+      freq, nyquist)/(1e6), "Zone 7" : helpers.get_freqeuncy(7, freq, nyquist)/(1e6),
+      "Zone 8" : helpers.get_freqeuncy(8, freq, nyquist)/(1e6)}'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [744, 276.0]
+    rotation: 0
+    state: enabled
+- name: band_pass_filter_19kHz_taps
+  id: variable_band_pass_filter_taps
+  parameters:
+    beta: '6.76'
+    comment: ''
+    gain: '3'
+    high_cutoff_freq: -18.2e3
+    low_cutoff_freq: -19.8e3
+    samp_rate: working_samp_rate
+    type: complex_band_pass
+    value: ''
+    width: '200'
+    win: window.WIN_BLACKMAN
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [248, 1776.0]
+    rotation: 0
+    state: enabled
+- name: base_samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: 122.88e6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 16.0]
+    rotation: 0
+    state: enabled
+- name: bpsk
+  id: variable_constellation
+  parameters:
+    comment: ''
+    const_points: '[-1-1j, -1+1j, 1+1j, 1-1j]'
+    dims: '1'
+    normalization: digital.constellation.AMPLITUDE_NORMALIZATION
+    npwr: '1.0'
+    precision: '2'
+    rot_sym: '4'
+    soft_dec_lut: None
+    sym_map: '[0, 1, 3, 2]'
+    type: bpsk
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1208, 1984.0]
+    rotation: 0
+    state: enabled
+- name: chan_width
+  id: variable
+  parameters:
+    comment: ''
+    value: 200e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [944, 32.0]
+    rotation: 0
+    state: enabled
+- name: cic_decimation
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: 0,6,1,1
+    label: CIC Decimation Factor
+    label0: '16'
+    label1: '32'
+    label2: '64'
+    label3: '128'
+    label4: '256'
+    labels: '[''16'', ''32'',''64'',''128'',''256'',''512'',''1024'']'
+    num_opts: '0'
+    option0: '16'
+    option1: '32'
+    option2: '64'
+    option3: '128'
+    option4: '256'
+    options: '[16, 32,64,128,256,512,1024]'
+    orient: Qt.QVBoxLayout
+    type: raw
+    value: '256'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [584, 16.0]
+    rotation: 0
+    state: enabled
+- name: fir_decimation_factor
+  id: variable
+  parameters:
+    comment: ''
+    value: 5/6
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [304, 16.0]
+    rotation: 0
+    state: enabled
+- name: freq
+  id: variable
+  parameters:
+    comment: ''
+    value: helpers.get_base_freqeuncy(nyquist_zone, freq_selected, nyquist)
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 240.0]
+    rotation: 0
+    state: enabled
+- name: freq_selected
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 0,1,2,5
+    label: Freqeuncy
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: 10e6
+    step: 10e3
+    stop: 500e6
+    value: 95.9e6
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [448, 20.0]
+    rotation: 0
+    state: enabled
+- name: loop_bw
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 2,2,1,1
+    label: Loop Bandwidth
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.00001'
+    step: '0.00001'
+    stop: '1'
+    value: '0.025'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1432, 32.0]
+    rotation: 0
+    state: enabled
+- name: nyquist
+  id: variable
+  parameters:
+    comment: ''
+    value: base_samp_rate / 2
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 160.0]
+    rotation: 0
+    state: enabled
+- name: nyquist_zone
+  id: variable
+  parameters:
+    comment: ''
+    value: int(freq_selected // nyquist) + 1
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [296, 160.0]
+    rotation: 0
+    state: enabled
+- name: rds_band_pass_filter_taps
+  id: variable_band_pass_filter_taps
+  parameters:
+    beta: '6.76'
+    comment: ''
+    gain: '3.0'
+    high_cutoff_freq: 60e3
+    low_cutoff_freq: 54e3
+    samp_rate: working_samp_rate
+    type: complex_band_pass
+    value: ''
+    width: 1e3
+    win: window.WIN_BLACKMAN
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [360, 1360.0]
+    rotation: 0
+    state: enabled
+- name: rrc_taps
+  id: variable_rrc_filter_taps
+  parameters:
+    alpha: '1.0'
+    comment: ''
+    gain: '1.0'
+    ntaps: '151'
+    samp_rate: '19000'
+    sym_rate: 19000/8
+    value: ''
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1552, 1120.0]
+    rotation: 0
+    state: true
+- name: rrc_taps_manchester
+  id: variable
+  parameters:
+    comment: ''
+    value: '[rrc_taps[n] - rrc_taps[n+8] for n in range(len(rrc_taps)-8)]'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1552, 1248.0]
+    rotation: 0
+    state: true
+- name: samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: (base_samp_rate/cic_decimation)*fir_decimation_factor
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [184, 80.0]
+    rotation: 0
+    state: enabled
+- name: sync_loop_bw
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 2,1,1,1
+    label: ''
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0.0001'
+    step: '0.0001'
+    stop: '1'
+    value: '0.005'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1568, 32.0]
+    rotation: 0
+    state: enabled
+- name: transition_width
+  id: variable
+  parameters:
+    comment: ''
+    value: chan_width/10
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1048, 32.0]
+    rotation: 0
+    state: enabled
+- name: volume
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: ''
+    label: ''
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '1'
+    stop: '11'
+    value: '5'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1312, 32.0]
+    rotation: 0
+    state: enabled
+- name: working_samp_rate
+  id: variable
+  parameters:
+    comment: ''
+    value: 200e3
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1176, 32.0]
+    rotation: 0
+    state: enabled
+- name: analog_agc2_xx_0
+  id: analog_agc2_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    attack_rate: 1e-2
+    comment: ''
+    decay_rate: 1e-3
+    gain: '400'
+    max_gain: 1e3
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    reference: '0.650'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1800, 1296.0]
+    rotation: 0
+    state: enabled
+- name: analog_agc_xx_0
+  id: analog_agc_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    gain: '20'
+    max_gain: '65536'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    rate: 1e-2
+    reference: '1.0'
+    type: complex
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [560, 1728.0]
+    rotation: 0
+    state: enabled
+- name: analog_wfm_rcv_0
+  id: analog_wfm_rcv
+  parameters:
+    affinity: ''
+    alias: ''
+    audio_decimation: '1'
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    quad_rate: working_samp_rate
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [792, 416.0]
+    rotation: 0
+    state: enabled
+- name: audio_sink_0
+  id: audio_sink
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    device_name: ''
+    num_inputs: '1'
+    ok_to_block: 'True'
+    samp_rate: '32000'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [816, 800.0]
+    rotation: 0
+    state: enabled
+- name: blocks_char_to_float_0_0
+  id: blocks_char_to_float
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    scale: '1'
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [568, 2864.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_const_vxx_0
+  id: blocks_multiply_const_vxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    const: volume/10
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    type: float
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [576, 800.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_xx_0
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '3'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [728, 1576.0]
+    rotation: 0
+    state: enabled
+- name: blocks_multiply_xx_1
+  id: blocks_multiply_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    num_inputs: '2'
+    type: complex
+    vlen: '1'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [880, 1312.0]
+    rotation: 0
+    state: enabled
+- name: digital_constellation_decoder_cb_0
+  id: digital_constellation_decoder_cb
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: bpsk
+    maxoutbuf: '0'
+    minoutbuf: '0'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1200, 2064.0]
+    rotation: 0
+    state: enabled
+- name: digital_costas_loop_cc_0
+  id: digital_costas_loop_cc
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    order: '2'
+    use_snr: 'False'
+    w: loop_bw
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [848, 2072.0]
+    rotation: 0
+    state: enabled
+- name: digital_diff_decoder_bb_0_0
+  id: digital_diff_decoder_bb
+  parameters:
+    affinity: ''
+    alias: ''
+    coding: digital.DIFF_DIFFERENTIAL
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    modulus: '2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [336, 2864.0]
+    rotation: 0
+    state: enabled
+- name: digital_symbol_sync_xx_0_0
+  id: digital_symbol_sync_xx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    constellation: digital.constellation_bpsk().base()
+    damping: '0.9'
+    loop_bw: sync_loop_bw
+    max_dev: '0.02'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    nfilters: '128'
+    osps: '1'
+    pfb_mf_taps: '[]'
+    resamp_type: digital.IR_MMSE_8TAP
+    sps: '16'
+    ted_gain: '1'
+    ted_type: digital.TED_GARDNER
+    type: cc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [320, 2096.0]
+    rotation: 0
+    state: true
+- name: eclypse_z7_udp_source_0
+  id: eclypse_z7_udp_source
+  parameters:
+    affinity: ''
+    alias: ''
+    auto_conjugate: 'True'
+    board_ip: '"192.168.1.10"'
+    channel_mode: ch2
+    cic_decim: cic_decimation
+    comment: ''
+    ctrl_port: '5002'
+    data_port: '5001'
+    digital_gain: '1'
+    enable_ctrl: 'True'
+    freq: freq
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    payload_big_endian: 'False'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [80, 368.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_0
+  id: epy_block
+  parameters:
+    _source_code: "\"\"\"\nBasic RDS Text Display\n\"\"\"\n\nimport numpy as np\n\
+      from gnuradio import gr\nimport time\n\nclass blk(gr.sync_block):\n    \"\"\"\
+      \n    Basic RDS Text Display - Simplified for reliability\n    \"\"\"\n    def\
+      \ __init__(self, output_file=\"rds_info.txt\"):\n        gr.sync_block.__init__(\n\
+      \            self,\n            name='RDS Text Display',\n            in_sig=[np.float32],\n\
+      \            out_sig=None\n        )\n\n        self.output_file = output_file\n\
+      \        self.last_display = time.time()\n        self.update_interval = 10\
+      \  # Seconds between outputs\n\n        # RDS decoding state\n        self.bit_buffer\
+      \ = []\n        self.sync_found = False\n        self.block_counter = 0\n  \
+      \      self.bit_counter = 0\n\n        # RDS text buffers\n        self.ps_name\
+      \ = [' '] * 8      # Station name (8 chars)\n        self.rt_text = [' '] *\
+      \ 64     # Radio text (song info)\n\n        # Initialize file\n        with\
+      \ open(self.output_file, 'w') as f:\n            f.write(f\"RDS Information\
+      \ - Started at {time.strftime('%Y-%m-%d %H:%M:%S')}\\n\")\n            f.write(\"\
+      --------------------------------------------------\\n\")\n\n        print(f\"\
+      Basic RDS Decoder initialized. Information will update every {self.update_interval}\
+      \ seconds\")\n\n    def work(self, input_items, output_items):\n        \"\"\
+      \"Process input bits and decode RDS data\"\"\"\n        in0 = input_items[0]\n\
+      \n        # Process each bit\n        for bit in in0:\n            # Clean up\
+      \ the input\n            clean_bit = 1 if bit > 0.5 else 0\n\n            #\
+      \ Add to buffer\n            self.bit_buffer.append(clean_bit)\n           \
+      \ if len(self.bit_buffer) > 104:\n                self.bit_buffer = self.bit_buffer[-104:]\n\
+      \n            # Look for sync pattern (simplified)\n            if len(self.bit_buffer)\
+      \ >= 16:\n                # Check for sync pattern\n                sync_pattern\
+      \ = [0, 1, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1]\n                if all(a\
+      \ == b for a, b in zip(self.bit_buffer[-16:], sync_pattern)):\n            \
+      \        # Process a full 104-bit RDS group if possible\n                  \
+      \  if len(self.bit_buffer) >= 104:\n                        self.process_rds_group(self.bit_buffer[-104:])\n\
+      \n        # Periodic display regardless of new data\n        current_time =\
+      \ time.time()\n        if current_time - self.last_display >= self.update_interval:\n\
+      \            self.last_display = current_time\n            self.display_current_text()\n\
+      \n        return len(input_items[0])\n\n    def process_rds_group(self, bits):\n\
+      \        \"\"\"Very basic RDS group processing - just extract possible text\"\
+      \"\"\n        # Simply scan the bits for ASCII characters\n        for i in\
+      \ range(0, len(bits)-8, 8):\n            char_bits = bits[i:i+8]\n         \
+      \   char_value = sum(bit << (7-j) for j, bit in enumerate(char_bits))\n\n  \
+      \          # If it's a printable ASCII character, add it to our buffers\n  \
+      \          if 32 <= char_value <= 126:\n                # Alternate between\
+      \ PS and RT\n                if i % 2 == 0 and i//8 < 8:\n                 \
+      \   self.ps_name[i//8] = chr(char_value)\n                elif i//8 < 64:\n\
+      \                    self.rt_text[i//8] = chr(char_value)\n\n    def display_current_text(self):\n\
+      \        \"\"\"Output the current RDS text to file and console\"\"\"\n     \
+      \   # Convert to strings\n        ps_str = ''.join(self.ps_name).strip()\n \
+      \       rt_str = ''.join(self.rt_text).strip()\n\n        # Create output\n\
+      \        output = \"\"\n        if ps_str:\n            output += f\"Station:\
+      \ {ps_str}\\n\"\n        if rt_str:\n            output += f\"Text: {rt_str}\"\
+      \n\n        if not output:\n            output = \"No RDS data decoded yet\"\
+      \n\n        # Write to file\n        try:\n            with open(self.output_file,\
+      \ 'w') as f:\n                f.write(f\"RDS Information - Updated at {time.strftime('%H:%M:%S')}\\\
+      n\")\n                f.write(\"--------------------------------------------------\\\
+      n\")\n                f.write(output + \"\\n\")\n        except Exception as\
+      \ e:\n            print(f\"Error writing to file: {e}\")\n\n        # Print\
+      \ to console\n        print(f\"RDS: {output}\")"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    output_file: '"rdd_test_text"'
+  states:
+    _io_cache: ('RDS Text Display', 'blk', [('output_file', "'rds_info.txt'")], [('0',
+      'float', 1)], [], '\n    Basic RDS Text Display - Simplified for reliability\n    ',
+      ['output_file'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [880, 3008.0]
+    rotation: 0
+    state: enabled
+- name: epy_block_1
+  id: epy_block
+  parameters:
+    _source_code: "import time\nimport numpy as np\nfrom gnuradio import gr\n\n# IEC\
+      \ 62106 offset words (CRC-10 poly x^10+x^8+x^7+x^5+x^4+x^3+1 -> 0x1B9)\nOFFSETS\
+      \ = {0x0FC: 0, 0x198: 1, 0x168: 2, 0x350: 2, 0x1B4: 3}\nEXPECTED_NEXT = {0:\
+      \ (1,), 1: (2,), 2: (3,), 3: (0,)}\n\n\ndef calc_offset(reg26: int) -> int:\n\
+      \    data = (reg26 >> 10) & 0xFFFF\n    rx_chk = reg26 & 0x3FF\n    crc = 0\n\
+      \    for i in range(15, -1, -1):\n        fb = ((data >> i) & 1) ^ ((crc >>\
+      \ 9) & 1)\n        crc = (crc << 1) & 0x3FF\n        if fb:\n            crc\
+      \ ^= 0x1B9\n    return crc ^ rx_chk\n\n\ndef pi_to_callsign(pi: int) -> str:\n\
+      \    if 0xAF10 <= pi <= 0xAF99:\n        pi = (pi & 0x00FF) << 8\n    elif 0xA100\
+      \ <= pi <= 0xA9FF:\n        pi = ((pi & 0x0F00) << 4) | (pi & 0x00FF)\n\n  \
+      \  if 0x1000 <= pi <= 0x54A7:\n        v, prefix = pi - 0x1000, \"K\"\n    elif\
+      \ 0x54A8 <= pi <= 0x994F:\n        v, prefix = pi - 0x54A8, \"W\"\n    else:\n\
+      \        return \"\"\n    c1, rem = divmod(v, 676)\n    c2, c3 = divmod(rem,\
+      \ 26)\n    return f\"{prefix}{chr(65 + c1)}{chr(65 + c2)}{chr(65 + c3)}\"\n\n\
+      \nclass blk(gr.sync_block):\n    \"\"\"1187.5 bps RDS block sync, CRC checker,\
+      \ callsign, AF, and double-buffered text decoder.\"\"\"\n\n    def __init__(self,\
+      \ output_file=\"rds_info.txt\"):\n        gr.sync_block.__init__(\n        \
+      \    self,\n            name=\"RDS Python Decoder\",\n            in_sig=[np.uint8],\n\
+      \            out_sig=None,\n        )\n        self.output_file = output_file\n\
+      \n        # Sync & quality stats\n        self.reg = 0\n        self.bit_idx\
+      \ = 0\n        self.synced = False\n        self.bits_in_blk = 0\n        self.expected_blk\
+      \ = 0\n        self.bad_blks = 0\n        self.last_hit = (-999, -1, 0)\n  \
+      \      self.win_ok = 0\n        self.win_err = 0\n\n        # Decoded station\
+      \ state\n        self.group = [None, None, None, None]\n        self.pi = None\n\
+      \        self.pending_pi = None\n        self.ps = [\" \"] * 8\n        self.ps_buf\
+      \ = [\" \"] * 8\n        self.ps_mask = 0\n        self.rt = [\" \"] * 64\n\
+      \        self.rt_ab = None\n        self.af_mhz = set()\n        self.last_printed\
+      \ = \"\"\n        print(\"[RDS] Decoder initialized (waiting for block sync...)\"\
+      , flush=True)\n\n    def _reset_station_fields(self):\n        self.ps = [\"\
+      \ \"] * 8\n        self.ps_buf = [\" \"] * 8\n        self.ps_mask = 0\n   \
+      \     self.rt = [\" \"] * 64\n        self.rt_ab = None\n        self.af_mhz\
+      \ = set()\n\n    def _emit(self):\n        pi_str = f\"0x{self.pi:04X}\" if\
+      \ self.pi is not None else \"----\"\n        call = pi_to_callsign(self.pi)\
+      \ if self.pi is not None else \"\"\n        call_str = f\" ({call})\" if call\
+      \ else \"\"\n        af_str = \"\"\n        if self.af_mhz:\n            af_list\
+      \ = \", \".join(f\"{f:.1f}\" for f in sorted(self.af_mhz))\n            af_str\
+      \ = f\" | AF=[{af_list} MHz]\"\n        ps_str = \"\".join(self.ps).rstrip()\n\
+      \        rt_str = \"\".join(self.rt).split(\"\\r\")[0].rstrip()\n\n        line\
+      \ = f\"[RDS] PI={pi_str}{call_str}{af_str} | PS='{ps_str}' | RT='{rt_str}'\"\
+      \n        if line != self.last_printed:\n            print(line, flush=True)\n\
+      \            self.last_printed = line\n            if self.output_file:\n  \
+      \              try:\n                    with open(self.output_file, \"w\")\
+      \ as f:\n                        f.write(f\"Updated: {time.strftime('%Y-%m-%d\
+      \ %H:%M:%S')}\\n{line}\\n\")\n                except OSError:\n            \
+      \        pass\n\n    def _handle_block(self, blk_num: int, data: int):\n   \
+      \     if blk_num == 0:\n            self.group = [data, None, None, None]\n\
+      \            if self.pi is None:\n                self.pi = data\n         \
+      \       self.pending_pi = None\n            elif data != self.pi:\n        \
+      \        if data == self.pending_pi:\n                    self.pi = data\n \
+      \                   self.pending_pi = None\n                    self._reset_station_fields()\n\
+      \                else:\n                    self.pending_pi = data\n       \
+      \     else:\n                self.pending_pi = None\n            return\n\n\
+      \        self.group[blk_num] = data\n        if blk_num != 3 or self.group[1]\
+      \ is None:\n            return\n\n        b, c, d = self.group[1], self.group[2],\
+      \ self.group[3]\n        gtype = (b >> 12) & 0xF\n        ver = (b >> 11) &\
+      \ 1  # 0=A, 1=B\n\n        # Group 0A / 0B: Double-buffered Program Service\
+      \ (PS) + Alternative Frequencies\n        if gtype == 0:\n            if ver\
+      \ == 0 and c is not None:\n                b1, b2 = (c >> 8) & 0xFF, c & 0xFF\n\
+      \                if b1 != 250:\n                    for code in (b1, b2):\n\
+      \                        if 1 <= code <= 204:\n                            self.af_mhz.add(round(87.5\
+      \ + code * 0.1, 1))\n\n            seg_idx = b & 0x3\n            seg = seg_idx\
+      \ * 2\n            b_hi, b_lo = (d >> 8) & 0xFF, d & 0xFF\n            c0 =\
+      \ chr(b_hi) if 32 <= b_hi < 127 else \" \"\n            c1 = chr(b_lo) if 32\
+      \ <= b_lo < 127 else \" \"\n\n            # Reset buffer only if a repeated\
+      \ segment changed (new Dynamic PS word)\n            if (self.ps_mask & (1 <<\
+      \ seg_idx)) and (\n                self.ps_buf[seg] != c0 or self.ps_buf[seg\
+      \ + 1] != c1\n            ):\n                self.ps_buf = [\" \"] * 8\n  \
+      \              self.ps_mask = 0\n\n            self.ps_buf[seg] = c0\n     \
+      \       self.ps_buf[seg + 1] = c1\n            self.ps_mask |= (1 << seg_idx)\n\
+      \n            if self.ps_mask == 0x0F:\n                self.ps = list(self.ps_buf)\n\
+      \                self.ps_mask = 0\n                self._emit()\n\n        #\
+      \ Group 2A (64-char) / 2B (32-char): RadioText\n        elif gtype == 2:\n \
+      \           if ver == 0 and c is None:\n                return\n           \
+      \ ab = (b >> 4) & 1\n            if self.rt_ab is not None and ab != self.rt_ab:\n\
+      \                self.rt = [\" \"] * 64\n            self.rt_ab = ab\n     \
+      \       addr = b & 0xF\n            if ver == 0:\n                chars = ((c\
+      \ >> 8) & 0xFF, c & 0xFF, (d >> 8) & 0xFF, d & 0xFF)\n                base =\
+      \ addr * 4\n            else:\n                chars = ((d >> 8) & 0xFF, d &\
+      \ 0xFF)\n                base = addr * 2\n            for k, ch in enumerate(chars):\n\
+      \                if ch == 0x0D or (32 <= ch < 127):\n                    if\
+      \ base + k < 64:\n                        self.rt[base + k] = chr(ch)\n    \
+      \        self._emit()\n\n    def work(self, input_items, output_items):\n  \
+      \      for b in input_items[0]:\n            self.reg = ((self.reg << 1) | int(b\
+      \ & 1)) & 0x3FFFFFF\n            self.bit_idx += 1\n\n            if not self.synced:\n\
+      \                if (self.bit_idx % 6000) == 0:\n                    print(f\"\
+      [RDS] Searching for sync... ({self.bit_idx} bits rx)\", flush=True)\n      \
+      \          blk_num = OFFSETS.get(calc_offset(self.reg), -1)\n              \
+      \  if blk_num >= 0:\n                    prev_idx, prev_blk, prev_data = self.last_hit\n\
+      \                    data = (self.reg >> 10) & 0xFFFF\n                    if\
+      \ self.bit_idx - prev_idx == 26 and blk_num in EXPECTED_NEXT.get(prev_blk, ()):\n\
+      \                        self.synced = True\n                        self.bits_in_blk\
+      \ = 0\n                        self.bad_blks = 0\n                        self.group\
+      \ = [None, None, None, None]\n                        self.expected_blk = (blk_num\
+      \ + 1) % 4\n                        print(\"[RDS] Block sync locked\", flush=True)\n\
+      \                        self._handle_block(prev_blk, prev_data)\n         \
+      \               self._handle_block(blk_num, data)\n                    else:\n\
+      \                        self.last_hit = (self.bit_idx, blk_num, data)\n   \
+      \         else:\n                self.bits_in_blk += 1\n                if self.bits_in_blk\
+      \ == 26:\n                    self.bits_in_blk = 0\n                    if self.expected_blk\
+      \ == 0:\n                        self.group = [None, None, None, None]\n\n \
+      \                   blk_num = OFFSETS.get(calc_offset(self.reg), -1)\n     \
+      \               if blk_num == self.expected_blk:\n                        self.bad_blks\
+      \ = 0\n                        self.win_ok += 1\n                        self._handle_block(blk_num,\
+      \ (self.reg >> 10) & 0xFFFF)\n                    else:\n                  \
+      \      self.group[self.expected_blk] = None\n                        self.bad_blks\
+      \ += 1\n                        self.win_err += 1\n                        if\
+      \ self.bad_blks >= 8:\n                            self.synced = False\n   \
+      \                         self.group = [None, None, None, None]\n          \
+      \                  self.ps_buf = [\" \"] * 8\n                            self.ps_mask\
+      \ = 0\n                            self.last_hit = (-999, -1, 0)\n         \
+      \                   print(\"[RDS] Sync lost, re-acquiring...\", flush=True)\n\
+      \                    self.expected_blk = (self.expected_blk + 1) % 4\n\n   \
+      \                 tot = self.win_ok + self.win_err\n                    if tot\
+      \ >= 180:\n                        pct = 100.0 * self.win_ok / tot\n       \
+      \                 print(f\"[RDS STAT] Valid blocks: {self.win_ok}/{tot} ({pct:.1f}%)\"\
+      , flush=True)\n                        self.win_ok = 0\n                   \
+      \     self.win_err = 0\n        return len(input_items[0])\n\n\n\n\n\n\n\n\n\
+      \n\n\n\n\n\n\n# import time\n# import numpy as np\n# from gnuradio import gr\n\
+      \n# # IEC 62106 offset words (CRC-10 poly x^10+x^8+x^7+x^5+x^4+x^3+1 -> 0x1B9)\n\
+      # OFFSETS = {0x0FC: 0, 0x198: 1, 0x168: 2, 0x350: 2, 0x1B4: 3}\n# EXPECTED_NEXT\
+      \ = {0: (1,), 1: (2,), 2: (3,), 3: (0,)}\n\n\n# def calc_offset(reg26: int)\
+      \ -> int:\n#     data = (reg26 >> 10) & 0xFFFF\n#     rx_chk = reg26 & 0x3FF\n\
+      #     crc = 0\n#     for i in range(15, -1, -1):\n#         fb = ((data >> i)\
+      \ & 1) ^ ((crc >> 9) & 1)\n#         crc = (crc << 1) & 0x3FF\n#         if\
+      \ fb:\n#             crc ^= 0x1B9\n#     return crc ^ rx_chk\n\n\n# def pi_to_callsign(pi:\
+      \ int) -> str:\n#     if 0xAF10 <= pi <= 0xAF99:\n#         pi = (pi & 0x00FF)\
+      \ << 8\n#     elif 0xA100 <= pi <= 0xA9FF:\n#         pi = ((pi & 0x0F00) <<\
+      \ 4) | (pi & 0x00FF)\n\n#     if 0x1000 <= pi <= 0x54A7:\n#         v, prefix\
+      \ = pi - 0x1000, \"K\"\n#     elif 0x54A8 <= pi <= 0x994F:\n#         v, prefix\
+      \ = pi - 0x54A8, \"W\"\n#     else:\n#         return \"\"\n#     c1, rem =\
+      \ divmod(v, 676)\n#     c2, c3 = divmod(rem, 26)\n#     return f\"{prefix}{chr(65\
+      \ + c1)}{chr(65 + c2)}{chr(65 + c3)}\"\n\n\n# class blk(gr.sync_block):\n# \
+      \    \"\"\"1187.5 bps RDS block sync, CRC checker, callsign, AF, and text decoder.\"\
+      \"\"\n\n#     def __init__(self, output_file=\"rds_info.txt\"):\n#         gr.sync_block.__init__(\n\
+      #             self,\n#             name=\"RDS Python Decoder\",\n#         \
+      \    in_sig=[np.uint8],\n#             out_sig=None,\n#         )\n#       \
+      \  self.output_file = output_file\n\n#         # Sync & quality stats\n#   \
+      \      self.reg = 0\n#         self.bit_idx = 0\n#         self.synced = False\n\
+      #         self.bits_in_blk = 0\n#         self.expected_blk = 0\n#         self.bad_blks\
+      \ = 0\n#         self.last_hit = (-999, -1, 0)\n#         self.win_ok = 0\n\
+      #         self.win_err = 0\n\n#         # Decoded station state\n#         self.group\
+      \ = [None, None, None, None]\n#         self.pi = None\n#         self.pending_pi\
+      \ = None\n#         self.ps = [\" \"] * 8\n#         self.ps_mask = 0\n#   \
+      \      self.rt = [\" \"] * 64\n#         self.rt_ab = None\n#         self.af_mhz\
+      \ = set()\n#         self.last_printed = \"\"\n\n#     def _reset_station_fields(self):\n\
+      #         self.ps = [\" \"] * 8\n#         self.ps_mask = 0\n#         self.rt\
+      \ = [\" \"] * 64\n#         self.rt_ab = None\n#         self.af_mhz = set()\n\
+      \n#     def _emit(self):\n#         pi_str = f\"0x{self.pi:04X}\" if self.pi\
+      \ is not None else \"----\"\n#         call = pi_to_callsign(self.pi) if self.pi\
+      \ is not None else \"\"\n#         call_str = f\" ({call})\" if call else \"\
+      \"\n#         af_str = \"\"\n#         if self.af_mhz:\n#             af_list\
+      \ = \", \".join(f\"{f:.1f}\" for f in sorted(self.af_mhz))\n#             af_str\
+      \ = f\" | AF=[{af_list} MHz]\"\n#         ps_str = \"\".join(self.ps).rstrip()\n\
+      #         rt_str = \"\".join(self.rt).split(\"\\r\")[0].rstrip()\n\n#      \
+      \   line = f\"[RDS] PI={pi_str}{call_str}{af_str} | PS='{ps_str}' | RT='{rt_str}'\"\
+      \n#         if line != self.last_printed:\n#             print(line, flush=True)\n\
+      #             self.last_printed = line\n#             if self.output_file:\n\
+      #                 try:\n#                     with open(self.output_file, \"\
+      w\") as f:\n#                         f.write(f\"Updated: {time.strftime('%Y-%m-%d\
+      \ %H:%M:%S')}\\n{line}\\n\")\n#                 except OSError:\n#         \
+      \            pass\n\n#     def _handle_block(self, blk_num: int, data: int):\n\
+      #         if blk_num == 0:\n#             self.group = [data, None, None, None]\n\
+      #             if self.pi is None:\n#                 self.pi = data\n#     \
+      \            self.pending_pi = None\n#             elif data != self.pi:\n#\
+      \                 if data == self.pending_pi:\n#                     self.pi\
+      \ = data\n#                     self.pending_pi = None\n#                  \
+      \   self._reset_station_fields()\n#                 else:\n#               \
+      \      self.pending_pi = data\n#             else:\n#                 self.pending_pi\
+      \ = None\n#             return\n\n#         self.group[blk_num] = data\n#  \
+      \       if blk_num != 3 or self.group[1] is None:\n#             return\n\n\
+      #         b, c, d = self.group[1], self.group[2], self.group[3]\n#         gtype\
+      \ = (b >> 12) & 0xF\n#         ver = (b >> 11) & 1  # 0=A, 1=B\n\n#        \
+      \ # Group 0A / 0B: Station Name (PS) + Group 0A Alternative Frequencies\n# \
+      \        if gtype == 0:\n#             if ver == 0 and c is not None:\n#   \
+      \              b1, b2 = (c >> 8) & 0xFF, c & 0xFF\n#                 if b1 !=\
+      \ 250:\n#                     for code in (b1, b2):\n#                     \
+      \    if 1 <= code <= 204:\n#                             self.af_mhz.add(round(87.5\
+      \ + code * 0.1, 1))\n\n#             seg_idx = b & 0x3\n#             if seg_idx\
+      \ == 0:\n#                 self.ps_buf = [\" \"] * 8\n#                 self.ps_mask\
+      \ = 0\n#             seg = seg_idx * 2\n#             for k, ch in enumerate(((d\
+      \ >> 8) & 0xFF, d & 0xFF)):\n#                 if 32 <= ch < 127:\n#       \
+      \              self.ps_buf[seg + k] = chr(ch)\n#             self.ps_mask |=\
+      \ (1 << seg_idx)\n#             if self.ps_mask == 0x0F:\n#                \
+      \ self.ps = list(self.ps_buf)\n#                 self.ps_mask = 0\n#       \
+      \          self._emit()\n\n#             # seg = (b & 0x3) * 2\n#          \
+      \   # for k, ch in enumerate(((d >> 8) & 0xFF, d & 0xFF)):\n#             #\
+      \     if 32 <= ch < 127:\n#             #         self.ps[seg + k] = chr(ch)\n\
+      #             # self._emit()\n\n#         # Group 2A (64-char) / 2B (32-char):\
+      \ RadioText\n#         elif gtype == 2:\n#             if ver == 0 and c is\
+      \ None:\n#                 return  # Never write partial/stale Group 2A segments\n\
+      #             ab = (b >> 4) & 1\n#             if self.rt_ab is not None and\
+      \ ab != self.rt_ab:\n#                 self.rt = [\" \"] * 64\n#           \
+      \  self.rt_ab = ab\n#             addr = b & 0xF\n#             if ver == 0:\n\
+      #                 chars = ((c >> 8) & 0xFF, c & 0xFF, (d >> 8) & 0xFF, d & 0xFF)\n\
+      #                 base = addr * 4\n#             else:\n#                 chars\
+      \ = ((d >> 8) & 0xFF, d & 0xFF)\n#                 base = addr * 2\n#      \
+      \       for k, ch in enumerate(chars):\n#                 if ch == 0x0D or (32\
+      \ <= ch < 127):\n#                     if base + k < 64:\n#                \
+      \         self.rt[base + k] = chr(ch)\n#             self._emit()\n\n#     def\
+      \ work(self, input_items, output_items):\n#         for b in input_items[0]:\n\
+      #             self.reg = ((self.reg << 1) | int(b & 1)) & 0x3FFFFFF\n#     \
+      \        self.bit_idx += 1\n\n#             if not self.synced:\n#         \
+      \        blk_num = OFFSETS.get(calc_offset(self.reg), -1)\n#               \
+      \  if blk_num >= 0:\n#                     prev_idx, prev_blk, prev_data = self.last_hit\n\
+      #                     data = (self.reg >> 10) & 0xFFFF\n#                  \
+      \   if self.bit_idx - prev_idx == 26 and blk_num in EXPECTED_NEXT.get(prev_blk,\
+      \ ()):\n#                         self.synced = True\n#                    \
+      \     self.bits_in_blk = 0\n#                         self.bad_blks = 0\n# \
+      \                        self.group = [None, None, None, None]\n#          \
+      \               self.expected_blk = (blk_num + 1) % 4\n#                   \
+      \      print(\"[RDS] Block sync locked\", flush=True)\n#                   \
+      \      self._handle_block(prev_blk, prev_data)\n#                         self._handle_block(blk_num,\
+      \ data)\n#                     else:\n#                         self.last_hit\
+      \ = (self.bit_idx, blk_num, data)\n#             else:\n#                 self.bits_in_blk\
+      \ += 1\n#                 if self.bits_in_blk == 26:\n#                    \
+      \ self.bits_in_blk = 0\n#                     if self.expected_blk == 0:\n#\
+      \                         self.group = [None, None, None, None]\n\n#       \
+      \              blk_num = OFFSETS.get(calc_offset(self.reg), -1)\n#         \
+      \            if blk_num == self.expected_blk:\n#                         self.bad_blks\
+      \ = 0\n#                         self.win_ok += 1\n#                       \
+      \  self._handle_block(blk_num, (self.reg >> 10) & 0xFFFF)\n#               \
+      \      else:\n#                         self.group[self.expected_blk] = None\n\
+      #                         self.bad_blks += 1\n#                         self.win_err\
+      \ += 1\n#                         if self.bad_blks >= 8:\n#                \
+      \             self.synced = False\n#                             self.group\
+      \ = [None, None, None, None]\n#                             self.last_hit =\
+      \ (-999, -1, 0)\n#                             print(\"[RDS] Sync lost, re-acquiring...\"\
+      , flush=True)\n#                     self.expected_blk = (self.expected_blk\
+      \ + 1) % 4\n\n#                     tot = self.win_ok + self.win_err\n#    \
+      \                 if tot >= 180:\n#                         pct = 100.0 * self.win_ok\
+      \ / tot\n#                         print(f\"[RDS STAT] Valid blocks: {self.win_ok}/{tot}\
+      \ ({pct:.1f}%)\", flush=True)\n#                         self.win_ok = 0\n#\
+      \                         self.win_err = 0\n#         return len(input_items[0])\n\
+      \n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n# import time\n# import numpy as np\n\
+      # from gnuradio import gr\n\n# # IEC 62106 offset words (CRC-10 poly x^10+x^8+x^7+x^5+x^4+x^3+1\
+      \ -> 0x1B9)\n# OFFSETS = {0x0FC: 0, 0x198: 1, 0x168: 2, 0x350: 2, 0x1B4: 3}\n\
+      # EXPECTED_NEXT = {0: (1,), 1: (2,), 2: (3,), 3: (0,)}\n\n\n# def calc_offset(reg26:\
+      \ int) -> int:\n#     data = (reg26 >> 10) & 0xFFFF\n#     rx_chk = reg26 &\
+      \ 0x3FF\n#     crc = 0\n#     for i in range(15, -1, -1):\n#         fb = ((data\
+      \ >> i) & 1) ^ ((crc >> 9) & 1)\n#         crc = (crc << 1) & 0x3FF\n#     \
+      \    if fb:\n#             crc ^= 0x1B9\n#     return crc ^ rx_chk\n\n\n# def\
+      \ pi_to_callsign(pi: int) -> str:\n#     # Reverse NRSC-4-B zero-nibble exceptions\
+      \ before standard K/W decode\n#     if 0xAF10 <= pi <= 0xAF99:\n#         pi\
+      \ = (pi & 0x00FF) << 8\n#     elif 0xA100 <= pi <= 0xA9FF:\n#         pi = ((pi\
+      \ & 0x0F00) << 4) | (pi & 0x00FF)\n\n#     if 0x1000 <= pi <= 0x54A7:\n#   \
+      \      v, prefix = pi - 0x1000, \"K\"\n#     elif 0x54A8 <= pi <= 0x994F:\n\
+      #         v, prefix = pi - 0x54A8, \"W\"\n#     else:\n#         return \"\"\
+      \n#     c1, rem = divmod(v, 676)\n#     c2, c3 = divmod(rem, 26)\n#     return\
+      \ f\"{prefix}{chr(65 + c1)}{chr(65 + c2)}{chr(65 + c3)}\"\n\n\n# class blk(gr.sync_block):\n\
+      #     \"\"\"First-principles 1187.5 bps RDS block sync, CRC checker, callsign,\
+      \ AF, and text decoder.\"\"\"\n\n#     def __init__(self, output_file=\"rds_info.txt\"\
+      ):\n#         gr.sync_block.__init__(\n#             self,\n#             name=\"\
+      RDS Python Decoder\",\n#             in_sig=[np.uint8],\n#             out_sig=None,\n\
+      #         )\n#         self.output_file = \"rds_info.txt\" # output_file\n\n\
+      #         # Sync state\n#         self.reg = 0\n#         self.bit_idx = 0\n\
+      #         self.synced = False\n#         self.bits_in_blk = 0\n#         self.expected_blk\
+      \ = 0\n#         self.bad_blks = 0\n#         self.last_hit = (-999, -1, 0)\
+      \  # (bit_idx, blk_num, data)\n\n#         # Decoded station state\n#      \
+      \   self.group = [None, None, None, None]\n#         self.pi = None\n#     \
+      \    self.pending_pi = None\n#         self.ps = [\" \"] * 8\n#         self.rt\
+      \ = [\" \"] * 64\n#         self.rt_ab = None\n#         self.af_mhz = set()\n\
+      #         self.last_printed = \"\"\n\n#     def _reset_station_fields(self):\n\
+      #         self.ps = [\" \"] * 8\n#         self.rt = [\" \"] * 64\n#       \
+      \  self.rt_ab = None\n#         self.af_mhz = set()\n\n#     def _emit(self):\n\
+      #         pi_str = f\"0x{self.pi:04X}\" if self.pi is not None else \"----\"\
+      \n#         call = pi_to_callsign(self.pi) if self.pi is not None else \"\"\n\
+      #         call_str = f\" ({call})\" if call else \"\"\n#         af_str = \"\
+      \"\n#         if self.af_mhz:\n#             af_list = \", \".join(f\"{f:.1f}\"\
+      \ for f in sorted(self.af_mhz))\n#             af_str = f\" | AF=[{af_list}\
+      \ MHz]\"\n#         ps_str = \"\".join(self.ps).rstrip()\n#         rt_str =\
+      \ \"\".join(self.rt).split(\"\\r\")[0].rstrip()\n\n#         line = f\"[RDS]\
+      \ PI={pi_str}{call_str}{af_str} | PS='{ps_str}' | RT='{rt_str}'\"\n#       \
+      \  if line != self.last_printed:\n#             print(line, flush=True)\n# \
+      \            self.last_printed = line\n#             if self.output_file:\n\
+      #                 try:\n#                     with open(self.output_file, \"\
+      w\") as f:\n#                         f.write(f\"Updated: {time.strftime('%Y-%m-%d\
+      \ %H:%M:%S')}\\n{line}\\n\")\n#                 except OSError:\n#         \
+      \            pass\n\n#     def _handle_block(self, blk_num: int, data: int):\n\
+      #         if blk_num == 0:\n#             self.group = [data, None, None, None]\n\
+      #             if self.pi is None:\n#                 self.pi = data\n#     \
+      \            self.pending_pi = None\n#             elif data != self.pi:\n#\
+      \                 # Require two matching Block A hits before resetting on station\
+      \ retune\n#                 if data == self.pending_pi:\n#                 \
+      \    self.pi = data\n#                     self.pending_pi = None\n#       \
+      \              self._reset_station_fields()\n#                 else:\n#    \
+      \                 self.pending_pi = data\n#             else:\n#           \
+      \      self.pending_pi = None\n#             return\n\n#         self.group[blk_num]\
+      \ = data\n#         if blk_num != 3 or self.group[1] is None:\n#           \
+      \  return\n\n#         b, c, d = self.group[1], self.group[2], self.group[3]\n\
+      #         gtype = (b >> 12) & 0xF\n#         ver = (b >> 11) & 1  # 0=A, 1=B\n\
+      \n#         # Group 0A / 0B: 8-char Program Service (Station Name) + Group 0A\
+      \ Alternative Frequencies\n#         if gtype == 0:\n#             if ver ==\
+      \ 0 and c is not None:\n#                 b1, b2 = (c >> 8) & 0xFF, c & 0xFF\n\
+      #                 if b1 != 250:  # 250 (0xFA) flags that b2 is an LF/MF code,\
+      \ not FM\n#                     for code in (b1, b2):\n#                   \
+      \      if 1 <= code <= 204:\n#                             self.af_mhz.add(round(87.5\
+      \ + code * 0.1, 1))\n#             seg = (b & 0x3) * 2\n#             for k,\
+      \ ch in enumerate(((d >> 8) & 0xFF, d & 0xFF)):\n#                 if 32 <=\
+      \ ch < 127:\n#                     self.ps[seg + k] = chr(ch)\n#           \
+      \  self._emit()\n\n#         # Group 2A (64-char) / 2B (32-char): RadioText\n\
+      #         elif gtype == 2:\n#             ab = (b >> 4) & 1\n#             if\
+      \ self.rt_ab is not None and ab != self.rt_ab:\n#                 self.rt =\
+      \ [\" \"] * 64\n#             self.rt_ab = ab\n#             addr = b & 0xF\n\
+      #             if ver == 0 and c is not None:\n#                 chars = ((c\
+      \ >> 8) & 0xFF, c & 0xFF, (d >> 8) & 0xFF, d & 0xFF)\n#                 base\
+      \ = addr * 4\n#             elif ver == 1:\n#                 chars = ((d >>\
+      \ 8) & 0xFF, d & 0xFF)\n#                 base = addr * 2\n#             else:\n\
+      #                 return\n#             for k, ch in enumerate(chars):\n#  \
+      \               if ch == 0x0D or (32 <= ch < 127):\n#                     if\
+      \ base + k < 64:\n#                         self.rt[base + k] = chr(ch)\n# \
+      \            self._emit()\n\n#     def work(self, input_items, output_items):\n\
+      #         for b in input_items[0]:\n#             self.reg = ((self.reg << 1)\
+      \ | int(b & 1)) & 0x3FFFFFF\n#             self.bit_idx += 1\n\n#          \
+      \   if not self.synced:\n#                 blk_num = OFFSETS.get(calc_offset(self.reg),\
+      \ -1)\n#                 if blk_num >= 0:\n#                     prev_idx, prev_blk,\
+      \ prev_data = self.last_hit\n#                     data = (self.reg >> 10) &\
+      \ 0xFFFF\n#                     if self.bit_idx - prev_idx == 26 and blk_num\
+      \ in EXPECTED_NEXT.get(prev_blk, ()):\n#                         self.synced\
+      \ = True\n#                         self.bits_in_blk = 0\n#                \
+      \         self.bad_blks = 0\n#                         self.expected_blk = (blk_num\
+      \ + 1) % 4\n#                         print(\"[RDS] Block sync locked\", flush=True)\n\
+      #                         self._handle_block(prev_blk, prev_data)\n#       \
+      \                  self._handle_block(blk_num, data)\n#                    \
+      \ else:\n#                         self.last_hit = (self.bit_idx, blk_num, data)\n\
+      #             else:\n#                 self.bits_in_blk += 1\n#            \
+      \     if self.bits_in_blk == 26:\n#                     self.bits_in_blk = 0\n\
+      #                     blk_num = OFFSETS.get(calc_offset(self.reg), -1)\n#  \
+      \                   if blk_num == self.expected_blk:\n#                    \
+      \     self.bad_blks = 0\n#                         self._handle_block(blk_num,\
+      \ (self.reg >> 10) & 0xFFFF)\n#                     else:\n#               \
+      \          self.bad_blks += 1\n#                         if self.bad_blks >=\
+      \ 8:\n#                             self.synced = False\n#                 \
+      \            self.last_hit = (-999, -1, 0)\n#                             print(\"\
+      [RDS] Sync lost, re-acquiring...\", flush=True)\n#                     self.expected_blk\
+      \ = (self.expected_blk + 1) % 4\n#         return len(input_items[0])\n\n\n\n\
+      \n\n\n\n\n\n\n\n\n\n\n# import numpy as np\n# from gnuradio import gr\n\n# #\
+      \ IEC 62106 offset words (CRC-10 poly x^10+x^8+x^7+x^5+x^4+x^3+1 -> 0x1B9)\n\
+      # OFFSETS = {0x0FC: 0, 0x198: 1, 0x168: 2, 0x350: 2, 0x1B4: 3}\n# EXPECTED_NEXT\
+      \ = {0: (1,), 1: (2,), 2: (3,), 3: (0,)}\n\n\n# def calc_offset(reg26: int)\
+      \ -> int:\n#     data = (reg26 >> 10) & 0xFFFF\n#     rx_chk = reg26 & 0x3FF\n\
+      #     crc = 0\n#     for i in range(15, -1, -1):\n#         fb = ((data >> i)\
+      \ & 1) ^ ((crc >> 9) & 1)\n#         crc = (crc << 1) & 0x3FF\n#         if\
+      \ fb:\n#             crc ^= 0x1B9\n#     return crc ^ rx_chk\n\n\n# def pi_to_callsign(pi:\
+      \ int) -> str:\n#     if 0x1000 <= pi <= 0x54A7:\n#         v, prefix = pi -\
+      \ 0x1000, \"K\"\n#     elif 0x54A8 <= pi <= 0x994F:\n#         v, prefix = pi\
+      \ - 0x54A8, \"W\"\n#     else:\n#         return \"\"\n#     c1, rem = divmod(v,\
+      \ 676)\n#     c2, c3 = divmod(rem, 26)\n#     return f\"{prefix}{chr(65 + c1)}{chr(65\
+      \ + c2)}{chr(65 + c3)}\"\n\n\n# class blk(gr.sync_block):\n#     \"\"\"First-principles\
+      \ 1187.5 bps RDS block sync, CRC checker, and PS/RT decoder.\"\"\"\n\n#    \
+      \ def __init__(self):\n#         gr.sync_block.__init__(\n#             self,\n\
+      #             name=\"RDS Python Decoder\",\n#             in_sig=[np.uint8],\n\
+      #             out_sig=None,\n#         )\n#         self.reg = 0\n#        \
+      \ self.bit_idx = 0\n#         self.synced = False\n#         self.bits_in_blk\
+      \ = 0\n#         self.expected_blk = 0\n#         self.bad_blks = 0\n#     \
+      \    self.last_hit = (-999, -1, 0)  # (bit_idx, blk_num, data)\n\n#        \
+      \ self.group = [None, None, None, None]\n#         self.pi = None\n#       \
+      \  self.ps = [\" \"] * 8\n#         self.rt = [\" \"] * 64\n#         self.rt_ab\
+      \ = None\n#         self.last_printed = \"\"\n\n#     def _emit(self):\n#  \
+      \       pi_str = f\"0x{self.pi:04X}\" if self.pi is not None else \"----\"\n\
+      #         call = pi_to_callsign(self.pi) if self.pi is not None else \"\"\n\
+      #         call_str = f\" ({call})\" if call else \"\"\n#         ps_str = \"\
+      \".join(self.ps).rstrip()\n#         rt_str = \"\".join(self.rt).split(\"\\\
+      r\")[0].rstrip()\n#         line = f\"[RDS] PI={pi_str}{call_str} | PS='{ps_str}'\
+      \ | RT='{rt_str}'\"\n#         if line != self.last_printed:\n#            \
+      \ print(line, flush=True)\n#             self.last_printed = line\n\n#     def\
+      \ _handle_block(self, blk_num: int, data: int):\n#         if blk_num == 0:\n\
+      #             self.group = [data, None, None, None]\n#             self.pi =\
+      \ data\n#             return\n\n#         self.group[blk_num] = data\n#    \
+      \     if blk_num != 3 or self.group[1] is None:\n#             return\n\n# \
+      \        b, c, d = self.group[1], self.group[2], self.group[3]\n#         gtype\
+      \ = (b >> 12) & 0xF\n#         ver = (b >> 11) & 1  # 0=A, 1=B\n\n#        \
+      \ # Group 0A / 0B: 8-char Program Service (Station Name)\n#         if gtype\
+      \ == 0:\n#             seg = (b & 0x3) * 2\n#             for k, ch in enumerate(((d\
+      \ >> 8) & 0xFF, d & 0xFF)):\n#                 if 32 <= ch < 127:\n#       \
+      \              self.ps[seg + k] = chr(ch)\n#             self._emit()\n\n# \
+      \        # Group 2A (64-char) / 2B (32-char): RadioText\n#         elif gtype\
+      \ == 2:\n#             ab = (b >> 4) & 1\n#             if self.rt_ab is not\
+      \ None and ab != self.rt_ab:\n#                 self.rt = [\" \"] * 64\n#  \
+      \           self.rt_ab = ab\n#             addr = b & 0xF\n#             if\
+      \ ver == 0 and c is not None:\n#                 chars = ((c >> 8) & 0xFF, c\
+      \ & 0xFF, (d >> 8) & 0xFF, d & 0xFF)\n#                 base = addr * 4\n# \
+      \            elif ver == 1:\n#                 chars = ((d >> 8) & 0xFF, d &\
+      \ 0xFF)\n#                 base = addr * 2\n#             else:\n#         \
+      \        return\n#             for k, ch in enumerate(chars):\n#           \
+      \      if ch == 0x0D or (32 <= ch < 127):\n#                     if base + k\
+      \ < 64:\n#                         self.rt[base + k] = chr(ch)\n#          \
+      \   self._emit()\n\n#     def work(self, input_items, output_items):\n#    \
+      \     for b in input_items[0]:\n#             self.reg = ((self.reg << 1) |\
+      \ int(b & 1)) & 0x3FFFFFF\n#             self.bit_idx += 1\n\n#            \
+      \ if not self.synced:\n#                 blk_num = OFFSETS.get(calc_offset(self.reg),\
+      \ -1)\n#                 if blk_num >= 0:\n#                     prev_idx, prev_blk,\
+      \ prev_data = self.last_hit\n#                     data = (self.reg >> 10) &\
+      \ 0xFFFF\n#                     if self.bit_idx - prev_idx == 26 and blk_num\
+      \ in EXPECTED_NEXT.get(prev_blk, ()):\n#                         self.synced\
+      \ = True\n#                         self.bits_in_blk = 0\n#                \
+      \         self.bad_blks = 0\n#                         self.expected_blk = (blk_num\
+      \ + 1) % 4\n#                         print(\"[RDS] Block sync locked\", flush=True)\n\
+      #                         self._handle_block(prev_blk, prev_data)\n#       \
+      \                  self._handle_block(blk_num, data)\n#                    \
+      \ else:\n#                         self.last_hit = (self.bit_idx, blk_num, data)\n\
+      #             else:\n#                 self.bits_in_blk += 1\n#            \
+      \     if self.bits_in_blk == 26:\n#                     self.bits_in_blk = 0\n\
+      #                     blk_num = OFFSETS.get(calc_offset(self.reg), -1)\n#  \
+      \                   if blk_num == self.expected_blk:\n#                    \
+      \     self.bad_blks = 0\n#                         self._handle_block(blk_num,\
+      \ (self.reg >> 10) & 0xFFFF)\n#                     else:\n#               \
+      \          self.bad_blks += 1\n#                         if self.bad_blks >=\
+      \ 8:\n#                             self.synced = False\n#                 \
+      \            self.last_hit = (-999, -1, 0)\n#                             print(\"\
+      [RDS] Sync lost, re-acquiring...\", flush=True)\n#                     self.expected_blk\
+      \ = (self.expected_blk + 1) % 4\n#         return len(input_items[0])"
+    affinity: ''
+    alias: ''
+    comment: ''
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    output_file: '''rds_info.txt'''
+  states:
+    _io_cache: ('RDS Python Decoder', 'blk', [('output_file', "'rds_info.txt'")],
+      [('0', 'byte', 1)], [], '1187.5 bps RDS block sync, CRC checker, callsign, AF,
+      and double-buffered text decoder.', ['output_file'])
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [576, 3008.0]
+    rotation: 0
+    state: enabled
+- name: fir_filter_xxx_0
+  id: fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: rds_band_pass_filter_taps
+    type: fcc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [360, 1296.0]
+    rotation: 0
+    state: enabled
+- name: fir_filter_xxx_0_0
+  id: fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: band_pass_filter_19kHz_taps
+    type: fcc
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [368, 1568.0]
+    rotation: 0
+    state: enabled
+- name: fir_filter_xxx_2
+  id: fir_filter_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_delay: '0'
+    taps: rrc_taps_manchester
+    type: ccf
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1552, 1312.0]
+    rotation: 0
+    state: enabled
+- name: helpers
+  id: epy_module
+  parameters:
+    alias: ''
+    comment: ''
+    source_code: "# this module will be imported in the into your flowgraph\n\ndef\
+      \ get_freqeuncy(nyquist_zone, base_freqeuncy, nyquist_freq=61.44e6):\n    \"\
+      \"\" Obtains relative freqeuncy in desired Nyquist Zone\"\"\"\n    \n    freq\
+      \ = None\n    if ((nyquist_zone % 2) == 0):\n        # even Nyquist Zone is\
+      \ flipped\n        freq = (nyquist_zone*nyquist_freq) - base_freqeuncy\n   \
+      \ else:\n        # odd Nyquist Zone is not flipped\n        freq = ((nyquist_zone\
+      \ - 1)*nyquist_freq) + base_freqeuncy\n\n    return freq\n\n\ndef get_base_freqeuncy(nyquist_zone,\
+      \ freq, nyquist_freq=61.44e6):\n    \"\"\" Obtains relative freqeuncy in desired\
+      \ Nyquist Zone\"\"\"\n    \n    base_freqeuncy = None\n    if ((nyquist_zone\
+      \ % 2) == 0):\n        # even Nyquist Zone is flipped\n        base_freqeuncy\
+      \ = (nyquist_zone*nyquist_freq) - freq\n    else:\n        # odd Nyquist Zone\
+      \ is not flipped\n        base_freqeuncy = freq - ((nyquist_zone - 1)*nyquist_freq)\n\
+      \n    return base_freqeuncy\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [408, 164.0]
+    rotation: 0
+    state: enabled
+- name: low_pass_filter_0
+  id: low_pass_filter
+  parameters:
+    affinity: ''
+    alias: ''
+    beta: '6.76'
+    comment: ''
+    cutoff_freq: chan_width//2
+    decim: int(samp_rate/working_samp_rate)
+    gain: '1'
+    interp: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: samp_rate
+    type: fir_filter_ccf
+    width: transition_width
+    win: window.WIN_KAISER
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [480, 368.0]
+    rotation: 0
+    state: enabled
+- name: low_pass_filter_1
+  id: low_pass_filter
+  parameters:
+    affinity: ''
+    alias: ''
+    beta: '6.76'
+    comment: ''
+    cutoff_freq: 6e3
+    decim: '10'
+    gain: '1'
+    interp: '1'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    samp_rate: samp_rate
+    type: fir_filter_ccf
+    width: 1e3
+    win: window.WIN_HAMMING
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 1280.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_const_sink_x_0_0
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: '"Costas Loop"'
+    nconnections: '1'
+    size: '1024'
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1208, 2176.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_const_sink_x_0_0_0
+  id: qtgui_const_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    grid: 'True'
+    gui_hint: ''
+    label1: ''
+    label10: ''
+    label2: ''
+    label3: ''
+    label4: ''
+    label5: ''
+    label6: ''
+    label7: ''
+    label8: ''
+    label9: ''
+    legend: 'True'
+    marker1: '0'
+    marker10: '0'
+    marker2: '0'
+    marker3: '0'
+    marker4: '0'
+    marker5: '0'
+    marker6: '0'
+    marker7: '0'
+    marker8: '0'
+    marker9: '0'
+    name: '"Symbol Sync"'
+    nconnections: '1'
+    size: '1024'
+    style1: '0'
+    style10: '0'
+    style2: '0'
+    style3: '0'
+    style4: '0'
+    style5: '0'
+    style6: '0'
+    style7: '0'
+    style8: '0'
+    style9: '0'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    xmax: '2'
+    xmin: '-2'
+    ymax: '2'
+    ymin: '-2'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [840, 2304.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '1.0'
+    axislabels: 'True'
+    bw: samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'True'
+    fc: freq
+    fftsize: '2048'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Raw FM Input"'
+    nconnections: '1'
+    norm_window: 'True'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_KAISER
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [464, 560.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '1.0'
+    axislabels: 'True'
+    bw: 19e3
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'True'
+    fc: '0'
+    fftsize: '2048'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"RRC Filtered RDS Spectrum"'
+    nconnections: '1'
+    norm_window: 'True'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_KAISER
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2032, 1520.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0_0_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '1.0'
+    axislabels: 'True'
+    bw: working_samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'True'
+    fc: '0'
+    fftsize: '2048'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"57 kHz Sub Carrier"'
+    nconnections: '1'
+    norm_window: 'True'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_KAISER
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [920, 1664.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0_0_0_0
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '1.0'
+    axislabels: 'True'
+    bw: working_samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'True'
+    fc: '0'
+    fftsize: '4096'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Demodulated FM"'
+    nconnections: '1'
+    norm_window: 'True'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_tag: '""'
+    type: float
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_KAISER
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [336, 928.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0_0_0_1
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '1.0'
+    axislabels: 'True'
+    bw: working_samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'True'
+    fc: '0'
+    fftsize: '2048'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Mixed RDS"'
+    nconnections: '1'
+    norm_window: 'True'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_KAISER
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1232, 1664.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_freq_sink_x_0_1
+  id: qtgui_freq_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    average: '1.0'
+    axislabels: 'True'
+    bw: working_samp_rate
+    color1: '"blue"'
+    color10: '"dark blue"'
+    color2: '"red"'
+    color3: '"green"'
+    color4: '"black"'
+    color5: '"cyan"'
+    color6: '"magenta"'
+    color7: '"yellow"'
+    color8: '"dark red"'
+    color9: '"dark green"'
+    comment: ''
+    ctrlpanel: 'True'
+    fc: '0'
+    fftsize: '2048'
+    freqhalf: 'True'
+    grid: 'True'
+    gui_hint: ''
+    label: Relative Gain
+    label1: ''
+    label10: ''''''
+    label2: ''''''
+    label3: ''''''
+    label4: ''''''
+    label5: ''''''
+    label6: ''''''
+    label7: ''''''
+    label8: ''''''
+    label9: ''''''
+    legend: 'True'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    name: '"Filtered"'
+    nconnections: '1'
+    norm_window: 'True'
+    showports: 'False'
+    tr_chan: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_AUTO
+    tr_tag: '""'
+    type: complex
+    units: dB
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    wintype: window.WIN_KAISER
+    ymax: '10'
+    ymin: '-140'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [768, 560.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '1024'
+    srate: 19e3
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2032, 1424.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0_0
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'True'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 3,4,1,4
+    label1: Frequency
+    label10: Signal 10
+    label2: Phase
+    label3: Error
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: Phase, Frequency and Error Signal
+    nconnections: '3'
+    size: '1024'
+    srate: 19e3
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: 2*3.1415926
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1216, 2256.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_0_1
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'False'
+    entags: 'True'
+    grid: 'False'
+    gui_hint: ''
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '""'
+    nconnections: '1'
+    size: '2048'
+    srate: 19e3
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [872, 2848.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_2
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'False'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'True'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 3,0,1,4
+    label1: Error
+    label10: Signal 10
+    label2: T_inst
+    label3: T_avg
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: Error Signal, Tinst, Tavg
+    nconnections: '3'
+    size: '1024'
+    srate: 19e3
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: float
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [856, 2408.0]
+    rotation: 0
+    state: enabled
+- name: rational_resampler_xxx_0
+  id: rational_resampler_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: int(working_samp_rate/1000)
+    fbw: '0'
+    interp: '32'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    taps: '[]'
+    type: fff
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [336, 784.0]
+    rotation: 0
+    state: enabled
+- name: rational_resampler_xxx_1
+  id: rational_resampler_xxx
+  parameters:
+    affinity: ''
+    alias: ''
+    comment: ''
+    decim: int(working_samp_rate / 10e3)
+    fbw: '0'
+    interp: '19'
+    maxoutbuf: '0'
+    minoutbuf: '0'
+    taps: '[]'
+    type: ccf
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1296, 1296.0]
+    rotation: 0
+    state: enabled
+- name: virtual_sink_0
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: fm_demodulated
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1056, 416.0]
+    rotation: 0
+    state: enabled
+- name: virtual_sink_0_0
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: rds_filtered
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [2032, 1328.0]
+    rotation: 0
+    state: enabled
+- name: virtual_sink_0_0_0
+  id: virtual_sink
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: rds_decoded
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1512, 2064.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_1
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: fm_demodulated
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [56, 1296.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_1_0
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: fm_demodulated
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [40, 800.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_1_0_0
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: rds_filtered
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [64, 2144.0]
+    rotation: 0
+    state: enabled
+- name: virtual_source_1_0_0_0
+  id: virtual_source
+  parameters:
+    alias: ''
+    comment: ''
+    stream_id: rds_decoded
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [56, 2864.0]
+    rotation: 0
+    state: enabled
+
+connections:
+- [analog_agc2_xx_0, '0', qtgui_freq_sink_x_0_0, '0']
+- [analog_agc2_xx_0, '0', qtgui_time_sink_x_0, '0']
+- [analog_agc2_xx_0, '0', virtual_sink_0_0, '0']
+- [analog_agc_xx_0, '0', blocks_multiply_xx_0, '0']
+- [analog_agc_xx_0, '0', blocks_multiply_xx_0, '1']
+- [analog_agc_xx_0, '0', blocks_multiply_xx_0, '2']
+- [analog_wfm_rcv_0, '0', virtual_sink_0, '0']
+- [blocks_char_to_float_0_0, '0', epy_block_0, '0']
+- [blocks_char_to_float_0_0, '0', qtgui_time_sink_x_0_1, '0']
+- [blocks_multiply_const_vxx_0, '0', audio_sink_0, '0']
+- [blocks_multiply_xx_0, '0', blocks_multiply_xx_1, '1']
+- [blocks_multiply_xx_0, '0', qtgui_freq_sink_x_0_0_0, '0']
+- [blocks_multiply_xx_1, '0', low_pass_filter_1, '0']
+- [digital_constellation_decoder_cb_0, '0', virtual_sink_0_0_0, '0']
+- [digital_costas_loop_cc_0, '0', digital_constellation_decoder_cb_0, '0']
+- [digital_costas_loop_cc_0, '0', qtgui_const_sink_x_0_0, '0']
+- [digital_costas_loop_cc_0, '1', qtgui_time_sink_x_0_0, '0']
+- [digital_costas_loop_cc_0, '2', qtgui_time_sink_x_0_0, '1']
+- [digital_costas_loop_cc_0, '3', qtgui_time_sink_x_0_0, '2']
+- [digital_diff_decoder_bb_0_0, '0', blocks_char_to_float_0_0, '0']
+- [digital_diff_decoder_bb_0_0, '0', epy_block_1, '0']
+- [digital_symbol_sync_xx_0_0, '0', digital_costas_loop_cc_0, '0']
+- [digital_symbol_sync_xx_0_0, '0', qtgui_const_sink_x_0_0_0, '0']
+- [digital_symbol_sync_xx_0_0, '1', qtgui_time_sink_x_2, '0']
+- [digital_symbol_sync_xx_0_0, '2', qtgui_time_sink_x_2, '1']
+- [digital_symbol_sync_xx_0_0, '3', qtgui_time_sink_x_2, '2']
+- [eclypse_z7_udp_source_0, '0', low_pass_filter_0, '0']
+- [eclypse_z7_udp_source_0, '0', qtgui_freq_sink_x_0, '0']
+- [fir_filter_xxx_0, '0', blocks_multiply_xx_1, '0']
+- [fir_filter_xxx_0_0, '0', analog_agc_xx_0, '0']
+- [fir_filter_xxx_2, '0', analog_agc2_xx_0, '0']
+- [low_pass_filter_0, '0', analog_wfm_rcv_0, '0']
+- [low_pass_filter_0, '0', qtgui_freq_sink_x_0_1, '0']
+- [low_pass_filter_1, '0', qtgui_freq_sink_x_0_0_0_1, '0']
+- [low_pass_filter_1, '0', rational_resampler_xxx_1, '0']
+- [rational_resampler_xxx_0, '0', blocks_multiply_const_vxx_0, '0']
+- [rational_resampler_xxx_1, '0', fir_filter_xxx_2, '0']
+- [virtual_source_1, '0', fir_filter_xxx_0, '0']
+- [virtual_source_1, '0', fir_filter_xxx_0_0, '0']
+- [virtual_source_1_0, '0', qtgui_freq_sink_x_0_0_0_0, '0']
+- [virtual_source_1_0, '0', rational_resampler_xxx_0, '0']
+- [virtual_source_1_0_0, '0', digital_symbol_sync_xx_0_0, '0']
+- [virtual_source_1_0_0_0, '0', digital_diff_decoder_bb_0_0, '0']
+
+metadata:
+  file_format: 1
+  grc_version: 3.10.9.2
