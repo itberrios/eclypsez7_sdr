@@ -3145,7 +3145,7 @@
             "value": "COE_File"
           },
           "Coefficient_File": {
-            "value": "../../../../../../../../dsp/fir_decim_32x_16b_LOADED.coe"
+            "value": "../../../../../../../../scripts/fir_decim_32x_16b_LOADED.coe"
           },
           "Coefficient_Fractional_Bits": {
             "value": "20"
@@ -3230,7 +3230,7 @@
             "value": "COE_File"
           },
           "Coefficient_File": {
-            "value": "../../../../../../../../dsp/fir_decim_32x_16b_LOADED.coe"
+            "value": "../../../../../../../../scripts/fir_decim_32x_16b_LOADED.coe"
           },
           "Coefficient_Fractional_Bits": {
             "value": "20"
