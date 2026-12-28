@@ -200,7 +200,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.qtgui_time_sink_x_0_1 = qtgui.time_sink_f(
             2048, #size
             19e3, #samp_rate
-            "", #name
+            "Decoded RDS Bitstream", #name
             1, #number of inputs
             None # parent
         )
@@ -211,7 +211,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
 
         self.qtgui_time_sink_x_0_1.enable_tags(True)
         self.qtgui_time_sink_x_0_1.set_trigger_mode(qtgui.TRIG_MODE_FREE, qtgui.TRIG_SLOPE_POS, 0.0, 0, 0, "")
-        self.qtgui_time_sink_x_0_1.enable_autoscale(False)
+        self.qtgui_time_sink_x_0_1.enable_autoscale(True)
         self.qtgui_time_sink_x_0_1.enable_grid(False)
         self.qtgui_time_sink_x_0_1.enable_axis_labels(True)
         self.qtgui_time_sink_x_0_1.enable_control_panel(False)
@@ -300,7 +300,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.qtgui_time_sink_x_0 = qtgui.time_sink_c(
             1024, #size
             19e3, #samp_rate
-            "", #name
+            "Filtered RDS Signal", #name
             1, #number of inputs
             None # parent
         )
@@ -348,90 +348,6 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
 
         self._qtgui_time_sink_x_0_win = sip.wrapinstance(self.qtgui_time_sink_x_0.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_time_sink_x_0_win)
-        self.qtgui_freq_sink_x_0_1 = qtgui.freq_sink_c(
-            2048, #size
-            window.WIN_KAISER, #wintype
-            0, #fc
-            working_samp_rate, #bw
-            "Filtered", #name
-            1,
-            None # parent
-        )
-        self.qtgui_freq_sink_x_0_1.set_update_time(0.10)
-        self.qtgui_freq_sink_x_0_1.set_y_axis((-140), 10)
-        self.qtgui_freq_sink_x_0_1.set_y_label('Relative Gain', 'dB')
-        self.qtgui_freq_sink_x_0_1.set_trigger_mode(qtgui.TRIG_MODE_AUTO, 0.0, 0, "")
-        self.qtgui_freq_sink_x_0_1.enable_autoscale(True)
-        self.qtgui_freq_sink_x_0_1.enable_grid(True)
-        self.qtgui_freq_sink_x_0_1.set_fft_average(1.0)
-        self.qtgui_freq_sink_x_0_1.enable_axis_labels(True)
-        self.qtgui_freq_sink_x_0_1.enable_control_panel(True)
-        self.qtgui_freq_sink_x_0_1.set_fft_window_normalized(True)
-
-
-
-        labels = ['', '', '', '', '',
-            '', '', '', '', '']
-        widths = [1, 1, 1, 1, 1,
-            1, 1, 1, 1, 1]
-        colors = ["blue", "red", "green", "black", "cyan",
-            "magenta", "yellow", "dark red", "dark green", "dark blue"]
-        alphas = [1.0, 1.0, 1.0, 1.0, 1.0,
-            1.0, 1.0, 1.0, 1.0, 1.0]
-
-        for i in range(1):
-            if len(labels[i]) == 0:
-                self.qtgui_freq_sink_x_0_1.set_line_label(i, "Data {0}".format(i))
-            else:
-                self.qtgui_freq_sink_x_0_1.set_line_label(i, labels[i])
-            self.qtgui_freq_sink_x_0_1.set_line_width(i, widths[i])
-            self.qtgui_freq_sink_x_0_1.set_line_color(i, colors[i])
-            self.qtgui_freq_sink_x_0_1.set_line_alpha(i, alphas[i])
-
-        self._qtgui_freq_sink_x_0_1_win = sip.wrapinstance(self.qtgui_freq_sink_x_0_1.qwidget(), Qt.QWidget)
-        self.top_layout.addWidget(self._qtgui_freq_sink_x_0_1_win)
-        self.qtgui_freq_sink_x_0_0_0_1 = qtgui.freq_sink_c(
-            2048, #size
-            window.WIN_KAISER, #wintype
-            0, #fc
-            working_samp_rate, #bw
-            "Mixed RDS", #name
-            1,
-            None # parent
-        )
-        self.qtgui_freq_sink_x_0_0_0_1.set_update_time(0.10)
-        self.qtgui_freq_sink_x_0_0_0_1.set_y_axis((-140), 10)
-        self.qtgui_freq_sink_x_0_0_0_1.set_y_label('Relative Gain', 'dB')
-        self.qtgui_freq_sink_x_0_0_0_1.set_trigger_mode(qtgui.TRIG_MODE_AUTO, 0.0, 0, "")
-        self.qtgui_freq_sink_x_0_0_0_1.enable_autoscale(True)
-        self.qtgui_freq_sink_x_0_0_0_1.enable_grid(True)
-        self.qtgui_freq_sink_x_0_0_0_1.set_fft_average(1.0)
-        self.qtgui_freq_sink_x_0_0_0_1.enable_axis_labels(True)
-        self.qtgui_freq_sink_x_0_0_0_1.enable_control_panel(True)
-        self.qtgui_freq_sink_x_0_0_0_1.set_fft_window_normalized(True)
-
-
-
-        labels = ['', '', '', '', '',
-            '', '', '', '', '']
-        widths = [1, 1, 1, 1, 1,
-            1, 1, 1, 1, 1]
-        colors = ["blue", "red", "green", "black", "cyan",
-            "magenta", "yellow", "dark red", "dark green", "dark blue"]
-        alphas = [1.0, 1.0, 1.0, 1.0, 1.0,
-            1.0, 1.0, 1.0, 1.0, 1.0]
-
-        for i in range(1):
-            if len(labels[i]) == 0:
-                self.qtgui_freq_sink_x_0_0_0_1.set_line_label(i, "Data {0}".format(i))
-            else:
-                self.qtgui_freq_sink_x_0_0_0_1.set_line_label(i, labels[i])
-            self.qtgui_freq_sink_x_0_0_0_1.set_line_width(i, widths[i])
-            self.qtgui_freq_sink_x_0_0_0_1.set_line_color(i, colors[i])
-            self.qtgui_freq_sink_x_0_0_0_1.set_line_alpha(i, alphas[i])
-
-        self._qtgui_freq_sink_x_0_0_0_1_win = sip.wrapinstance(self.qtgui_freq_sink_x_0_0_0_1.qwidget(), Qt.QWidget)
-        self.top_layout.addWidget(self._qtgui_freq_sink_x_0_0_0_1_win)
         self.qtgui_freq_sink_x_0_0_0_0 = qtgui.freq_sink_f(
             4096, #size
             window.WIN_KAISER, #wintype
@@ -475,48 +391,6 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
 
         self._qtgui_freq_sink_x_0_0_0_0_win = sip.wrapinstance(self.qtgui_freq_sink_x_0_0_0_0.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_freq_sink_x_0_0_0_0_win)
-        self.qtgui_freq_sink_x_0_0_0 = qtgui.freq_sink_c(
-            2048, #size
-            window.WIN_KAISER, #wintype
-            0, #fc
-            working_samp_rate, #bw
-            "57 kHz Sub Carrier", #name
-            1,
-            None # parent
-        )
-        self.qtgui_freq_sink_x_0_0_0.set_update_time(0.10)
-        self.qtgui_freq_sink_x_0_0_0.set_y_axis((-140), 10)
-        self.qtgui_freq_sink_x_0_0_0.set_y_label('Relative Gain', 'dB')
-        self.qtgui_freq_sink_x_0_0_0.set_trigger_mode(qtgui.TRIG_MODE_AUTO, 0.0, 0, "")
-        self.qtgui_freq_sink_x_0_0_0.enable_autoscale(True)
-        self.qtgui_freq_sink_x_0_0_0.enable_grid(True)
-        self.qtgui_freq_sink_x_0_0_0.set_fft_average(1.0)
-        self.qtgui_freq_sink_x_0_0_0.enable_axis_labels(True)
-        self.qtgui_freq_sink_x_0_0_0.enable_control_panel(True)
-        self.qtgui_freq_sink_x_0_0_0.set_fft_window_normalized(True)
-
-
-
-        labels = ['', '', '', '', '',
-            '', '', '', '', '']
-        widths = [1, 1, 1, 1, 1,
-            1, 1, 1, 1, 1]
-        colors = ["blue", "red", "green", "black", "cyan",
-            "magenta", "yellow", "dark red", "dark green", "dark blue"]
-        alphas = [1.0, 1.0, 1.0, 1.0, 1.0,
-            1.0, 1.0, 1.0, 1.0, 1.0]
-
-        for i in range(1):
-            if len(labels[i]) == 0:
-                self.qtgui_freq_sink_x_0_0_0.set_line_label(i, "Data {0}".format(i))
-            else:
-                self.qtgui_freq_sink_x_0_0_0.set_line_label(i, labels[i])
-            self.qtgui_freq_sink_x_0_0_0.set_line_width(i, widths[i])
-            self.qtgui_freq_sink_x_0_0_0.set_line_color(i, colors[i])
-            self.qtgui_freq_sink_x_0_0_0.set_line_alpha(i, alphas[i])
-
-        self._qtgui_freq_sink_x_0_0_0_win = sip.wrapinstance(self.qtgui_freq_sink_x_0_0_0.qwidget(), Qt.QWidget)
-        self.top_layout.addWidget(self._qtgui_freq_sink_x_0_0_0_win)
         self.qtgui_freq_sink_x_0_0 = qtgui.freq_sink_c(
             2048, #size
             window.WIN_KAISER, #wintype
@@ -833,20 +707,19 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.connect((self.blocks_char_to_float_0_0, 0), (self.qtgui_time_sink_x_0_1, 0))
         self.connect((self.blocks_multiply_const_vxx_0, 0), (self.audio_sink_0, 0))
         self.connect((self.blocks_multiply_xx_0, 0), (self.blocks_multiply_xx_1, 1))
-        self.connect((self.blocks_multiply_xx_0, 0), (self.qtgui_freq_sink_x_0_0_0, 0))
         self.connect((self.blocks_multiply_xx_1, 0), (self.low_pass_filter_1, 0))
         self.connect((self.digital_constellation_decoder_cb_0, 0), (self.digital_diff_decoder_bb_0_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 0), (self.digital_constellation_decoder_cb_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 0), (self.qtgui_const_sink_x_0_0, 0))
-        self.connect((self.digital_costas_loop_cc_0, 1), (self.qtgui_time_sink_x_0_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 3), (self.qtgui_time_sink_x_0_0, 2))
+        self.connect((self.digital_costas_loop_cc_0, 1), (self.qtgui_time_sink_x_0_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 2), (self.qtgui_time_sink_x_0_0, 1))
         self.connect((self.digital_diff_decoder_bb_0_0, 0), (self.blocks_char_to_float_0_0, 0))
         self.connect((self.digital_diff_decoder_bb_0_0, 0), (self.epy_block_1, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 0), (self.digital_costas_loop_cc_0, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 0), (self.qtgui_const_sink_x_0_0_0, 0))
-        self.connect((self.digital_symbol_sync_xx_0_0, 2), (self.qtgui_time_sink_x_2, 1))
         self.connect((self.digital_symbol_sync_xx_0_0, 1), (self.qtgui_time_sink_x_2, 0))
+        self.connect((self.digital_symbol_sync_xx_0_0, 2), (self.qtgui_time_sink_x_2, 1))
         self.connect((self.digital_symbol_sync_xx_0_0, 3), (self.qtgui_time_sink_x_2, 2))
         self.connect((self.eclypse_z7_udp_source_0, 0), (self.low_pass_filter_0, 0))
         self.connect((self.eclypse_z7_udp_source_0, 0), (self.qtgui_freq_sink_x_0, 0))
@@ -854,8 +727,6 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.connect((self.fir_filter_xxx_0_0, 0), (self.analog_agc_xx_0, 0))
         self.connect((self.fir_filter_xxx_2, 0), (self.analog_agc2_xx_0, 0))
         self.connect((self.low_pass_filter_0, 0), (self.analog_wfm_rcv_0, 0))
-        self.connect((self.low_pass_filter_0, 0), (self.qtgui_freq_sink_x_0_1, 0))
-        self.connect((self.low_pass_filter_1, 0), (self.qtgui_freq_sink_x_0_0_0_1, 0))
         self.connect((self.low_pass_filter_1, 0), (self.rational_resampler_xxx_1, 0))
         self.connect((self.rational_resampler_xxx_0, 0), (self.blocks_multiply_const_vxx_0, 0))
         self.connect((self.rational_resampler_xxx_1, 0), (self.fir_filter_xxx_2, 0))
@@ -925,10 +796,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.working_samp_rate = working_samp_rate
         self.set_band_pass_filter_19kHz_taps(firdes.complex_band_pass(3, self.working_samp_rate, -19.8e3, -18.2e3, 200, window.WIN_BLACKMAN, 6.76))
         self.set_rds_band_pass_filter_taps(firdes.complex_band_pass(3.0, self.working_samp_rate, 54e3, 60e3, 1e3, window.WIN_BLACKMAN, 6.76))
-        self.qtgui_freq_sink_x_0_0_0.set_frequency_range(0, self.working_samp_rate)
         self.qtgui_freq_sink_x_0_0_0_0.set_frequency_range(0, self.working_samp_rate)
-        self.qtgui_freq_sink_x_0_0_0_1.set_frequency_range(0, self.working_samp_rate)
-        self.qtgui_freq_sink_x_0_1.set_frequency_range(0, self.working_samp_rate)
 
     def get_samp_rate(self):
         return self.samp_rate
