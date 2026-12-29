@@ -166,6 +166,34 @@ def write_int_coe(filepath: Path, h_int: np.ndarray, meta: dict):
     print(f"[INFO] Wrote {filepath.resolve()}")
 
 
+def write_float_coe(filepath: Path, h_float_dc: np.ndarray, meta: dict):
+    """
+    Write DC-normalized float64 coefficients (sum = 1.0 -> 0.00 dB DC in Vivado)
+    for Vivado FIR Compiler: Quantize_Only + Best Precision Fractional Bits (18-bit Signed).
+    """
+    # Normalize prototype filter sum to exact 1.0 (0.00 dB at DC in Vivado Freq Response)
+    taps_dc = h_float_dc / np.sum(h_float_dc)
+
+    with open(filepath, "w", encoding="utf-8") as f:
+        f.write(
+            f"; Vivado {meta['l_fir']}/{meta['m_fir']} Fractional CIC-Comp FIR "
+            f"(firwin2 Kaiser {meta['kaiser_atten_db']:.0f} dB, Normalized Float Coeffs)\n"
+            f"; CIC: N={meta['n_stages']}, D={meta['diff_delay']}, "
+            f"R_range=[{meta['r_min']}..{meta['r_max']}], R_opt={meta['r_opt']}\n"
+            f"; FIR: {meta['num_taps']} taps ({meta['taps_per_branch']}/branch), "
+            f"Vivado setting: Quantize_Only + Best Precision, Signed {meta['coef_bits']}-bit\n"
+        )
+        f.write("radix=10;\n")
+        f.write("coefdata=\n")
+        strs = [f"{c:0.18f}" for c in taps_dc]
+        lines = [", ".join(strs[i : i + 4]) for i in range(0, len(strs), 4)]
+        f.write(",\n".join(lines) + ";\n")
+    print(
+        f"[INFO] Wrote {filepath.resolve()} "
+        f"({len(taps_dc)} taps, sum={np.sum(taps_dc):.12f}, peak={np.max(np.abs(taps_dc)):.6f})"
+    )
+
+
 def print_summary(h_quant_norm: np.ndarray, h_int: np.ndarray, meta: dict):
     """Print Vivado FIR Compiler settings and quantitative filter metrics across R_min..R_max."""
     n_fft = 65536
@@ -403,11 +431,13 @@ if __name__ == "__main__":
     COEF_BITS       = 18        # 18-bit signed integers (native DSP48E1 B-port)
     PASSBAND_RATIO  = 0.80      # Flat passband fraction of output Nyquist
     KAISER_ATTEN_DB = 90.0      # Target Kaiser window stopband attenuation in dB
+    COE_TYPE        = 'float'   # coefficeint type 'float' -normalized float, 'int' unnormalized int
     OUTPUT_FILE     = Path(
-        f"fir_cic_comp_firwin2_L{L_FIR}_M{M_FIR}_N{N_STAGES}_R{R_CIC_MIN}-{R_CIC_MAX}_{NUM_TAPS}taps_{COEF_BITS}b_int.coe"
+        f"L{L_FIR}_M{M_FIR}_N{N_STAGES}_R{R_CIC_MIN}-{R_CIC_MAX}_{NUM_TAPS}taps_{COEF_BITS}b_{COE_TYPE}.coe"
     )
     # =========================================================================
 
+    # design FIR compensation filter
     h_flt, h_qnt, h_int, meta = design_cic_comp_firwin2(
         fs_in_hz=FS_IN_HZ,
         r_min=R_CIC_MIN,
@@ -422,7 +452,13 @@ if __name__ == "__main__":
         kaiser_atten_db=KAISER_ATTEN_DB,
     )
 
-    write_int_coe(OUTPUT_FILE, h_int, meta)
+    # write coefficeints to .coe file
+    if COE_TYPE.lower() == "float":
+        write_float_coe(OUTPUT_FILE, h_flt, meta)
+    else:
+        write_int_coe(OUTPUT_FILE, h_int, meta)
+
+    # summarize and plot
     print_summary(h_qnt, h_int, meta)
     plot_cic_comp_multirate(h_qnt, meta)
     plot_system_aliasing(h_flt, h_qnt, meta, plot_r_cic=PLOT_R_CIC)
