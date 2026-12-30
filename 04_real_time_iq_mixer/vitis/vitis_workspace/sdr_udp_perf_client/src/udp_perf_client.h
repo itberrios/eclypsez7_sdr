@@ -75,7 +75,7 @@ struct perf_stats {
 #define UDP_CONN_PORT               5001
 
 /* Time in seconds to transmit packets (set to 0 for infinite streaming) */
-#define UDP_TIME_INTERVAL           60
+#define UDP_TIME_INTERVAL           10
 
 /* Server to connect with */
 #define UDP_SERVER_IP_ADDRESS       "192.168.1.100"
@@ -107,15 +107,15 @@ struct perf_stats {
 /* ========================================================================= */
 #define SAMPLING_FREQ_HZ            122880000.0  /* 122.88 MSPS ADC Master Clock     */
 #define ACCUMULATOR_BITS            32           /* 32-bit DDS Phase Accumulator     */
-#define NCO_CH1_FREQ                90000000.0 // 29780000.0   /* Default Ch1 NCO: 29.78 MHz       */
-#define NCO_CH2_FREQ                100000000.0 // 95500000.0   /* Default Ch2 NCO: 95.50 MHz       */
+#define NCO_CH1_FREQ                29780000.0   /* Default Ch1 NCO: 29.78 MHz       */
+#define NCO_CH2_FREQ                95500000.0   /* Default Ch2 NCO: 95.50 MHz       */
 
 /*
  * Default CIC Decimation Factor (valid hardware range: 4 to 2048).
  * Total Decimation = SDR_DEFAULT_CIC_RATE * (6 / 5).
  * Example: R_CIC = 32 -> FIR Output Rate = 122.88 MSPS / 32 * (5/6) = 3.20 MSPS/ch
  */
-#define SDR_DEFAULT_CIC_RATE       16U
+#define SDR_DEFAULT_CIC_RATE       512U
 
 /* ========================================================================= */
 /* Packet Header Layout (16 bytes total)                                     */
@@ -212,7 +212,7 @@ struct perf_stats {
  *      working set fits entirely inside the 512 KB L2 cache, halting natural
  *      L2 eviction and causing repeated stale packets.
  */
-#define ENABLE_TURBO                0
+#define ENABLE_TURBO                1
 
 
 /* Function Prototypes for SDR Hardware Control */
