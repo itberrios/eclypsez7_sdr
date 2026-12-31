@@ -75,7 +75,7 @@ struct perf_stats {
 #define UDP_CONN_PORT               5001
 
 /* Time in seconds to transmit packets (set to 0 for infinite streaming) */
-#define UDP_TIME_INTERVAL           300
+#define UDP_TIME_INTERVAL           30
 
 /* Server to connect with */
 #define UDP_SERVER_IP_ADDRESS       "192.168.1.100"

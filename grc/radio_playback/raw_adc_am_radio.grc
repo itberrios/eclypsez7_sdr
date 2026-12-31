@@ -151,7 +151,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [968, 332.0]
+    coordinate: [936, 340.0]
     rotation: 0
     state: enabled
 - name: analog_pll_carriertracking_cc_0
@@ -162,14 +162,14 @@ blocks:
     comment: ''
     max_freq: 65e-3
     maxoutbuf: '0'
-    min_freq: 65e-3
+    min_freq: -65e-3
     minoutbuf: '0'
-    w: 50e-3
+    w: 1.4*3.14/200
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [672, 460.0]
+    coordinate: [696, 468.0]
     rotation: 0
     state: enabled
 - name: analog_pwr_squelch_xx_0
@@ -216,7 +216,7 @@ blocks:
     alias: ''
     begin_tag: pmt.PMT_NIL
     comment: ''
-    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/02_raw_sdr_stream/data/sdr_ch1_raw_20261101_111507.bin
+    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/scripts/data/sdr_ch2_uint32_20261231_094937.bin
     length: '0'
     maxoutbuf: '0'
     minoutbuf: '0'
