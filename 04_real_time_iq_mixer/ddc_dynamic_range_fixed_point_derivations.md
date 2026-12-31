@@ -39,7 +39,7 @@ $$
 G_{\text{mix}} = 20\log_{10}\!\left(\frac{A/2}{A}\right) = 20\log_{10}(0.5) = -6.0206\text{ dB}
 $$
 
-**Why this does not cost $6\text{ dB}$ of SNR:**
+**Why this does not cost** $6\text{ dB}$ **of SNR:**
 
 * The real input tone power is $P_{\text{in}} = A^2/2$. After stripping the $-2\omega_0$ image, the complex baseband signal power is $P_{\text{bb}} = (A/2)^2 = A^2/4$ (a $-3.01\text{ dB}$ power drop).
 * The remaining $-3.01\text{ dB}$ is reference accounting: complex full scale ($P_{\text{FS,c}} = A^2$) is $2\times$ ($+3.01\text{ dB}$) the power of real full scale ($P_{\text{FS,real}} = A^2/2$).
@@ -115,10 +115,19 @@ $$
 \text{DR}_{\text{analog}}(BW) = \text{SNR}_{\text{ADC}} + \text{PG}
 $$
 
+**Baseline Cases for Perspective:**
+
+* **Raw ADC (No Downsampling, $BW = f_{\text{adc}}/2 = 61.44\text{ MHz}$):**
+  $$\text{PG} = 10\log_{10}\!\left(\frac{61.44\text{ MHz}}{61.44\text{ MHz}}\right) = 0.00\text{ dB} \implies \text{DR}_{\text{analog}} = 74.50\text{ dB}$$
+* **Minimum DDC Rate, Full Output Band ($R = 4$, $BW = 1.0 \cdot f_{\text{out}} = 25.60\text{ MHz}$):**
+  Even at the lowest supported CIC rate ($R = 4$) evaluated across the entire complex output rate ($1.0 \cdot f_{\text{out}}$), the combined CIC ($4\times$) and fractional FIR ($6/5\times$) decimation reduces the noise bandwidth by $2.4\times$:
+  $$\text{PG} = 10\log_{10}\!\left(\frac{61.44\text{ MHz}}{25.60\text{ MHz}}\right) = 10\log_{10}(2.4) = +3.80\text{ dB} \implies \text{DR}_{\text{analog}} = 78.30\text{ dB}$$
+
 ### C. Available Digital Dynamic Range Below a $0\text{ dBFS}$ CW ($\text{DR}_{\text{digital}}$)
 
-1. **Full 24-bit complex container ($\text{SQNR}_{24}$):**
+1. **Full 24-bit complex container (**$\text{SQNR}_{24}$**):**
    For a 24-bit signed complex bus ($I$ and $Q$ each with step $q = 1$, peak $A_{\text{FS}} = 2^{23}$):
+
    * Full-scale complex CW power: $P_{\text{FS}} = A_{\text{FS}}^2 = 2^{46}$.
    * Complex rounding noise power ($I$ + $Q$ independent, uniform $[-0.5, +0.5]$): $P_q = \frac{1}{12} + \frac{1}{12} = \frac{1}{6}$.
 
@@ -126,21 +135,21 @@ $$
    \text{SQNR}_{24} = 10\log_{10}\!\left(\frac{2^{46}}{1/6}\right) = 6.0206(24) + 1.7609 = 146.26\text{ dB}
    $$
 
-2. **Subtract the $20.84\text{ dB}$ unshifted CW headroom:**
+2. **Subtract the** $20.84\text{ dB}$ **unshifted CW headroom:**
 
    $$
    \text{DR}_{\text{dig, full } f_{\text{out}}} = 146.26 - 20.84 = 125.41\text{ dB}
    $$
 
-3. **Adjust white quantization noise to the evaluation bandwidth $BW$:**
+3. **Adjust white quantization noise to the evaluation bandwidth** $BW$**:**
    Because the FIR's 24-bit rounding noise is white across $f_{\text{out}}$, only the fraction $BW / f_{\text{out}}$ falls inside $BW$:
 
    $$
    \text{DR}_{\text{digital}}(BW) = 125.41 + 10\log_{10}\!\left(\frac{f_{\text{out}}}{BW}\right)
    $$
 
-   * For all hardware modes ($BW = 0.8 f_{\text{out}}$): $10\log_{10}(1/0.8) = +0.97\text{ dB} \implies \mathbf{126.38\text{ dB}}$.
-   * For software SSB ($BW = 2.4\text{ kHz}$ from $R = 2048$, $f_{\text{out}} = 50\text{ kSPS}$): $10\log_{10}(50{,}000/2{,}400) = +13.19\text{ dB} \implies \mathbf{138.60\text{ dB}}$.
+   * For full output bandwidth ($BW = 1.0\,f_{\text{out}}$): $10\log_{10}(1) = 0.00\text{ dB} \implies \mathbf{125.41\text{ dB}}$.
+   * For all flat-passband hardware modes ($BW = 0.8\,f_{\text{out}}$): $10\log_{10}(1/0.8) = +0.97\text{ dB} \implies \mathbf{126.38\text{ dB}}$.
 
 ### D. Summary Table & Spare Digital Margin
 
@@ -150,23 +159,24 @@ $$
 
 | Mode | $f_{\text{out}}$ | $BW$ | Processing Gain ($\text{PG}$) | $\text{DR}_{\text{analog}}$ | In-Band Quant. Gain | $\text{DR}_{\text{digital}}$ | Spare Margin |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`R = 4`** | $25.6\text{ MSPS}$ | $20.48\text{ MHz}$ | $+4.77\text{ dB}$ | $79.27\text{ dB}$ | $+0.97\text{ dB}$ | $126.38\text{ dB}$ | $+47.11\text{ dB}$ |
-| **`R = 16`** | $6.4\text{ MSPS}$ | $5.12\text{ MHz}$ | $+10.79\text{ dB}$ | $85.29\text{ dB}$ | $+0.97\text{ dB}$ | $126.38\text{ dB}$ | $+41.09\text{ dB}$ |
-| **`R = 512`** | $200\text{ kSPS}$ | $160\text{ kHz}$ | $+25.84\text{ dB}$ | $100.34\text{ dB}$ | $+0.97\text{ dB}$ | $126.38\text{ dB}$ | $+26.04\text{ dB}$ |
-| **`R = 2048`** | $50\text{ kSPS}$ | $40\text{ kHz}$ | $+31.86\text{ dB}$ | $106.36\text{ dB}$ | $+0.97\text{ dB}$ | $126.38\text{ dB}$ | $+20.02\text{ dB}$ |
-| **`SSB`** *(from `R = 2048`)* | $50\text{ kSPS}$ | $2.4\text{ kHz}$ | $+44.08\text{ dB}$ | $118.58\text{ dB}$ | $+13.19\text{ dB}$ | $138.60\text{ dB}$ | $+20.02\text{ dB}$ |
+| **Raw ADC** *(no DDC)* | $122.88\text{ MSPS}$ *(real)* | $61.44\text{ MHz}$ | $0.00\text{ dB}$ | $74.50\text{ dB}$ | — | — | — |
+| **`R = 4`** *($1.0\,f_{\text{out}}$)* | $25.6\text{ MSPS}$ | $25.60\text{ MHz}$ | $+3.80\text{ dB}$ | $78.30\text{ dB}$ | $0.00\text{ dB}$ | $125.41\text{ dB}$ | $+47.11\text{ dB}$ |
+| **`R = 4`** *($0.8\,f_{\text{out}}$)* | $25.6\text{ MSPS}$ | $20.48\text{ MHz}$ | $+4.77\text{ dB}$ | $79.27\text{ dB}$ | $+0.97\text{ dB}$ | $126.38\text{ dB}$ | $+47.11\text{ dB}$ |
+| **`R = 16`** *($0.8\,f_{\text{out}}$)* | $6.4\text{ MSPS}$ | $5.12\text{ MHz}$ | $+10.79\text{ dB}$ | $85.29\text{ dB}$ | $+0.97\text{ dB}$ | $126.38\text{ dB}$ | $+41.09\text{ dB}$ |
+| **`R = 512`** *($0.8\,f_{\text{out}}$)* | $200\text{ kSPS}$ | $160\text{ kHz}$ | $+25.84\text{ dB}$ | $100.34\text{ dB}$ | $+0.97\text{ dB}$ | $126.38\text{ dB}$ | $+26.04\text{ dB}$ |
+| **`R = 2048`** *($0.8\,f_{\text{out}}$)* | $50\text{ kSPS}$ | $40\text{ kHz}$ | $+31.86\text{ dB}$ | $106.36\text{ dB}$ | $+0.97\text{ dB}$ | $126.38\text{ dB}$ | $+20.02\text{ dB}$ |
 
 ## 4. Noise Units: $\text{dBFS}$ vs. $\text{dBFS/Hz}$
 
-When evaluating receiver sensitivity across a finite passband $BW$, total integrated in-band noise is expressed in **$\text{dBFS}$** (and dynamic range as a dimensionless ratio in **$\text{dB}$**), whereas noise normalized to a $1\text{ Hz}$ bandwidth is expressed in **$\text{dBFS/Hz}$**:
+When evaluating receiver sensitivity across a finite passband $BW$, total integrated in-band noise is expressed in $\text{dBFS}$ (and dynamic range as a dimensionless ratio in $\text{dB}$), whereas noise normalized to a $1\text{ Hz}$ bandwidth is expressed in $\text{dBFS/Hz}$:
 
-* **Noise Spectral Density ($\text{NSD}$, in $\text{dBFS/Hz}$):** Power per $1\text{ Hz}$ of bandwidth. For the AD9648-125:
+* **Noise Spectral Density (**$\text{NSD}$**, in** $\text{dBFS/Hz}$**):** Power per $1\text{ Hz}$ of bandwidth. For the AD9648-125:
 
   $$
   \text{NSD}_{\text{ADC}} = -\text{SNR}_{\text{ADC}} - 10\log_{10}\!\left(\frac{f_{\text{adc}}}{2}\right) = -74.50 - 77.88 = -152.38\text{ dBFS/Hz}
   $$
 
-* **Integrated In-Band Noise Power (in $\text{dBFS}$):** Multiplying $\text{NSD}$ ($\text{power/Hz}$) by the passband width $BW$ ($\text{Hz}$) cancels the $\text{Hz}$ units:
+* **Integrated In-Band Noise Power (in** $\text{dBFS}$**):** Multiplying $\text{NSD}$ ($\text{power/Hz}$) by the passband width $BW$ ($\text{Hz}$) cancels the $\text{Hz}$ units:
 
   $$
   N_{\text{total}}(BW)\;[\text{dBFS}] = \text{NSD}\;[\text{dBFS/Hz}] + 10\log_{10}(BW\;[\text{Hz}])
@@ -178,7 +188,7 @@ When evaluating receiver sensitivity across a finite passband $BW$, total integr
   N_{\text{total}}(160\text{ kHz}) = -152.38\text{ dBFS/Hz} + 52.04\text{ dBHz} = -100.34\text{ dBFS}
   $$
 
-  *(Relative to the $-20.84\text{ dBFS}$ CW on the 24-bit FIR bus, this corresponds to $-121.18\text{ dBFS}$.)*
+  *(Relative to the* $-20.84\text{ dBFS}$ *CW on the 24-bit FIR bus, this corresponds to* $-121.18\text{ dBFS}$*.)*
 
 ## 5. 24-Bit Sign-Extended vs. 32-Bit FIR Output
 
