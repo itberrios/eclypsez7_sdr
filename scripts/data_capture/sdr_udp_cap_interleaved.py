@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """
-Dual-Channel Interleaved sc16 Complex IQ UDP Receiver
+Dual-Channel Interleaved sc32 (Sign-Extended 24-bit) Complex IQ UDP Receiver
 Hardware stream (Little-Endian, SWAP_PAYLOAD_ENDIANNESS = 0):
-  Each 32-bit AXI beat = 1 complex sample [I_int16, Q_int16] (4 bytes)
-    Beat 0 (Even): [Ch1_I, Ch1_Q]
-    Beat 1 (Odd) : [Ch2_I, Ch2_Q]
-  Each 8-byte Frame = 2 beats = [Ch1_I, Ch1_Q, Ch2_I, Ch2_Q]
+  Each 32-bit AXI beat = 1 signed int32 I or Q component (24-bit FIR sign-extended to 32-bit)
+    Beat 0: Ch1_I (int32)
+    Beat 1: Ch1_Q (int32)
+    Beat 2: Ch2_I (int32)
+    Beat 3: Ch2_Q (int32)
+  Each 16-byte Frame = 4 beats = [Ch1_I, Ch1_Q, Ch2_I, Ch2_Q]
 """
 
 import socket
@@ -19,8 +21,8 @@ import numpy as np
 PROJECT_FOLDER = "04_iq_mixer"  # Leave "" to save directly under SAVE_FOLDER
 SAVE_FOLDER = "data"
 
-# True  -> save normalized float32 (<f4, direct GNU Radio complex64)
-# False -> save raw signed int16 (<i2, sc16, half disk size / lowest CPU load)
+# True  -> save normalized float32 (<f4, direct GNU Radio complex64; lossless for 24-bit int)
+# False -> save raw signed int32 (<i4, sc32; same disk size as cf32, lowest CPU load)
 SAVE_AS_COMPLEX64 = True
 
 # --- Network Configuration ---
@@ -37,19 +39,26 @@ HEADER_SZ = PACKET_ID_SZ + SYNC_WORD_SZ + TIMESTAMP_SZ  # 16 bytes
 
 SYNC_WORD = 0xDEADBEEF
 
-# --- Payload Specs (Dual-Channel Interleaved sc16 Complex IQ) ---
-BYTES_PER_BEAT = 4                                      # 1 complex sample = 2 x int16
+# --- Payload Specs (Dual-Channel Interleaved sc32 Complex IQ) ---
+BYTES_PER_BEAT = 4                                      # 1 component (I or Q) = int32
+BEATS_PER_SAMPLE = 2                                    # 1 complex sample = 2 beats (I, Q)
 NUM_CHANNELS = 2
-BYTES_PER_FRAME = BYTES_PER_BEAT * NUM_CHANNELS         # 8 bytes per dual-ch frame
+BEATS_PER_FRAME = BEATS_PER_SAMPLE * NUM_CHANNELS       # 4 beats per dual-ch frame
+BYTES_PER_FRAME = BEATS_PER_FRAME * BYTES_PER_BEAT      # 16 bytes per dual-ch frame
 
-NUM_FRAMES_PER_PKT = 178                                # 178 complex samples/ch/pkt
-NUM_DATABEATS = NUM_FRAMES_PER_PKT * NUM_CHANNELS       # 356 32-bit beats per UDP packet
+NUM_FRAMES_PER_PKT = 89                                 # 89 complex samples/ch/pkt
+NUM_DATABEATS = NUM_FRAMES_PER_PKT * BEATS_PER_FRAME    # 356 32-bit beats per UDP packet
 PAYLOAD_SZ = NUM_DATABEATS * BYTES_PER_BEAT             # 1424 bytes
 EXPECTED_PACKET_LEN = HEADER_SZ + PAYLOAD_SZ            # 1440 bytes
 
 # Keep SWAP_PAYLOAD_ENDIANNESS = 0 in C (both Zynq ARM and x86 Linux are little-endian)
-PAYLOAD_DTYPE = "<i2"
-INT16_TO_FLOAT_SCALE = np.float32(1.0 / 32768.0)
+PAYLOAD_DTYPE = "<i4"
+
+# Scaling to float32 (complex64):
+#   - Sign-extended 24-bit FIR full scale (exact power-of-2, lossless): 1.0 / 2**23 (8388608.0)
+#   - Left-aligned Q1.31 (if shifted << 8 in FPGA):                     1.0 / 2**31 (2147483648.0)
+#   - Calibrated to AD9648 0 dBFS CW (compensates -20.84 dB DDC gain):  1.0 / 761475.9
+INT32_TO_FLOAT_SCALE = np.float32(1.0 / 8388608.0)
 
 # --- Output File Paths ---
 this_dir = Path(__file__).parent.resolve()
@@ -63,7 +72,7 @@ SAVE_PATH = (
 )
 SAVE_PATH.mkdir(parents=True, exist_ok=True)
 
-FMT_TAG = "cf32" if SAVE_AS_COMPLEX64 else "sc16"
+FMT_TAG = "cf32" if SAVE_AS_COMPLEX64 else "sc32"
 OUTPUT_FILE_CH1 = SAVE_PATH / f"sdr_ch1_{FMT_TAG}_{run_ts}.bin"
 OUTPUT_FILE_CH2 = SAVE_PATH / f"sdr_ch2_{FMT_TAG}_{run_ts}.bin"
 OUTPUT_FILE_TS  = SAVE_PATH / f"sdr_timestamps_{run_ts}.bin"
@@ -75,8 +84,8 @@ def run_receiver():
     sock.bind((UDP_BIND_IP, UDP_PORT))
     sock.settimeout(SOCK_TIMEOUT_SEC)
 
-    fmt_desc = "Complex64 (<f4, normalized)" if SAVE_AS_COMPLEX64 else "sc16 (<i2, raw int16)"
-    print(f"[INFO] Listening for Dual-Channel sc16 IQ data on UDP port {UDP_PORT}...")
+    fmt_desc = "Complex64 (<f4, normalized)" if SAVE_AS_COMPLEX64 else "sc32 (<i4, raw int32)"
+    print(f"[INFO] Listening for Dual-Channel sc32 IQ data on UDP port {UDP_PORT}...")
     print(f"[INFO] Expected Packet Size: {EXPECTED_PACKET_LEN} B ({NUM_DATABEATS} beats, {NUM_FRAMES_PER_PKT} frames/ch)")
     print(f"[INFO] Output Format       : {fmt_desc}")
     print(f"[INFO] Saving Ch1 IQ to    : {OUTPUT_FILE_CH1}")
@@ -154,8 +163,8 @@ def run_receiver():
 
                 total_packets += 1
 
-                # 4. Unpack Payload into shape (178 frames, 2 channels, 2 IQ int16 components)
-                #    Axis 0: Frame index (0..177)
+                # 4. Unpack Payload into shape (89 frames, 2 channels, 2 IQ int32 components)
+                #    Axis 0: Frame index (0..88)
                 #    Axis 1: Channel index (0 = Ch1, 1 = Ch2)
                 #    Axis 2: Component (0 = I, 1 = Q)
                 raw_payload = memoryview(data)[HEADER_SZ:EXPECTED_PACKET_LEN]
@@ -164,11 +173,11 @@ def run_receiver():
                 )
 
                 if SAVE_AS_COMPLEX64:
-                    ch1_iq = np.ascontiguousarray(frames[:, 0, :], dtype="<f4") * INT16_TO_FLOAT_SCALE
-                    ch2_iq = np.ascontiguousarray(frames[:, 1, :], dtype="<f4") * INT16_TO_FLOAT_SCALE
+                    ch1_iq = np.ascontiguousarray(frames[:, 0, :], dtype="<f4") * INT32_TO_FLOAT_SCALE
+                    ch2_iq = np.ascontiguousarray(frames[:, 1, :], dtype="<f4") * INT32_TO_FLOAT_SCALE
                 else:
-                    ch1_iq = np.ascontiguousarray(frames[:, 0, :], dtype="<i2")
-                    ch2_iq = np.ascontiguousarray(frames[:, 1, :], dtype="<i2")
+                    ch1_iq = np.ascontiguousarray(frames[:, 0, :], dtype="<i4")
+                    ch2_iq = np.ascontiguousarray(frames[:, 1, :], dtype="<i4")
 
                 # 5. Write raw interleaved [I0, Q0, I1, Q1, ...] bytes to disk
                 f_ch1.write(ch1_iq)
@@ -185,13 +194,13 @@ def run_receiver():
 
                     if SAVE_AS_COMPLEX64:
                         sample_str = (
-                            f"Ch1[0]: {ch1_i0:+1.5f}{ch1_q0:+1.5f}j | "
-                            f"Ch2[0]: {ch2_i0:+1.5f}{ch2_q0:+1.5f}j"
+                            f"Ch1[0]: {ch1_i0:+1.6f}{ch1_q0:+1.6f}j | "
+                            f"Ch2[0]: {ch2_i0:+1.6f}{ch2_q0:+1.6f}j"
                         )
                     else:
                         sample_str = (
-                            f"Ch1[0]: {ch1_i0:+6d}{ch1_q0:+6d}j | "
-                            f"Ch2[0]: {ch2_i0:+6d}{ch2_q0:+6d}j"
+                            f"Ch1[0]: {ch1_i0:+9d}{ch1_q0:+9d}j | "
+                            f"Ch2[0]: {ch2_i0:+9d}{ch2_q0:+9d}j"
                         )
 
                     print(

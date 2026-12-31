@@ -239,7 +239,7 @@ class fm_radio_playback(gr.top_block, Qt.QWidget):
         self._qtgui_freq_sink_x_0_win = sip.wrapinstance(self.qtgui_freq_sink_x_0.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_freq_sink_x_0_win)
         self.blocks_multiply_const_vxx_0 = blocks.multiply_const_ff(1)
-        self.blocks_file_source_0 = blocks.file_source(gr.sizeof_gr_complex*1, '/home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/04_iq_mixer/sdr_ch1_cf32_20261229_182523.bin', True, 0, 0)
+        self.blocks_file_source_0 = blocks.file_source(gr.sizeof_gr_complex*1, '/home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/04_iq_mixer/sdr_ch2_cf32_20261230_224752.bin', True, 0, 0)
         self.blocks_file_source_0.set_begin_tag(pmt.PMT_NIL)
         self.audio_sink_0 = audio.sink(48000, '', True)
         self.analog_wfm_rcv_0 = analog.wfm_rcv(

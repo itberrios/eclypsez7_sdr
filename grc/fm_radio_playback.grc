@@ -116,7 +116,7 @@ blocks:
     alias: ''
     begin_tag: pmt.PMT_NIL
     comment: ''
-    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/04_iq_mixer/sdr_ch1_cf32_20261229_182523.bin
+    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/04_iq_mixer/sdr_ch2_cf32_20261230_224752.bin
     length: '0'
     maxoutbuf: '0'
     minoutbuf: '0'
