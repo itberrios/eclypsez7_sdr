@@ -115,7 +115,7 @@ struct perf_stats {
  * Total Decimation = SDR_DEFAULT_CIC_RATE * (6 / 5).
  * Example: R_CIC = 32 -> FIR Output Rate = 122.88 MSPS / 32 * (5/6) = 3.20 MSPS/ch
  */
-#define SDR_DEFAULT_CIC_RATE       512U
+#define SDR_DEFAULT_CIC_RATE       16U
 
 /* ========================================================================= */
 /* Packet Header Layout (16 bytes total)                                     */
@@ -135,31 +135,31 @@ struct perf_stats {
 #define MAX_UDP_BUFFER_SZ           1440U
 #define MAX_DMA_PKT_LEN             (MAX_UDP_BUFFER_SZ - DATA_OFFSET)   /* 1424 bytes */
 
-#define DATAWIDTH                   32U   /* 32-bit AXI4-Stream bus ([Q_16, I_16]) */
+#define DATAWIDTH                   64U   /* 64-bit AXI4-Stream bus ([Q_f32, I_f32]) */
 #define NUM_SDR_CHANNELS            2U    /* 2 Interleaved Channels (Ch1, Ch2)       */
 
-#define BYTES_PER_BEAT              (DATAWIDTH / 8U)                    /* 4 bytes/beat  */
-#define BYTES_PER_FRAME             (BYTES_PER_BEAT * NUM_SDR_CHANNELS) /* 8 bytes/frame */
+#define BYTES_PER_BEAT              (DATAWIDTH / 8U)                    /* 8 bytes/beat  */
+#define BYTES_PER_FRAME             (BYTES_PER_BEAT * NUM_SDR_CHANNELS) /* 16 bytes/frame */
 
 /* NOTE: a BEAT is defined as a single burst of data on the DMA
  *       a FRAME is defined as a complete pair of ch1 and ch2 I/Q data, since ch1 and 2 are interleaved
  *
  * NUM_FRAMES_PER_PKT: Number of complete dual-channel sample frames per packet.
- *   1424 bytes / 8 bytes_per_frame = 178 dual-channel frames.
+ *   1424 bytes / 16 bytes_per_frame = 89 dual-channel frames.
  *   Programmed into sdr_ctrl_regs Offset 0x0C (cfg_packet_len).
  *
- * NUM_DATABEATS: Total 32-bit AXI4-Stream beats per packet.
- *   178 frames * 2 beats/frame = 356 beats.
+ * NUM_DATABEATS: Total 64-bit AXI4-Stream beats per packet.
+ *   89 frames * 2 beats/frame = 178 beats.
  *
  * DMA_PKT_LEN: Total byte length per AXI DMA S2MM Buffer Descriptor.
- *   356 beats * 4 bytes/beat = 1424 bytes.
+ *   178 beats * 8 bytes/beat = 1424 bytes.
  */
-#define NUM_FRAMES_PER_PKT          (MAX_DMA_PKT_LEN / BYTES_PER_FRAME)     /* 178 frames --> this gets programmed to the FPGA */
-#define NUM_DATABEATS               (NUM_FRAMES_PER_PKT * NUM_SDR_CHANNELS) /* 356 beats */
-#define DMA_PKT_LEN                 (NUM_DATABEATS * BYTES_PER_BEAT)        /* should be 1424 bytes */
+#define NUM_FRAMES_PER_PKT          (MAX_DMA_PKT_LEN / BYTES_PER_FRAME) /* 89 frames  */
+#define NUM_DATABEATS               (NUM_FRAMES_PER_PKT * NUM_SDR_CHANNELS) /* 178 beats */
+#define DMA_PKT_LEN                 (NUM_DATABEATS * BYTES_PER_BEAT)    /* 1424 bytes */
 
 /* Total UDP payload = 16-byte header + 1424-byte IQ payload = 1440 bytes */
-#define UDP_SEND_BUFSIZE            (DATA_OFFSET + DMA_PKT_LEN)  /* should be 1440 bytes */
+#define UDP_SEND_BUFSIZE            (DATA_OFFSET + DMA_PKT_LEN)
 
 #define SYNC_WORD                   0xDEADBEEFU
 

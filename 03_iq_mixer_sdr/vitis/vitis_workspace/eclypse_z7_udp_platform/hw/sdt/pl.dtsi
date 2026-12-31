@@ -29,7 +29,7 @@
 		axi_dma_0: dma@40400000 {
 			interrupts = < 0 29 4 >;
 			compatible = "xlnx,axi-dma-7.1" , "xlnx,axi-dma-1.00.a";
-			xlnx,s2mm-data-width = <0x20>;
+			xlnx,s2mm-data-width = <0x40>;
 			xlnx,mm2s-burst-size = <16>;
 			xlnx,m-axi-mm2s-data-width = <32>;
 			xlnx,num-s2mm-channels = <1>;
@@ -47,7 +47,7 @@
 			xlnx,addr-width = <32>;
 			xlnx,include-s2mm = <1>;
 			clocks = <&misc_clk_0>, <&misc_clk_0>, <&misc_clk_0>;
-			xlnx,s-axis-s2mm-tdata-width = <32>;
+			xlnx,s-axis-s2mm-tdata-width = <64>;
 			xlnx,micro-dma = <0>;
 			xlnx,increase-throughput = <0>;
 			xlnx,mm2s-data-width = <0x20>;
@@ -57,7 +57,7 @@
 			xlnx,m-axis-mm2s-tdata-width = <32>;
 			xlnx,edk-iptype = "PERIPHERAL";
 			xlnx,s2mm-burst-size = <256>;
-			xlnx,m-axi-s2mm-data-width = <32>;
+			xlnx,m-axi-s2mm-data-width = <64>;
 			xlnx,num-mm2s-channels = <1>;
 			xlnx,enable-multi-channel = <0>;
 			status = "okay";
@@ -69,7 +69,7 @@
 			xlnx,name = "axi_dma_0";
 			dma_channel_40400030: dma-channel@40400030 {
 				interrupts = <0 29 4>;
-				xlnx,datawidth = <0x20>;
+				xlnx,datawidth = <0x40>;
 				xlnx,device-id = <0x0>;
 				compatible = "xlnx,axi-dma-s2mm-channel";
 				dma-channels = <0x1>;

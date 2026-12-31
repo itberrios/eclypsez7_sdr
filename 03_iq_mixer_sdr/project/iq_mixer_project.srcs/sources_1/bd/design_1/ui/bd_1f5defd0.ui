@@ -1,7 +1,7 @@
 {
    "ActiveEmotionalView":"Default View",
    "Default View_ScaleFactor":"1.12958",
-   "Default View_TopLeft":"2160,205",
+   "Default View_TopLeft":"528,313",
    "ExpandedHierarchyInLayout":"",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
 #  -string -flagsOSRD
@@ -92,6 +92,7 @@ preplace netloc axis_broadcaster_0_M01_AXIS 1 7 1 2440 270n
 preplace netloc axis_broadcaster_0_M02_AXIS 1 7 1 2430 410n
 preplace netloc axis_broadcaster_0_M03_AXIS 1 7 1 2410 430n
 preplace netloc axis_data_fifo_0_M_AXIS 1 14 1 N 480
+preplace netloc axis_subset_converter_0_M_AXIS 1 11 1 N 400
 preplace netloc ch1_i_cic_M_AXIS_DATA 1 8 1 2810 120n
 preplace netloc ch1_iq_splitter_M00_AXIS 1 7 1 2410 110n
 preplace netloc ch1_iq_splitter_M01_AXIS 1 7 1 2460 220n
@@ -111,6 +112,7 @@ preplace netloc ch_1_2_interleaver_M_AXIS 1 12 1 N 420
 preplace netloc ch_1_2_iq_combiner_M_AXIS 1 9 1 N 370
 preplace netloc ch_1_2_splitter_M00_AXIS 1 5 1 1730 320n
 preplace netloc ch_1_2_splitter_M01_AXIS 1 5 1 N 500
+preplace netloc frac_fir_5_6_M_AXIS_DATA 1 10 1 N 380
 preplace netloc processing_system7_0_DDR 1 17 1 NJ 470
 preplace netloc processing_system7_0_FIXED_IO 1 17 1 NJ 490
 preplace netloc processing_system7_0_M_AXI_GP0 1 2 16 630 290 NJ 290 1290J 270 1690J 50 NJ 50 NJ 50 NJ 50 NJ 50 NJ 50 NJ 50 NJ 50 NJ 50 NJ 50 5270J 40 NJ 40 6200
@@ -118,8 +120,6 @@ preplace netloc sdr_ctrl_regs_0_m_axis_cic 1 4 3 NJ 820 1760J 440 2090
 preplace netloc sdr_ctrl_regs_0_m_axis_dds1 1 4 1 1320 330n
 preplace netloc sdr_ctrl_regs_0_m_axis_dds2 1 4 1 1350 610n
 preplace netloc zmod_cdc_fifo_M_AXIS 1 4 1 1330 470n
-preplace netloc frac_fir_5_6_M_AXIS_DATA 1 10 1 N 380
-preplace netloc axis_subset_converter_0_M_AXIS 1 11 1 N 400
 levelinfo -pg 1 0 130 430 770 1120 1510 1910 2250 2610 2970 3310 3670 3990 4330 4670 5040 5510 5970 6240
 pagesize -pg 1 -db -bbox -sgen -240 0 7230 1170
 "
