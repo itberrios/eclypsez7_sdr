@@ -7,8 +7,10 @@ sdr_ctrl_state_t g_sdr_ctrl;
 
 static int is_valid_cic_decim(uint32_t r)
 {
-    return (r == 16U || r == 32U || r == 64U || r == 128U ||
-            r == 256U || r == 512U || r == 1024U);
+    return (r == 4U || r == 8U || r == 16U 
+            || r == 32U || r == 64U || r == 128U 
+            || r == 256U || r == 512U || r == 1024U
+            || r == 2048);
 }
 
 void sdr_ctrl_init(void)
