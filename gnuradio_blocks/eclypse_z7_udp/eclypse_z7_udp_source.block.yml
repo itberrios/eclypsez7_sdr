@@ -6,7 +6,7 @@ parameters:
   - id: board_ip
     label: Board IP
     dtype: string
-    default: '"192.168.1.100"'
+    default: '"192.168.1.10"'
   - id: ctrl_port
     label: Control UDP Port
     dtype: int
@@ -54,7 +54,7 @@ parameters:
   - id: enable_ctrl
     label: Enable UDP Control
     dtype: bool
-    default: 'False'
+    default: 'True'
 
 outputs:
   - label: out

@@ -5,7 +5,7 @@
 # SPDX-License-Identifier: GPL-3.0
 #
 # GNU Radio Python Flow Graph
-# Title: eclpysz7_fm_radio_v3
+# Title: eclpysz7_fm_radio_sc32
 # GNU Radio version: 3.10.9.2
 
 from PyQt5 import Qt
@@ -26,20 +26,20 @@ import signal
 from PyQt5 import Qt
 from argparse import ArgumentParser
 from gnuradio.eng_arg import eng_float, intx
-import eclpysz7_fm_radio_v3_epy_block_0 as epy_block_0  # embedded python block
-import eclpysz7_fm_radio_v3_epy_block_1 as epy_block_1  # embedded python block
-import eclpysz7_fm_radio_v3_helpers as helpers  # embedded python module
-import eclypse_z7_udp_sc16
+import eclpysz7_fm_radio_sc32_epy_block_0 as epy_block_0  # embedded python block
+import eclpysz7_fm_radio_sc32_epy_block_1 as epy_block_1  # embedded python block
+import eclpysz7_fm_radio_sc32_helpers as helpers  # embedded python module
+import eclypse_z7_udp
 import sip
 
 
 
-class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
+class eclpysz7_fm_radio_sc32(gr.top_block, Qt.QWidget):
 
     def __init__(self):
-        gr.top_block.__init__(self, "eclpysz7_fm_radio_v3", catch_exceptions=True)
+        gr.top_block.__init__(self, "eclpysz7_fm_radio_sc32", catch_exceptions=True)
         Qt.QWidget.__init__(self)
-        self.setWindowTitle("eclpysz7_fm_radio_v3")
+        self.setWindowTitle("eclpysz7_fm_radio_sc32")
         qtgui.util.check_set_qss()
         try:
             self.setWindowIcon(Qt.QIcon.fromTheme('gnuradio-grc'))
@@ -57,7 +57,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.top_grid_layout = Qt.QGridLayout()
         self.top_layout.addLayout(self.top_grid_layout)
 
-        self.settings = Qt.QSettings("GNU Radio", "eclpysz7_fm_radio_v3")
+        self.settings = Qt.QSettings("GNU Radio", "eclpysz7_fm_radio_sc32")
 
         try:
             geometry = self.settings.value("geometry")
@@ -74,7 +74,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.freq_selected = freq_selected = 95.9e6
         self.nyquist_zone = nyquist_zone = int(freq_selected // nyquist) + 1
         self.fir_decimation_factor = fir_decimation_factor = 5/6
-        self.cic_decimation = cic_decimation = 16
+        self.cic_decimation = cic_decimation = 256
         self.working_samp_rate = working_samp_rate = 200e3
         self.samp_rate = samp_rate = (base_samp_rate/cic_decimation)*fir_decimation_factor
         self.rrc_taps = rrc_taps = firdes.root_raised_cosine(1.0, 19000,19000/8, 1.0, 151)
@@ -87,8 +87,6 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.rds_band_pass_filter_taps = rds_band_pass_filter_taps = firdes.complex_band_pass(3.0, working_samp_rate, 54e3, 60e3, 1e3, window.WIN_BLACKMAN, 6.76)
         self.loop_bw = loop_bw = 0.025
         self.digital_gain = digital_gain = 1
-        self.ch2_post_fir_shift = ch2_post_fir_shift = 4
-        self.ch1_post_fir_shift = ch1_post_fir_shift = 4
         self.bpsk = bpsk = digital.constellation_bpsk().base()
         self.bpsk.set_npwr(1.0)
         self.band_pass_filter_19kHz_taps = band_pass_filter_19kHz_taps = firdes.complex_band_pass(3, working_samp_rate, -19.8e3, -18.2e3, 200, window.WIN_BLACKMAN, 6.76)
@@ -130,9 +128,9 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         for c in range(1, 6):
             self.top_grid_layout.setColumnStretch(c, 1)
         # Create the options list
-        self._cic_decimation_options = [4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048]
+        self._cic_decimation_options = [16, 32, 64, 128, 256, 512, 1024]
         # Create the labels list
-        self._cic_decimation_labels = ['4', '8', '16', '32', '64', '128', '256', '512', '1024', '2048']
+        self._cic_decimation_labels = ['16', '32', '64', '128', '256', '512', '1024']
         # Create the combo box
         self._cic_decimation_tool_bar = Qt.QToolBar(self)
         self._cic_decimation_tool_bar.addWidget(Qt.QLabel("CIC Decimation Factor" + ": "))
@@ -148,46 +146,6 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         for r in range(0, 1):
             self.top_grid_layout.setRowStretch(r, 1)
         for c in range(6, 7):
-            self.top_grid_layout.setColumnStretch(c, 1)
-        # Create the options list
-        self._ch2_post_fir_shift_options = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-        # Create the labels list
-        self._ch2_post_fir_shift_labels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
-        # Create the combo box
-        self._ch2_post_fir_shift_tool_bar = Qt.QToolBar(self)
-        self._ch2_post_fir_shift_tool_bar.addWidget(Qt.QLabel("Ch2 Post FIR Shift" + ": "))
-        self._ch2_post_fir_shift_combo_box = Qt.QComboBox()
-        self._ch2_post_fir_shift_tool_bar.addWidget(self._ch2_post_fir_shift_combo_box)
-        for _label in self._ch2_post_fir_shift_labels: self._ch2_post_fir_shift_combo_box.addItem(_label)
-        self._ch2_post_fir_shift_callback = lambda i: Qt.QMetaObject.invokeMethod(self._ch2_post_fir_shift_combo_box, "setCurrentIndex", Qt.Q_ARG("int", self._ch2_post_fir_shift_options.index(i)))
-        self._ch2_post_fir_shift_callback(self.ch2_post_fir_shift)
-        self._ch2_post_fir_shift_combo_box.currentIndexChanged.connect(
-            lambda i: self.set_ch2_post_fir_shift(self._ch2_post_fir_shift_options[i]))
-        # Create the radio buttons
-        self.top_grid_layout.addWidget(self._ch2_post_fir_shift_tool_bar, 0, 8, 1, 1)
-        for r in range(0, 1):
-            self.top_grid_layout.setRowStretch(r, 1)
-        for c in range(8, 9):
-            self.top_grid_layout.setColumnStretch(c, 1)
-        # Create the options list
-        self._ch1_post_fir_shift_options = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
-        # Create the labels list
-        self._ch1_post_fir_shift_labels = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
-        # Create the combo box
-        self._ch1_post_fir_shift_tool_bar = Qt.QToolBar(self)
-        self._ch1_post_fir_shift_tool_bar.addWidget(Qt.QLabel("Ch1 Post FIR Shift" + ": "))
-        self._ch1_post_fir_shift_combo_box = Qt.QComboBox()
-        self._ch1_post_fir_shift_tool_bar.addWidget(self._ch1_post_fir_shift_combo_box)
-        for _label in self._ch1_post_fir_shift_labels: self._ch1_post_fir_shift_combo_box.addItem(_label)
-        self._ch1_post_fir_shift_callback = lambda i: Qt.QMetaObject.invokeMethod(self._ch1_post_fir_shift_combo_box, "setCurrentIndex", Qt.Q_ARG("int", self._ch1_post_fir_shift_options.index(i)))
-        self._ch1_post_fir_shift_callback(self.ch1_post_fir_shift)
-        self._ch1_post_fir_shift_combo_box.currentIndexChanged.connect(
-            lambda i: self.set_ch1_post_fir_shift(self._ch1_post_fir_shift_options[i]))
-        # Create the radio buttons
-        self.top_grid_layout.addWidget(self._ch1_post_fir_shift_tool_bar, 0, 7, 1, 1)
-        for r in range(0, 1):
-            self.top_grid_layout.setRowStretch(r, 1)
-        for c in range(7, 8):
             self.top_grid_layout.setColumnStretch(c, 1)
         self.rational_resampler_xxx_1 = filter.rational_resampler_ccf(
                 interpolation=19,
@@ -727,21 +685,18 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.fir_filter_xxx_0.declare_sample_delay(0)
         self.epy_block_1 = epy_block_1.blk(output_file='rds_info.txt')
         self.epy_block_0 = epy_block_0.blk(output_file="rdd_test_text")
-        self.eclypse_z7_udp_source_sc16_0 = eclypse_z7_udp_sc16.udp_source_sc16(
+        self.eclypse_z7_udp_source_0_0 = eclypse_z7_udp.udp_source(
             board_ip="192.168.1.10",
             ctrl_port=5002,
             data_port=5001,
             channel_mode='ch2',
             freq=freq,
             cic_decim=cic_decimation,
-            shift_ch1=ch1_post_fir_shift,
-            shift_ch2=ch2_post_fir_shift,
-            scale_mode='q15',
+            scale_mode='fir24',
             digital_gain=digital_gain,
             auto_conjugate=True,
             payload_big_endian=False,
             enable_ctrl=True,
-            clip_poll_sec=1.0,
         )
         self.digital_symbol_sync_xx_0_0 = digital.symbol_sync_cc(
             digital.TED_GARDNER,
@@ -837,9 +792,9 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.connect((self.analog_agc2_xx_0, 0), (self.digital_symbol_sync_xx_0_0, 0))
         self.connect((self.analog_agc2_xx_0, 0), (self.qtgui_freq_sink_x_0_0, 0))
         self.connect((self.analog_agc2_xx_0, 0), (self.qtgui_time_sink_x_0, 0))
-        self.connect((self.analog_agc_xx_0, 0), (self.blocks_multiply_xx_0, 0))
         self.connect((self.analog_agc_xx_0, 0), (self.blocks_multiply_xx_0, 1))
         self.connect((self.analog_agc_xx_0, 0), (self.blocks_multiply_xx_0, 2))
+        self.connect((self.analog_agc_xx_0, 0), (self.blocks_multiply_xx_0, 0))
         self.connect((self.analog_wfm_rcv_0, 0), (self.fir_filter_xxx_0, 0))
         self.connect((self.analog_wfm_rcv_0, 0), (self.fir_filter_xxx_0_0, 0))
         self.connect((self.analog_wfm_rcv_0, 0), (self.qtgui_freq_sink_x_0_0_0_0, 0))
@@ -852,19 +807,19 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.connect((self.digital_constellation_decoder_cb_0, 0), (self.digital_diff_decoder_bb_0_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 0), (self.digital_constellation_decoder_cb_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 0), (self.qtgui_const_sink_x_0_0, 0))
-        self.connect((self.digital_costas_loop_cc_0, 2), (self.qtgui_time_sink_x_0_0, 1))
         self.connect((self.digital_costas_loop_cc_0, 3), (self.qtgui_time_sink_x_0_0, 2))
         self.connect((self.digital_costas_loop_cc_0, 1), (self.qtgui_time_sink_x_0_0, 0))
+        self.connect((self.digital_costas_loop_cc_0, 2), (self.qtgui_time_sink_x_0_0, 1))
         self.connect((self.digital_diff_decoder_bb_0_0, 0), (self.blocks_char_to_float_0_0, 0))
         self.connect((self.digital_diff_decoder_bb_0_0, 0), (self.epy_block_1, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 0), (self.digital_costas_loop_cc_0, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 0), (self.qtgui_const_sink_x_0_0_0, 0))
-        self.connect((self.digital_symbol_sync_xx_0_0, 1), (self.qtgui_time_sink_x_2, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 2), (self.qtgui_time_sink_x_2, 1))
         self.connect((self.digital_symbol_sync_xx_0_0, 3), (self.qtgui_time_sink_x_2, 2))
-        self.connect((self.eclypse_z7_udp_source_sc16_0, 0), (self.low_pass_filter_0, 0))
-        self.connect((self.eclypse_z7_udp_source_sc16_0, 0), (self.qtgui_freq_sink_x_0, 0))
-        self.connect((self.eclypse_z7_udp_source_sc16_0, 0), (self.qtgui_time_sink_x_1, 0))
+        self.connect((self.digital_symbol_sync_xx_0_0, 1), (self.qtgui_time_sink_x_2, 0))
+        self.connect((self.eclypse_z7_udp_source_0_0, 0), (self.low_pass_filter_0, 0))
+        self.connect((self.eclypse_z7_udp_source_0_0, 0), (self.qtgui_freq_sink_x_0, 0))
+        self.connect((self.eclypse_z7_udp_source_0_0, 0), (self.qtgui_time_sink_x_1, 0))
         self.connect((self.fir_filter_xxx_0, 0), (self.blocks_multiply_xx_1, 0))
         self.connect((self.fir_filter_xxx_0_0, 0), (self.analog_agc_xx_0, 0))
         self.connect((self.fir_filter_xxx_2, 0), (self.analog_agc2_xx_0, 0))
@@ -875,7 +830,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
 
 
     def closeEvent(self, event):
-        self.settings = Qt.QSettings("GNU Radio", "eclpysz7_fm_radio_v3")
+        self.settings = Qt.QSettings("GNU Radio", "eclpysz7_fm_radio_sc32")
         self.settings.setValue("geometry", self.saveGeometry())
         self.stop()
         self.wait()
@@ -929,7 +884,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.cic_decimation = cic_decimation
         self._cic_decimation_callback(self.cic_decimation)
         self.set_samp_rate((self.base_samp_rate/self.cic_decimation)*self.fir_decimation_factor)
-        self.eclypse_z7_udp_source_sc16_0.set_cic_decim(self.cic_decimation)
+        self.eclypse_z7_udp_source_0_0.set_cic_decim(self.cic_decimation)
 
     def get_working_samp_rate(self):
         return self.working_samp_rate
@@ -965,7 +920,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.freq = freq
         self.set_Base_freq(self.freq)
         self.set_Possible_Frequencies({"Zone 1" : helpers.get_freqeuncy(1, self.freq, self.nyquist)/(1e6), "Zone 2" : helpers.get_freqeuncy(2, self.freq, self.nyquist)/(1e6), "Zone 3" : helpers.get_freqeuncy(3, self.freq, self.nyquist)/(1e6), "Zone 4" : helpers.get_freqeuncy(4, self.freq, self.nyquist)/(1e6), "Zone 5" : helpers.get_freqeuncy(5, self.freq, self.nyquist)/(1e6), "Zone 6" : helpers.get_freqeuncy(6, self.freq, self.nyquist)/(1e6), "Zone 7" : helpers.get_freqeuncy(7, self.freq, self.nyquist)/(1e6), "Zone 8" : helpers.get_freqeuncy(8, self.freq, self.nyquist)/(1e6)})
-        self.eclypse_z7_udp_source_sc16_0.set_freq(self.freq)
+        self.eclypse_z7_udp_source_0_0.set_freq(self.freq)
         self.qtgui_freq_sink_x_0.set_frequency_range(self.freq, self.samp_rate)
 
     def get_chan_width(self):
@@ -1023,23 +978,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
 
     def set_digital_gain(self, digital_gain):
         self.digital_gain = digital_gain
-        self.eclypse_z7_udp_source_sc16_0.set_digital_gain(self.digital_gain)
-
-    def get_ch2_post_fir_shift(self):
-        return self.ch2_post_fir_shift
-
-    def set_ch2_post_fir_shift(self, ch2_post_fir_shift):
-        self.ch2_post_fir_shift = ch2_post_fir_shift
-        self._ch2_post_fir_shift_callback(self.ch2_post_fir_shift)
-        self.eclypse_z7_udp_source_sc16_0.set_shift_ch2(self.ch2_post_fir_shift)
-
-    def get_ch1_post_fir_shift(self):
-        return self.ch1_post_fir_shift
-
-    def set_ch1_post_fir_shift(self, ch1_post_fir_shift):
-        self.ch1_post_fir_shift = ch1_post_fir_shift
-        self._ch1_post_fir_shift_callback(self.ch1_post_fir_shift)
-        self.eclypse_z7_udp_source_sc16_0.set_shift_ch1(self.ch1_post_fir_shift)
+        self.eclypse_z7_udp_source_0_0.set_digital_gain(self.digital_gain)
 
     def get_bpsk(self):
         return self.bpsk
@@ -1086,7 +1025,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
 
 
 
-def main(top_block_cls=eclpysz7_fm_radio_v3, options=None):
+def main(top_block_cls=eclpysz7_fm_radio_sc32, options=None):
 
     qapp = Qt.QApplication(sys.argv)
 
