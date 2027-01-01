@@ -1,0 +1,6 @@
+Script usage directory:
+
+- sdr_udp_cap.py --> 02_raw_sdr_stream
+- sdr_udp_cap_interleaved.py --> 03_iq_mixer_sdr
+- sdr_udp_cap_interleaved_16bit.py --> 04_iq_mixer_sdr_16
+- sdr_udp_audio_cap_interleaved.py --> 05_fm_radio
