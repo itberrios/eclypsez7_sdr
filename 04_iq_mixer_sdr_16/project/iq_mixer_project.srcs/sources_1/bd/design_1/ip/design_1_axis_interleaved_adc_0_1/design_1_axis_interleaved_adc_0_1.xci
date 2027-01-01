@@ -9,12 +9,12 @@
     "parameters": {
       "component_parameters": {
         "DATA_WIDTH": [ { "value": "64", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "NUM_CHANNELS": [ { "value": "2", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "NUM_CHANNELS": [ { "value": "1", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "Component_Name": [ { "value": "design_1_axis_interleaved_adc_0_1", "resolve_type": "user", "usage": "all" } ]
       },
       "model_parameters": {
         "DATA_WIDTH": [ { "value": "64", "resolve_type": "generated", "format": "long", "usage": "all" } ],
-        "NUM_CHANNELS": [ { "value": "2", "resolve_type": "generated", "format": "long", "usage": "all" } ]
+        "NUM_CHANNELS": [ { "value": "1", "resolve_type": "generated", "format": "long", "usage": "all" } ]
       },
       "project_parameters": {
         "ARCHITECTURE": [ { "value": "zynq", "resolve_type": "generated", "usage": "all" } ],
@@ -141,5 +141,5 @@
       }
     }
   },
-  "checksum": "ab2eb701"
+  "checksum": "4235ce1e"
 }

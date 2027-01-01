@@ -135,6 +135,10 @@ module axis_iq_shift_sat #(
             end else begin
                 clip_detect  <= 1'b0;
             end
+        end else begin
+            // Downstream stall: hold m_axis_tvalid/tdata, but clear clip_detect
+            // so each clipped beat produces strictly a 1-cycle event strobe.
+            clip_detect <= 1'b0;
         end
     end
 

@@ -118,6 +118,24 @@ struct perf_stats {
 #define SDR_DEFAULT_CIC_RATE       512U
 
 /* ========================================================================= */
+/* iq_shift_ctrl_regs Base Address & Register Map (0x40001000)               */
+/* ========================================================================= */
+#if defined(XPAR_IQ_SHIFT_CTRL_REGS_0_BASEADDR)
+    #define IQ_SHIFT_CTRL_BASEADDR  XPAR_IQ_SHIFT_CTRL_REGS_0_BASEADDR
+#else
+    #define IQ_SHIFT_CTRL_BASEADDR  0x40001000U
+#endif
+
+#define IQ_REG_SHIFT_CH1            0x00U  /* [3:0]   Ch1 cfg_shift (0..12)          */
+#define IQ_REG_SHIFT_CH2            0x04U  /* [3:0]   Ch2 cfg_shift (0..12)          */
+#define IQ_REG_CLIP_STATUS          0x08U  /* [0] Ch1 sticky, [1] Ch2 sticky (W1C)   */
+#define IQ_REG_CLIP_COUNT           0x0CU  /* [15:0] Ch1 cnt, [31:16] Ch2 cnt (W1C)  */
+
+#define IQ_SHIFT_MAX                12U
+#define IQ_SHIFT_DEFAULT_CH1        4U
+#define IQ_SHIFT_DEFAULT_CH2        4U
+
+/* ========================================================================= */
 /* Packet Header Layout (16 bytes total)                                     */
 /* ========================================================================= */
 #define PACKET_ID_SZ                4U
@@ -135,27 +153,33 @@ struct perf_stats {
 #define MAX_UDP_BUFFER_SZ           1440U
 #define MAX_DMA_PKT_LEN             (MAX_UDP_BUFFER_SZ - DATA_OFFSET)   /* 1424 bytes */
 
-#define DATAWIDTH                   32U   /* 32-bit AXI4-Stream bus ([Q_16, I_16]) */
-#define NUM_SDR_CHANNELS            2U    /* 2 Interleaved Channels (Ch1, Ch2)       */
 
-#define BYTES_PER_BEAT              (DATAWIDTH / 8U)                    /* 4 bytes/beat  */
-#define BYTES_PER_FRAME             (BYTES_PER_BEAT * NUM_SDR_CHANNELS) /* 8 bytes/frame */
+#define DATAWIDTH                   64U   /* 64-bit AXI4-Stream ([Ch2_Q16, Ch2_I16, Ch1_Q16, Ch1_I16]) */
+#define NUM_SDR_CHANNELS            2U    /* 2 Parallel Channels per 64-bit beat (Ch1, Ch2)         */
+#define BYTES_PER_CH_SAMPLE         4U    /* 16-bit I + 16-bit Q = 4 bytes/channel */
+
+// in this config the Beat Size and Frame size are equivalent
+#define BYTES_PER_BEAT      (DATAWIDTH / 8U)                         /* 8 bytes/beat  */
+#define BYTES_PER_FRAME     (BYTES_PER_CH_SAMPLE * NUM_SDR_CHANNELS) /* 8 bytes/frame */
 
 /* NOTE: a BEAT is defined as a single burst of data on the DMA
- *       a FRAME is defined as a complete pair of ch1 and ch2 I/Q data, since ch1 and 2 are interleaved
+ *       a FRAME is defined as a complete pair of ch1 and ch2 I/Q data
+ *          In this case ch1 and 2 are sent in parallel so a beat == frame
  *
  * NUM_FRAMES_PER_PKT: Number of complete dual-channel sample frames per packet.
  *   1424 bytes / 8 bytes_per_frame = 178 dual-channel frames.
  *   Programmed into sdr_ctrl_regs Offset 0x0C (cfg_packet_len).
  *
- * NUM_DATABEATS: Total 32-bit AXI4-Stream beats per packet.
- *   178 frames * 2 beats/frame = 356 beats.
+ * NUM_DATABEATS: Total 64-bit AXI4-Stream beats per packet.
+ *   178 frames * 1 beats/frame = 178 beats.
  *
  * DMA_PKT_LEN: Total byte length per AXI DMA S2MM Buffer Descriptor.
- *   356 beats * 4 bytes/beat = 1424 bytes.
+ *   178 beats * 8 bytes/beat = 1424 bytes.
+ *
+ * ===> 1424 bytes / 8 bytes_per_frame = 178 dual-channel sc16 frames (178 64-bit beats)
  */
-#define NUM_FRAMES_PER_PKT          (MAX_DMA_PKT_LEN / BYTES_PER_FRAME)     /* 178 frames --> this gets programmed to the FPGA */
-#define NUM_DATABEATS               (NUM_FRAMES_PER_PKT * NUM_SDR_CHANNELS) /* 356 beats */
+#define NUM_FRAMES_PER_PKT          (MAX_DMA_PKT_LEN / BYTES_PER_FRAME)     /* 178 frames per UDP packet --> this gets programmed to the FPGA */
+#define NUM_DATABEATS               NUM_FRAMES_PER_PKT                      /* 178 DMA data beats (same as the number of frames)*/
 #define DMA_PKT_LEN                 (NUM_DATABEATS * BYTES_PER_BEAT)        /* should be 1424 bytes */
 
 /* Total UDP payload = 16-byte header + 1424-byte IQ payload = 1440 bytes */
@@ -220,6 +244,8 @@ uint32_t calculate_dds_pinc(double target_rf_freq_hz);
 void set_nco_frequency(u32 reg_offset, double target_freq_hz);
 void set_cic_decimation(u16 decimation_rate);
 void sdr_stream_enable(u8_t enable);
+void set_iq_shift(u32 ch_num, u32 shift);
+void iq_shift_read_clips(u32 *flags_out, u16 *ch1_cnt_out, u16 *ch2_cnt_out, u8_t clear);
 
 #ifdef __cplusplus
 }

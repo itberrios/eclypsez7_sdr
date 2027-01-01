@@ -190,6 +190,61 @@ void sdr_stream_enable(u8_t enable)
     Xil_Out32(SDR_CTRL_BASEADDR + SDR_REG_PKT_CTRL, reg_val);
 }
 
+
+/**
+ * @brief Sets I/Q Shift after 24 bit FIR output, this is intended to maximize the dynamic range
+ *    available in the 16 bit I/Q words. 
+ *
+ *    If we don't shift and instead take the top 16 bits [23:8], we will loose the lower 8 bits where most weak signals live
+ *
+ *    In most cases we can shift to 3-4 bits and maintain full Dynamic Range, this really only
+ *       matters if we have weak and strong signals
+ *    
+ *    Data in bottom 16 bits (ideal shift = 8) --> [________****************]
+ *
+ *    Data starts at bit 4 (ideal shift = 4) --> [____****************____]
+ *
+ *
+ *    Need better doc string
+ *
+ * @param  ch_num  SDR Channel number to control (1 or 2)
+ * @param  shift   Number of bits to shift 
+ */
+void set_iq_shift(u32 ch_num, u32 shift)
+{
+    if (shift > IQ_SHIFT_MAX) {
+        shift = IQ_SHIFT_MAX;
+    }
+    u32 offset = (ch_num == 1U) ? IQ_REG_SHIFT_CH1 : IQ_REG_SHIFT_CH2;
+    Xil_Out32(IQ_SHIFT_CTRL_BASEADDR + offset, shift);
+    xil_printf("[IQ SHIFT] CH%u cfg_shift <= %u (+%u dB nominal)\r\n",
+               (unsigned int)ch_num, (unsigned int)shift, (unsigned int)(shift * 6U));
+}
+
+
+void iq_shift_read_clips(u32 *flags_out, u16 *ch1_cnt_out, u16 *ch2_cnt_out, u8_t clear)
+{
+    u32 flags = Xil_In32(IQ_SHIFT_CTRL_BASEADDR + IQ_REG_CLIP_STATUS) & 0x3U;
+    u32 cnts  = Xil_In32(IQ_SHIFT_CTRL_BASEADDR + IQ_REG_CLIP_COUNT);
+
+    if (clear) {
+        Xil_Out32(IQ_SHIFT_CTRL_BASEADDR + IQ_REG_CLIP_STATUS, 0x3U);
+        Xil_Out32(IQ_SHIFT_CTRL_BASEADDR + IQ_REG_CLIP_COUNT,  0xFFFFFFFFU);
+    }
+
+    if (flags_out)   *flags_out   = flags;
+    if (ch1_cnt_out) *ch1_cnt_out = (u16)(cnts & 0xFFFFU);
+    if (ch2_cnt_out) *ch2_cnt_out = (u16)((cnts >> 16) & 0xFFFFU);
+}
+
+void sdr_hw_set_shift_ch1(uint32_t shift) { set_iq_shift(1U, shift); }
+void sdr_hw_set_shift_ch2(uint32_t shift) { set_iq_shift(2U, shift); }
+
+void sdr_hw_get_clip_status(uint32_t *flags, uint16_t *ch1_cnt, uint16_t *ch2_cnt, int clear)
+{
+    iq_shift_read_clips((u32 *)flags, (u16 *)ch1_cnt, (u16 *)ch2_cnt, (u8_t)(clear != 0));
+}
+
 /* ========================================================================= */
 /* Scatter-Gather AXI DMA & Interrupt Setup                                  */
 /* ========================================================================= */
@@ -682,7 +737,12 @@ void start_application(void)
     set_nco_frequency(SDR_REG_DDS2_PINC, NCO_CH2_FREQ);
     set_cic_decimation(SDR_DEFAULT_CIC_RATE);
 
-    /* 3. Initialize AXI DMA S2MM Scatter-Gather Ring & Interrupts */
+    /* 3. Set IQ Shifts to maximize Dynamic Range in 16 bit outputs */
+    set_iq_shift(1U, IQ_SHIFT_DEFAULT_CH1);
+    set_iq_shift(2U, IQ_SHIFT_DEFAULT_CH2);
+    iq_shift_read_clips(NULL, NULL, NULL, 1U);
+
+    /* 4. Initialize AXI DMA S2MM Scatter-Gather Ring & Interrupts */
     if (RxSetup(&dma) != XST_SUCCESS) {
         xil_printf("AXI DMA Failed to initialize\r\n");
         return;
@@ -694,7 +754,8 @@ void start_application(void)
     }
 
     xil_printf("SDR Controller, SG DMA, and Interrupts successfully configured!\r\n");
-
+    
+    /* 5. Start the Ethernet Comms */
     memset(&addr, 0, sizeof(struct sockaddr_in));
     addr.sin_family = AF_INET;
     addr.sin_port = htons(UDP_CONN_PORT);
