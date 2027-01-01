@@ -1,0 +1,4 @@
+These are the scripts that work with this project
+
+    - sdr_udp_cap_interleaved.py: Use for capture from running default Vitis App (eclypsez7_sdr/03_iq_mixer_sdr/vitis/vitis_workspace/sdr_udp_perf_client)
+    - eclypse_ctl.py: Use for running GNU Radio App from BOOT.bin
