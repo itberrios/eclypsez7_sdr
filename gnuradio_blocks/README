@@ -1,0 +1,10 @@
+Installation Instructions:
+    0. Go to <block_name> folder (name of folder doesn't matter)
+    1. Place "<block_name>.py" and "<block_name>.block.yml"
+       in ~/.grc_gnuradio
+    2. Ensure ~/.grc_gnuradio is on PYTHONPATH:
+           export PYTHONPATH="$HOME/.grc_gnuradio:$PYTHONPATH"
+    3. Click "Reload Blocks" in GNU Radio Companion. or start GNU Radio from terminal where you exported the PATH
+
+
+    
