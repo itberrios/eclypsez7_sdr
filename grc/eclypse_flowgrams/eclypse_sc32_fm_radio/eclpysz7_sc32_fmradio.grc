@@ -659,32 +659,6 @@ blocks:
     coordinate: [320, 2096.0]
     rotation: 0
     state: true
-- name: eclypse_z7_udp_source_0
-  id: eclypse_z7_udp_source
-  parameters:
-    affinity: ''
-    alias: ''
-    auto_conjugate: 'True'
-    board_ip: '"192.168.1.10"'
-    channel_mode: ch2
-    cic_decim: cic_decimation
-    comment: ''
-    ctrl_port: '5002'
-    data_port: '5001'
-    digital_gain: digital_gain
-    enable_ctrl: 'False'
-    freq: freq
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    payload_big_endian: 'False'
-    scale_mode: fir24
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [96, 412.0]
-    rotation: 0
-    state: disabled
 - name: eclypse_z7_udp_source_0_0
   id: eclypse_z7_udp_source
   parameters:
@@ -708,7 +682,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [104, 644.0]
+    coordinate: [120, 436.0]
     rotation: 0
     state: enabled
 - name: epy_block_0
@@ -2414,9 +2388,6 @@ connections:
 - [digital_symbol_sync_xx_0_0, '1', qtgui_time_sink_x_2, '0']
 - [digital_symbol_sync_xx_0_0, '2', qtgui_time_sink_x_2, '1']
 - [digital_symbol_sync_xx_0_0, '3', qtgui_time_sink_x_2, '2']
-- [eclypse_z7_udp_source_0, '0', low_pass_filter_0, '0']
-- [eclypse_z7_udp_source_0, '0', qtgui_freq_sink_x_0, '0']
-- [eclypse_z7_udp_source_0, '0', qtgui_time_sink_x_1, '0']
 - [eclypse_z7_udp_source_0_0, '0', low_pass_filter_0, '0']
 - [eclypse_z7_udp_source_0_0, '0', qtgui_freq_sink_x_0, '0']
 - [eclypse_z7_udp_source_0_0, '0', qtgui_time_sink_x_1, '0']
