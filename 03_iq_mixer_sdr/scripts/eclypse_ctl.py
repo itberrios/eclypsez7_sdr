@@ -25,7 +25,7 @@ def send_cmd(sock, ip, port, cmd, val):
 def main():
     p = argparse.ArgumentParser(description="Control Eclypse Z7 SDR over UDP :5002")
     p.add_argument("action", choices=["start", "stop", "tune"], help="Action to send")
-    p.add_argument("--ip", default="192.168.1.100", help="Eclypse Z7 IP address")
+    p.add_argument("--ip", default="192.168.1.10", help="Eclypse Z7 IP address")
     p.add_argument("--ctrl-port", type=int, default=5002, help="Control UDP port")
     p.add_argument("--data-port", type=int, default=5001, help="Host UDP port for IQ data")
     p.add_argument("--freq", type=float, default=None, help="Center frequency in Hz (e.g. 95.9e6)")
