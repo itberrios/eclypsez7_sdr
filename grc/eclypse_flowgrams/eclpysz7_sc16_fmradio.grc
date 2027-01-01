@@ -1,6 +1,6 @@
 options:
   parameters:
-    author: iberrios
+    author: ''
     catch_exceptions: 'True'
     category: '[GRC Hier Blocks]'
     cmake_opt: ''
@@ -11,7 +11,7 @@ options:
     gen_linking: dynamic
     generate_options: qt_gui
     hier_block_src_path: '.:'
-    id: eclpysz7_fm_radio
+    id: eclpysz7_fm_radio_v3
     max_nouts: '0'
     output_language: python
     placement: (0,0)
@@ -22,7 +22,7 @@ options:
     run_options: prompt
     sizing_mode: fixed
     thread_safe_setters: ''
-    title: Not titled yet
+    title: eclpysz7_fm_radio_v3
     window_size: (1000,1000)
   states:
     bus_sink: false
@@ -33,12 +33,28 @@ options:
     state: enabled
 
 blocks:
+- name: Base_freq
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: None
+    gui_hint: 0,12,1,1
+    label: '<b>First Nyquist Zone Freq: </b>'
+    type: real
+    value: freq
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [768, 180.0]
+    rotation: 0
+    state: enabled
 - name: Current_Sample_Rate
   id: variable_qtgui_label
   parameters:
     comment: ''
     formatter: None
-    gui_hint: 0,5,1,1
+    gui_hint: 0,10,1,1
     label: '<b>Current Sample Rate: </b>'
     type: real
     value: samp_rate
@@ -46,7 +62,45 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [752, 16.0]
+    coordinate: [768, 20.0]
+    rotation: 0
+    state: enabled
+- name: Nyquist_Zone
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: None
+    gui_hint: 0,11,1,1
+    label: '<b>Nyquist Zone: </b>'
+    type: real
+    value: nyquist_zone
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [768, 100.0]
+    rotation: 0
+    state: enabled
+- name: Possible_Frequencies
+  id: variable_qtgui_label
+  parameters:
+    comment: ''
+    formatter: 'lambda d: "<div style=''font-size: 18pt;''>" + "<br>".join([f"<b>{k}:</b>
+      <b>{v}:</b>" for k, v in d.items()]) + "</div>"'
+    gui_hint: 1,8,4,4
+    label: '<div style=''font-size: 18pt;''> <b>Possible Freqs (MHz):       </b>'
+    type: raw
+    value: '{"Zone 1" : helpers.get_freqeuncy(1, freq, nyquist)/(1e6), "Zone 2" :
+      helpers.get_freqeuncy(2, freq, nyquist)/(1e6), "Zone 3" : helpers.get_freqeuncy(3,
+      freq, nyquist)/(1e6), "Zone 4" : helpers.get_freqeuncy(4, freq, nyquist)/(1e6),
+      "Zone 5" : helpers.get_freqeuncy(5, freq, nyquist)/(1e6), "Zone 6" : helpers.get_freqeuncy(6,
+      freq, nyquist)/(1e6), "Zone 7" : helpers.get_freqeuncy(7, freq, nyquist)/(1e6),
+      "Zone 8" : helpers.get_freqeuncy(8, freq, nyquist)/(1e6)}'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [976, 20.0]
     rotation: 0
     state: enabled
 - name: band_pass_filter_19kHz_taps
@@ -66,7 +120,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [248, 1772.0]
+    coordinate: [320, 1652.0]
     rotation: 0
     state: enabled
 - name: base_samp_rate
@@ -98,7 +152,67 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1208, 1988.0]
+    coordinate: [1208, 1984.0]
+    rotation: 0
+    state: enabled
+- name: ch1_post_fir_shift
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: 0,7,1,1
+    label: Ch1 Post FIR Shift
+    label0: '16'
+    label1: '32'
+    label2: '64'
+    label3: '128'
+    label4: '256'
+    labels: '[''0'',''1'',''2'',''3'',''4'',''5'',''6'',''7'',''8'',''9'',''10'',''11'',''12'']'
+    num_opts: '0'
+    option0: '16'
+    option1: '32'
+    option2: '64'
+    option3: '128'
+    option4: '256'
+    options: '[0,1,2, 3,4,5,6,7,8,9,10,11,12]'
+    orient: Qt.QVBoxLayout
+    type: raw
+    value: '4'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 148.0]
+    rotation: 0
+    state: enabled
+- name: ch2_post_fir_shift
+  id: variable_qtgui_chooser
+  parameters:
+    comment: ''
+    gui_hint: 0,8,1,1
+    label: Ch2 Post FIR Shift
+    label0: '16'
+    label1: '32'
+    label2: '64'
+    label3: '128'
+    label4: '256'
+    labels: '[''0'',''1'',''2'',''3'',''4'',''5'',''6'',''7'',''8'',''9'',''10'',''11'',''12'']'
+    num_opts: '0'
+    option0: '16'
+    option1: '32'
+    option2: '64'
+    option3: '128'
+    option4: '256'
+    options: '[0,1,2, 3,4,5,6,7,8,9,10,11,12]'
+    orient: Qt.QVBoxLayout
+    type: raw
+    value: '4'
+    widget: combo_box
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [592, 276.0]
     rotation: 0
     state: enabled
 - name: chan_width
@@ -110,37 +224,58 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [944, 28.0]
+    coordinate: [1184, 28.0]
     rotation: 0
     state: enabled
 - name: cic_decimation
   id: variable_qtgui_chooser
   parameters:
     comment: ''
-    gui_hint: 0,4,1,1
+    gui_hint: 0,6,1,1
     label: CIC Decimation Factor
     label0: '16'
     label1: '32'
     label2: '64'
     label3: '128'
     label4: '256'
-    labels: '[''16'', ''32'',''64'',''128'',''256'',''512'',''1024'']'
+    labels: '[''4'',''8'',''16'', ''32'',''64'',''128'',''256'',''512'',''1024'',''2048'']'
     num_opts: '0'
     option0: '16'
     option1: '32'
     option2: '64'
     option3: '128'
     option4: '256'
-    options: '[16, 32,64,128,256,512,1024]'
+    options: '[4,8,16, 32,64,128,256,512,1024,2048]'
     orient: Qt.QVBoxLayout
     type: raw
-    value: '256'
+    value: '16'
     widget: combo_box
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
     coordinate: [584, 16.0]
+    rotation: 0
+    state: enabled
+- name: digital_gain
+  id: variable_qtgui_range
+  parameters:
+    comment: ''
+    gui_hint: 2,1,1,5
+    label: Digital Gain
+    min_len: '200'
+    orient: QtCore.Qt.Horizontal
+    rangeType: float
+    start: '0'
+    step: '0.1'
+    stop: '11'
+    value: '1'
+    widget: counter_slider
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [1312, 164.0]
     rotation: 0
     state: enabled
 - name: fir_decimation_factor
@@ -159,40 +294,40 @@ blocks:
   id: variable
   parameters:
     comment: ''
-    value: (nyquist_zone*nyquist ) - freq_selected
+    value: helpers.get_base_freqeuncy(nyquist_zone, freq_selected, nyquist)
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [184, 236.0]
+    coordinate: [184, 240.0]
     rotation: 0
     state: enabled
 - name: freq_selected
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: 0,1,2,2
+    gui_hint: 0,1,1,5
     label: Freqeuncy
     min_len: '200'
     orient: QtCore.Qt.Horizontal
     rangeType: float
-    start: 87e6
-    step: 100e3
-    stop: 108e6
+    start: 10e6
+    step: 10e3
+    stop: 500e6
     value: 95.9e6
     widget: counter_slider
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [448, 16.0]
+    coordinate: [448, 20.0]
     rotation: 0
     state: enabled
 - name: loop_bw
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: 2,2,1,1
+    gui_hint: 17,8,1,4
     label: Loop Bandwidth
     min_len: '200'
     orient: QtCore.Qt.Horizontal
@@ -206,7 +341,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1432, 28.0]
+    coordinate: [1456, 164.0]
     rotation: 0
     state: enabled
 - name: nyquist
@@ -218,7 +353,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [184, 164.0]
+    coordinate: [184, 160.0]
     rotation: 0
     state: enabled
 - name: nyquist_zone
@@ -230,7 +365,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [296, 164.0]
+    coordinate: [296, 160.0]
     rotation: 0
     state: enabled
 - name: rds_band_pass_filter_taps
@@ -250,7 +385,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [360, 1356.0]
+    coordinate: [360, 1360.0]
     rotation: 0
     state: enabled
 - name: rrc_taps
@@ -267,7 +402,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1552, 1116.0]
+    coordinate: [1552, 1120.0]
     rotation: 0
     state: true
 - name: rrc_taps_manchester
@@ -279,7 +414,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1552, 1244.0]
+    coordinate: [1552, 1248.0]
     rotation: 0
     state: true
 - name: samp_rate
@@ -298,7 +433,7 @@ blocks:
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: 2,1,1,1
+    gui_hint: 17,0,1,4
     label: ''
     min_len: '200'
     orient: QtCore.Qt.Horizontal
@@ -312,7 +447,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1568, 28.0]
+    coordinate: [1456, 28.0]
     rotation: 0
     state: enabled
 - name: transition_width
@@ -324,15 +459,15 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1048, 28.0]
+    coordinate: [1184, 92.0]
     rotation: 0
     state: enabled
 - name: volume
   id: variable_qtgui_range
   parameters:
     comment: ''
-    gui_hint: ''
-    label: ''
+    gui_hint: 1,1,1,5
+    label: Volume
     min_len: '200'
     orient: QtCore.Qt.Horizontal
     rangeType: float
@@ -345,7 +480,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1312, 28.0]
+    coordinate: [1312, 32.0]
     rotation: 0
     state: enabled
 - name: working_samp_rate
@@ -357,7 +492,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1176, 28.0]
+    coordinate: [1168, 156.0]
     rotation: 0
     state: enabled
 - name: analog_agc2_xx_0
@@ -378,7 +513,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1800, 1292.0]
+    coordinate: [1800, 1296.0]
     rotation: 0
     state: enabled
 - name: analog_agc_xx_0
@@ -398,7 +533,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [560, 1724.0]
+    coordinate: [560, 1728.0]
     rotation: 0
     state: enabled
 - name: analog_wfm_rcv_0
@@ -415,7 +550,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [792, 412.0]
+    coordinate: [760, 484.0]
     rotation: 0
     state: enabled
 - name: audio_sink_0
@@ -432,7 +567,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [816, 804.0]
+    coordinate: [832, 948.0]
     rotation: 0
     state: enabled
 - name: blocks_char_to_float_0_0
@@ -449,7 +584,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [568, 2868.0]
+    coordinate: [560, 2660.0]
     rotation: 0
     state: enabled
 - name: blocks_multiply_const_vxx_0
@@ -467,7 +602,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [576, 804.0]
+    coordinate: [592, 948.0]
     rotation: 0
     state: enabled
 - name: blocks_multiply_xx_0
@@ -519,7 +654,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1200, 2068.0]
+    coordinate: [1200, 2064.0]
     rotation: 0
     state: enabled
 - name: digital_costas_loop_cc_0
@@ -554,7 +689,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [336, 2860.0]
+    coordinate: [328, 2652.0]
     rotation: 0
     state: enabled
 - name: digital_symbol_sync_xx_0_0
@@ -581,11 +716,11 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [320, 2092.0]
+    coordinate: [320, 2096.0]
     rotation: 0
     state: true
-- name: eclypse_z7_udp_source_0
-  id: eclypse_z7_udp_source
+- name: eclypse_z7_udp_source_sc16_0
+  id: eclypse_z7_udp_source_sc16
   parameters:
     affinity: ''
     alias: ''
@@ -593,20 +728,24 @@ blocks:
     board_ip: '"192.168.1.10"'
     channel_mode: ch2
     cic_decim: cic_decimation
+    clip_poll_sec: '1.0'
     comment: ''
     ctrl_port: '5002'
     data_port: '5001'
-    digital_gain: '1'
+    digital_gain: digital_gain
     enable_ctrl: 'True'
     freq: freq
     maxoutbuf: '0'
     minoutbuf: '0'
     payload_big_endian: 'False'
+    scale_mode: q15
+    shift_ch1: ch1_post_fir_shift
+    shift_ch2: ch2_post_fir_shift
   states:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [80, 364.0]
+    coordinate: [72, 396.0]
     rotation: 0
     state: enabled
 - name: epy_block_0
@@ -678,7 +817,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [880, 3004.0]
+    coordinate: [872, 2804.0]
     rotation: 0
     state: enabled
 - name: epy_block_1
@@ -1108,7 +1247,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [576, 3012.0]
+    coordinate: [568, 2804.0]
     rotation: 0
     state: enabled
 - name: fir_filter_xxx_0
@@ -1127,7 +1266,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [360, 1292.0]
+    coordinate: [360, 1296.0]
     rotation: 0
     state: enabled
 - name: fir_filter_xxx_0_0
@@ -1146,7 +1285,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [368, 1572.0]
+    coordinate: [328, 1588.0]
     rotation: 0
     state: enabled
 - name: fir_filter_xxx_2
@@ -1165,7 +1304,32 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1552, 1316.0]
+    coordinate: [1552, 1312.0]
+    rotation: 0
+    state: enabled
+- name: helpers
+  id: epy_module
+  parameters:
+    alias: ''
+    comment: ''
+    source_code: "# this module will be imported in the into your flowgraph\n\ndef\
+      \ get_freqeuncy(nyquist_zone, base_freqeuncy, nyquist_freq=61.44e6):\n    \"\
+      \"\" Obtains relative freqeuncy in desired Nyquist Zone\"\"\"\n    \n    freq\
+      \ = None\n    if ((nyquist_zone % 2) == 0):\n        # even Nyquist Zone is\
+      \ flipped\n        freq = (nyquist_zone*nyquist_freq) - base_freqeuncy\n   \
+      \ else:\n        # odd Nyquist Zone is not flipped\n        freq = ((nyquist_zone\
+      \ - 1)*nyquist_freq) + base_freqeuncy\n\n    return freq\n\n\ndef get_base_freqeuncy(nyquist_zone,\
+      \ freq, nyquist_freq=61.44e6):\n    \"\"\" Obtains relative freqeuncy in desired\
+      \ Nyquist Zone\"\"\"\n    \n    base_freqeuncy = None\n    if ((nyquist_zone\
+      \ % 2) == 0):\n        # even Nyquist Zone is flipped\n        base_freqeuncy\
+      \ = (nyquist_zone*nyquist_freq) - freq\n    else:\n        # odd Nyquist Zone\
+      \ is not flipped\n        base_freqeuncy = freq - ((nyquist_zone - 1)*nyquist_freq)\n\
+      \n    return base_freqeuncy\n"
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [408, 164.0]
     rotation: 0
     state: enabled
 - name: low_pass_filter_0
@@ -1174,7 +1338,8 @@ blocks:
     affinity: ''
     alias: ''
     beta: '6.76'
-    comment: ''
+    comment: "Assumes that the sample rate is \nalways greater than or equal to\n\
+      the working sample rate of 200 kHz"
     cutoff_freq: chan_width//2
     decim: int(samp_rate/working_samp_rate)
     gain: '1'
@@ -1189,7 +1354,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [480, 372.0]
+    coordinate: [480, 444.0]
     rotation: 0
     state: enabled
 - name: low_pass_filter_1
@@ -1205,7 +1370,7 @@ blocks:
     interp: '1'
     maxoutbuf: '0'
     minoutbuf: '0'
-    samp_rate: samp_rate
+    samp_rate: working_samp_rate
     type: fir_filter_ccf
     width: 1e3
     win: window.WIN_HAMMING
@@ -1213,7 +1378,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1056, 1276.0]
+    coordinate: [1056, 1280.0]
     rotation: 0
     state: enabled
 - name: qtgui_const_sink_x_0_0
@@ -1245,7 +1410,7 @@ blocks:
     color9: '"dark green"'
     comment: ''
     grid: 'True'
-    gui_hint: ''
+    gui_hint: 23,4,6,4
     label1: ''
     label10: ''
     label2: ''
@@ -1337,7 +1502,7 @@ blocks:
     color9: '"dark green"'
     comment: ''
     grid: 'True'
-    gui_hint: ''
+    gui_hint: 23,0,6,4
     label1: ''
     label10: ''
     label2: ''
@@ -1397,7 +1562,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [840, 2308.0]
+    coordinate: [840, 2304.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_x_0
@@ -1435,7 +1600,7 @@ blocks:
     fftsize: '2048'
     freqhalf: 'True'
     grid: 'True'
-    gui_hint: ''
+    gui_hint: 5,7,6,7
     label: Relative Gain
     label1: ''
     label10: ''''''
@@ -1450,7 +1615,7 @@ blocks:
     legend: 'True'
     maxoutbuf: '0'
     minoutbuf: '0'
-    name: '"Raw FM Input"'
+    name: '"Raw RF Input"'
     nconnections: '1'
     norm_window: 'True'
     showports: 'False'
@@ -1478,7 +1643,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [464, 564.0]
+    coordinate: [488, 748.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_x_0_0
@@ -1516,7 +1681,7 @@ blocks:
     fftsize: '2048'
     freqhalf: 'True'
     grid: 'True'
-    gui_hint: ''
+    gui_hint: 11,5,6,4
     label: Relative Gain
     label1: ''
     label10: ''''''
@@ -1559,88 +1724,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2032, 1516.0]
-    rotation: 0
-    state: enabled
-- name: qtgui_freq_sink_x_0_0_0
-  id: qtgui_freq_sink_x
-  parameters:
-    affinity: ''
-    alias: ''
-    alpha1: '1.0'
-    alpha10: '1.0'
-    alpha2: '1.0'
-    alpha3: '1.0'
-    alpha4: '1.0'
-    alpha5: '1.0'
-    alpha6: '1.0'
-    alpha7: '1.0'
-    alpha8: '1.0'
-    alpha9: '1.0'
-    autoscale: 'True'
-    average: '1.0'
-    axislabels: 'True'
-    bw: working_samp_rate
-    color1: '"blue"'
-    color10: '"dark blue"'
-    color2: '"red"'
-    color3: '"green"'
-    color4: '"black"'
-    color5: '"cyan"'
-    color6: '"magenta"'
-    color7: '"yellow"'
-    color8: '"dark red"'
-    color9: '"dark green"'
-    comment: ''
-    ctrlpanel: 'True'
-    fc: '0'
-    fftsize: '2048'
-    freqhalf: 'True'
-    grid: 'True'
-    gui_hint: ''
-    label: Relative Gain
-    label1: ''
-    label10: ''''''
-    label2: ''''''
-    label3: ''''''
-    label4: ''''''
-    label5: ''''''
-    label6: ''''''
-    label7: ''''''
-    label8: ''''''
-    label9: ''''''
-    legend: 'True'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    name: '"57 kHz Sub Carrier"'
-    nconnections: '1'
-    norm_window: 'True'
-    showports: 'False'
-    tr_chan: '0'
-    tr_level: '0.0'
-    tr_mode: qtgui.TRIG_MODE_AUTO
-    tr_tag: '""'
-    type: complex
-    units: dB
-    update_time: '0.10'
-    width1: '1'
-    width10: '1'
-    width2: '1'
-    width3: '1'
-    width4: '1'
-    width5: '1'
-    width6: '1'
-    width7: '1'
-    width8: '1'
-    width9: '1'
-    wintype: window.WIN_KAISER
-    ymax: '10'
-    ymin: '-140'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [920, 1660.0]
+    coordinate: [2016, 1444.0]
     rotation: 0
     state: enabled
 - name: qtgui_freq_sink_x_0_0_0_0
@@ -1678,7 +1762,7 @@ blocks:
     fftsize: '4096'
     freqhalf: 'True'
     grid: 'True'
-    gui_hint: ''
+    gui_hint: 11,1,6,4
     label: Relative Gain
     label1: ''
     label10: ''''''
@@ -1721,169 +1805,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [336, 924.0]
-    rotation: 0
-    state: enabled
-- name: qtgui_freq_sink_x_0_0_0_1
-  id: qtgui_freq_sink_x
-  parameters:
-    affinity: ''
-    alias: ''
-    alpha1: '1.0'
-    alpha10: '1.0'
-    alpha2: '1.0'
-    alpha3: '1.0'
-    alpha4: '1.0'
-    alpha5: '1.0'
-    alpha6: '1.0'
-    alpha7: '1.0'
-    alpha8: '1.0'
-    alpha9: '1.0'
-    autoscale: 'True'
-    average: '1.0'
-    axislabels: 'True'
-    bw: working_samp_rate
-    color1: '"blue"'
-    color10: '"dark blue"'
-    color2: '"red"'
-    color3: '"green"'
-    color4: '"black"'
-    color5: '"cyan"'
-    color6: '"magenta"'
-    color7: '"yellow"'
-    color8: '"dark red"'
-    color9: '"dark green"'
-    comment: ''
-    ctrlpanel: 'True'
-    fc: '0'
-    fftsize: '2048'
-    freqhalf: 'True'
-    grid: 'True'
-    gui_hint: ''
-    label: Relative Gain
-    label1: ''
-    label10: ''''''
-    label2: ''''''
-    label3: ''''''
-    label4: ''''''
-    label5: ''''''
-    label6: ''''''
-    label7: ''''''
-    label8: ''''''
-    label9: ''''''
-    legend: 'True'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    name: '"Mixed RDS"'
-    nconnections: '1'
-    norm_window: 'True'
-    showports: 'False'
-    tr_chan: '0'
-    tr_level: '0.0'
-    tr_mode: qtgui.TRIG_MODE_AUTO
-    tr_tag: '""'
-    type: complex
-    units: dB
-    update_time: '0.10'
-    width1: '1'
-    width10: '1'
-    width2: '1'
-    width3: '1'
-    width4: '1'
-    width5: '1'
-    width6: '1'
-    width7: '1'
-    width8: '1'
-    width9: '1'
-    wintype: window.WIN_KAISER
-    ymax: '10'
-    ymin: '-140'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1232, 1660.0]
-    rotation: 0
-    state: enabled
-- name: qtgui_freq_sink_x_0_1
-  id: qtgui_freq_sink_x
-  parameters:
-    affinity: ''
-    alias: ''
-    alpha1: '1.0'
-    alpha10: '1.0'
-    alpha2: '1.0'
-    alpha3: '1.0'
-    alpha4: '1.0'
-    alpha5: '1.0'
-    alpha6: '1.0'
-    alpha7: '1.0'
-    alpha8: '1.0'
-    alpha9: '1.0'
-    autoscale: 'True'
-    average: '1.0'
-    axislabels: 'True'
-    bw: working_samp_rate
-    color1: '"blue"'
-    color10: '"dark blue"'
-    color2: '"red"'
-    color3: '"green"'
-    color4: '"black"'
-    color5: '"cyan"'
-    color6: '"magenta"'
-    color7: '"yellow"'
-    color8: '"dark red"'
-    color9: '"dark green"'
-    comment: ''
-    ctrlpanel: 'True'
-    fc: '0'
-    fftsize: '2048'
-    freqhalf: 'True'
-    grid: 'True'
-    gui_hint: ''
-    label: Relative Gain
-    label1: ''
-    label10: ''''''
-    label2: ''''''
-    label3: ''''''
-    label4: ''''''
-    label5: ''''''
-    label6: ''''''
-    label7: ''''''
-    label8: ''''''
-    label9: ''''''
-    legend: 'True'
-    maxoutbuf: '0'
-    minoutbuf: '0'
-    name: '"Filtered"'
-    nconnections: '1'
-    norm_window: 'True'
-    showports: 'False'
-    tr_chan: '0'
-    tr_level: '0.0'
-    tr_mode: qtgui.TRIG_MODE_AUTO
-    tr_tag: '""'
-    type: complex
-    units: dB
-    update_time: '0.10'
-    width1: '1'
-    width10: '1'
-    width2: '1'
-    width3: '1'
-    width4: '1'
-    width5: '1'
-    width6: '1'
-    width7: '1'
-    width8: '1'
-    width9: '1'
-    wintype: window.WIN_KAISER
-    ymax: '10'
-    ymin: '-140'
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [768, 564.0]
+    coordinate: [352, 1076.0]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_0
@@ -1901,7 +1823,7 @@ blocks:
     alpha7: '1.0'
     alpha8: '1.0'
     alpha9: '1.0'
-    autoscale: 'False'
+    autoscale: 'True'
     axislabels: 'True'
     color1: blue
     color10: dark blue
@@ -1914,10 +1836,10 @@ blocks:
     color8: dark red
     color9: dark green
     comment: ''
-    ctrlpanel: 'False'
+    ctrlpanel: 'True'
     entags: 'True'
-    grid: 'False'
-    gui_hint: ''
+    grid: 'True'
+    gui_hint: 11,9,6,5
     label1: Signal 1
     label10: Signal 10
     label2: Signal 2
@@ -1939,7 +1861,7 @@ blocks:
     marker7: '-1'
     marker8: '-1'
     marker9: '-1'
-    name: '""'
+    name: '"Filtered RDS Signal"'
     nconnections: '1'
     size: '1024'
     srate: 19e3
@@ -1980,7 +1902,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2032, 1428.0]
+    coordinate: [2024, 1604.0]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_0_0
@@ -2014,7 +1936,7 @@ blocks:
     ctrlpanel: 'True'
     entags: 'True'
     grid: 'True'
-    gui_hint: 3,0,1,2
+    gui_hint: 18,7,1,7
     label1: Frequency
     label10: Signal 10
     label2: Phase
@@ -2095,7 +2017,7 @@ blocks:
     alpha7: '1.0'
     alpha8: '1.0'
     alpha9: '1.0'
-    autoscale: 'False'
+    autoscale: 'True'
     axislabels: 'True'
     color1: blue
     color10: dark blue
@@ -2108,10 +2030,10 @@ blocks:
     color8: dark red
     color9: dark green
     comment: ''
-    ctrlpanel: 'False'
+    ctrlpanel: 'True'
     entags: 'True'
-    grid: 'False'
-    gui_hint: ''
+    grid: 'True'
+    gui_hint: 23,8,6,6
     label1: Signal 1
     label10: Signal 10
     label2: Signal 2
@@ -2133,7 +2055,7 @@ blocks:
     marker7: '-1'
     marker8: '-1'
     marker9: '-1'
-    name: '""'
+    name: '"Decoded RDS Bitstream"'
     nconnections: '1'
     size: '2048'
     srate: 19e3
@@ -2174,7 +2096,104 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [872, 2852.0]
+    coordinate: [864, 2636.0]
+    rotation: 0
+    state: enabled
+- name: qtgui_time_sink_x_1
+  id: qtgui_time_sink_x
+  parameters:
+    affinity: ''
+    alias: ''
+    alpha1: '1.0'
+    alpha10: '1.0'
+    alpha2: '1.0'
+    alpha3: '1.0'
+    alpha4: '1.0'
+    alpha5: '1.0'
+    alpha6: '1.0'
+    alpha7: '1.0'
+    alpha8: '1.0'
+    alpha9: '1.0'
+    autoscale: 'True'
+    axislabels: 'True'
+    color1: blue
+    color10: dark blue
+    color2: red
+    color3: green
+    color4: black
+    color5: cyan
+    color6: magenta
+    color7: yellow
+    color8: dark red
+    color9: dark green
+    comment: ''
+    ctrlpanel: 'True'
+    entags: 'True'
+    grid: 'True'
+    gui_hint: 5,0,6,7
+    label1: Signal 1
+    label10: Signal 10
+    label2: Signal 2
+    label3: Signal 3
+    label4: Signal 4
+    label5: Signal 5
+    label6: Signal 6
+    label7: Signal 7
+    label8: Signal 8
+    label9: Signal 9
+    legend: 'True'
+    marker1: '-1'
+    marker10: '-1'
+    marker2: '-1'
+    marker3: '-1'
+    marker4: '-1'
+    marker5: '-1'
+    marker6: '-1'
+    marker7: '-1'
+    marker8: '-1'
+    marker9: '-1'
+    name: '"Raw RF Input"'
+    nconnections: '1'
+    size: '4096'
+    srate: samp_rate
+    stemplot: 'False'
+    style1: '1'
+    style10: '1'
+    style2: '1'
+    style3: '1'
+    style4: '1'
+    style5: '1'
+    style6: '1'
+    style7: '1'
+    style8: '1'
+    style9: '1'
+    tr_chan: '0'
+    tr_delay: '0'
+    tr_level: '0.0'
+    tr_mode: qtgui.TRIG_MODE_FREE
+    tr_slope: qtgui.TRIG_SLOPE_POS
+    tr_tag: '""'
+    type: complex
+    update_time: '0.10'
+    width1: '1'
+    width10: '1'
+    width2: '1'
+    width3: '1'
+    width4: '1'
+    width5: '1'
+    width6: '1'
+    width7: '1'
+    width8: '1'
+    width9: '1'
+    ylabel: Amplitude
+    ymax: '1'
+    ymin: '-1'
+    yunit: '""'
+  states:
+    bus_sink: false
+    bus_source: false
+    bus_structure: null
+    coordinate: [488, 652.0]
     rotation: 0
     state: enabled
 - name: qtgui_time_sink_x_2
@@ -2208,7 +2227,7 @@ blocks:
     ctrlpanel: 'True'
     entags: 'True'
     grid: 'True'
-    gui_hint: 3,2,1,2
+    gui_hint: 18,0,1,7
     label1: Error
     label10: Signal 10
     label2: T_inst
@@ -2291,7 +2310,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [336, 780.0]
+    coordinate: [352, 924.0]
     rotation: 0
     state: enabled
 - name: rational_resampler_xxx_1
@@ -2311,7 +2330,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1296, 1300.0]
+    coordinate: [1296, 1296.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_0
@@ -2324,7 +2343,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1056, 420.0]
+    coordinate: [1008, 492.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_0_0
@@ -2337,7 +2356,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [2032, 1324.0]
+    coordinate: [2032, 1328.0]
     rotation: 0
     state: enabled
 - name: virtual_sink_0_0_0
@@ -2350,7 +2369,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [1512, 2068.0]
+    coordinate: [1512, 2064.0]
     rotation: 0
     state: enabled
 - name: virtual_source_1
@@ -2363,7 +2382,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [56, 1300.0]
+    coordinate: [56, 1296.0]
     rotation: 0
     state: enabled
 - name: virtual_source_1_0
@@ -2376,7 +2395,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [40, 804.0]
+    coordinate: [56, 948.0]
     rotation: 0
     state: enabled
 - name: virtual_source_1_0_0
@@ -2389,7 +2408,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [64, 2148.0]
+    coordinate: [64, 2144.0]
     rotation: 0
     state: enabled
 - name: virtual_source_1_0_0_0
@@ -2402,7 +2421,7 @@ blocks:
     bus_sink: false
     bus_source: false
     bus_structure: null
-    coordinate: [56, 2868.0]
+    coordinate: [48, 2660.0]
     rotation: 0
     state: enabled
 
@@ -2418,7 +2437,6 @@ connections:
 - [blocks_char_to_float_0_0, '0', qtgui_time_sink_x_0_1, '0']
 - [blocks_multiply_const_vxx_0, '0', audio_sink_0, '0']
 - [blocks_multiply_xx_0, '0', blocks_multiply_xx_1, '1']
-- [blocks_multiply_xx_0, '0', qtgui_freq_sink_x_0_0_0, '0']
 - [blocks_multiply_xx_1, '0', low_pass_filter_1, '0']
 - [digital_constellation_decoder_cb_0, '0', virtual_sink_0_0_0, '0']
 - [digital_costas_loop_cc_0, '0', digital_constellation_decoder_cb_0, '0']
@@ -2433,14 +2451,13 @@ connections:
 - [digital_symbol_sync_xx_0_0, '1', qtgui_time_sink_x_2, '0']
 - [digital_symbol_sync_xx_0_0, '2', qtgui_time_sink_x_2, '1']
 - [digital_symbol_sync_xx_0_0, '3', qtgui_time_sink_x_2, '2']
-- [eclypse_z7_udp_source_0, '0', low_pass_filter_0, '0']
-- [eclypse_z7_udp_source_0, '0', qtgui_freq_sink_x_0, '0']
+- [eclypse_z7_udp_source_sc16_0, '0', low_pass_filter_0, '0']
+- [eclypse_z7_udp_source_sc16_0, '0', qtgui_freq_sink_x_0, '0']
+- [eclypse_z7_udp_source_sc16_0, '0', qtgui_time_sink_x_1, '0']
 - [fir_filter_xxx_0, '0', blocks_multiply_xx_1, '0']
 - [fir_filter_xxx_0_0, '0', analog_agc_xx_0, '0']
 - [fir_filter_xxx_2, '0', analog_agc2_xx_0, '0']
 - [low_pass_filter_0, '0', analog_wfm_rcv_0, '0']
-- [low_pass_filter_0, '0', qtgui_freq_sink_x_0_1, '0']
-- [low_pass_filter_1, '0', qtgui_freq_sink_x_0_0_0_1, '0']
 - [low_pass_filter_1, '0', rational_resampler_xxx_1, '0']
 - [rational_resampler_xxx_0, '0', blocks_multiply_const_vxx_0, '0']
 - [rational_resampler_xxx_1, '0', fir_filter_xxx_2, '0']

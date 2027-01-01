@@ -11,7 +11,6 @@
 
 from PyQt5 import Qt
 from gnuradio import qtgui
-from PyQt5.QtCore import QObject, pyqtSlot
 from gnuradio import analog
 from gnuradio import audio
 from gnuradio import blocks
@@ -65,38 +64,12 @@ class fm_radio_playback(gr.top_block, Qt.QWidget):
         ##################################################
         # Variables
         ##################################################
-        self.samp_rate_select = samp_rate_select = 3.2e6
         self.samp_rate = samp_rate = 200e3
 
         ##################################################
         # Blocks
         ##################################################
 
-        # Create the options list
-        self._samp_rate_select_options = [1600000.0, 3200000.0, 6400000.0, 12800000.0, 25600000.0]
-        # Create the labels list
-        self._samp_rate_select_labels = ['1.6', '3.2', '6.4', '12.8', '25.6']
-        # Create the combo box
-        # Create the radio buttons
-        self._samp_rate_select_group_box = Qt.QGroupBox("Sample Rate (MHz)" + ": ")
-        self._samp_rate_select_box = Qt.QVBoxLayout()
-        class variable_chooser_button_group(Qt.QButtonGroup):
-            def __init__(self, parent=None):
-                Qt.QButtonGroup.__init__(self, parent)
-            @pyqtSlot(int)
-            def updateButtonChecked(self, button_id):
-                self.button(button_id).setChecked(True)
-        self._samp_rate_select_button_group = variable_chooser_button_group()
-        self._samp_rate_select_group_box.setLayout(self._samp_rate_select_box)
-        for i, _label in enumerate(self._samp_rate_select_labels):
-            radio_button = Qt.QRadioButton(_label)
-            self._samp_rate_select_box.addWidget(radio_button)
-            self._samp_rate_select_button_group.addButton(radio_button, i)
-        self._samp_rate_select_callback = lambda i: Qt.QMetaObject.invokeMethod(self._samp_rate_select_button_group, "updateButtonChecked", Qt.Q_ARG("int", self._samp_rate_select_options.index(i)))
-        self._samp_rate_select_callback(self.samp_rate_select)
-        self._samp_rate_select_button_group.buttonClicked[int].connect(
-            lambda i: self.set_samp_rate_select(self._samp_rate_select_options[i]))
-        self.top_layout.addWidget(self._samp_rate_select_group_box)
         self.rational_resampler_xxx_0 = filter.rational_resampler_fff(
                 interpolation=6,
                 decimation=25,
@@ -239,7 +212,7 @@ class fm_radio_playback(gr.top_block, Qt.QWidget):
         self._qtgui_freq_sink_x_0_win = sip.wrapinstance(self.qtgui_freq_sink_x_0.qwidget(), Qt.QWidget)
         self.top_layout.addWidget(self._qtgui_freq_sink_x_0_win)
         self.blocks_multiply_const_vxx_0 = blocks.multiply_const_ff(1)
-        self.blocks_file_source_0 = blocks.file_source(gr.sizeof_gr_complex*1, '/home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/04_iq_mixer/sdr_ch2_cf32_20261230_224752.bin', True, 0, 0)
+        self.blocks_file_source_0 = blocks.file_source(gr.sizeof_gr_complex*1, '/home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/04_iq_mixer_sdr_16/sdr_ch2_cf32_20270101_130601.bin', True, 0, 0)
         self.blocks_file_source_0.set_begin_tag(pmt.PMT_NIL)
         self.audio_sink_0 = audio.sink(48000, '', True)
         self.analog_wfm_rcv_0 = analog.wfm_rcv(
@@ -267,13 +240,6 @@ class fm_radio_playback(gr.top_block, Qt.QWidget):
         self.wait()
 
         event.accept()
-
-    def get_samp_rate_select(self):
-        return self.samp_rate_select
-
-    def set_samp_rate_select(self, samp_rate_select):
-        self.samp_rate_select = samp_rate_select
-        self._samp_rate_select_callback(self.samp_rate_select)
 
     def get_samp_rate(self):
         return self.samp_rate

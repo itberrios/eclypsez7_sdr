@@ -45,36 +45,6 @@ blocks:
     coordinate: [192, 20.0]
     rotation: 0
     state: enabled
-- name: samp_rate_select
-  id: variable_qtgui_chooser
-  parameters:
-    comment: ''
-    gui_hint: ''
-    label: Sample Rate (MHz)
-    label0: '1.6'
-    label1: '3.2'
-    label2: '6.4'
-    label3: '12.8'
-    label4: '25.6'
-    labels: '[]'
-    num_opts: '5'
-    option0: 1.6e6
-    option1: 3.2e6
-    option2: 6.4e6
-    option3: 12.8e6
-    option4: 25.6e6
-    options: '[0, 1, 2]'
-    orient: Qt.QVBoxLayout
-    type: real
-    value: 3.2e6
-    widget: radio_buttons
-  states:
-    bus_sink: false
-    bus_source: false
-    bus_structure: null
-    coordinate: [1256, 52.0]
-    rotation: 0
-    state: enabled
 - name: analog_wfm_rcv_0
   id: analog_wfm_rcv
   parameters:
@@ -116,7 +86,7 @@ blocks:
     alias: ''
     begin_tag: pmt.PMT_NIL
     comment: ''
-    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/04_iq_mixer/sdr_ch2_cf32_20261230_224752.bin
+    file: /home/iberrios/Documents/learning/fpga/eclypsez7_sdr/eclypsez7_sdr/data/04_iq_mixer_sdr_16/sdr_ch2_cf32_20270101_130601.bin
     length: '0'
     maxoutbuf: '0'
     minoutbuf: '0'
