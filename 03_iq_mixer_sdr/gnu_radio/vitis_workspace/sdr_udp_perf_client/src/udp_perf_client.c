@@ -533,7 +533,7 @@ static int udp_packet_send_buf(u32_t *pkt_buf, u8_t finished,
         }
 
         if (!retries) {
-            xil_printf("[UDP WARN] Send retry limit hit (pkt %ld dropped)\r\n",
+            xil_printf("[UDP WARN] Send retry limit hit (pkt %d dropped)\r\n",
                        (long)(g_packet_id - 1));
             return 0;
         }

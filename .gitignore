@@ -160,3 +160,6 @@ __pycache__/
 *_OLD*
 *captures/
 
+# rds text files
+**/rdd_test_text
+**/rds_info.txt

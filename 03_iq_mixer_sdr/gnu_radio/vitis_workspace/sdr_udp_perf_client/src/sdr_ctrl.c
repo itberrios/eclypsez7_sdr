@@ -68,19 +68,19 @@ static void sdr_ctrl_task(void *pvParameters)
             g_sdr_ctrl.rf_freq_hz = val;
             sdr_hw_set_rf_freq_hz(val);
             xSemaphoreGive(g_sdr_ctrl.lock);
-            xil_printf("[CTRL] Tuned RF -> %lu Hz\r\n", (unsigned long)val);
+            xil_printf("[CTRL] Tuned RF -> %u Hz\r\n", (unsigned long)val);
             break;
 
         case CMD_SET_CIC_DECIM:
             if (!is_valid_cic_decim(val)) {
-                xil_printf("[CTRL] Ignored invalid CIC decimation: %lu\r\n", (unsigned long)val);
+                xil_printf("[CTRL] Ignored invalid CIC decimation: %u\r\n", (unsigned long)val);
                 break;
             }
             xSemaphoreTake(g_sdr_ctrl.lock, portMAX_DELAY);
             g_sdr_ctrl.cic_decim = val;
             sdr_hw_set_cic_decim(val);
             xSemaphoreGive(g_sdr_ctrl.lock);
-            xil_printf("[CTRL] CIC Decimation -> %lu\r\n", (unsigned long)val);
+            xil_printf("[CTRL] CIC Decimation -> %u\r\n", (unsigned long)val);
             break;
 
         case CMD_START_STREAM:

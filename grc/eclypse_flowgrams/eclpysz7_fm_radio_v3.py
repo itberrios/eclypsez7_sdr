@@ -597,6 +597,7 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
             channel_mode='ch2',
             freq=freq,
             cic_decim=cic_decimation,
+            scale_mode='fir24',
             digital_gain=1,
             auto_conjugate=True,
             payload_big_endian=False,
@@ -712,15 +713,15 @@ class eclpysz7_fm_radio_v3(gr.top_block, Qt.QWidget):
         self.connect((self.digital_costas_loop_cc_0, 0), (self.digital_constellation_decoder_cb_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 0), (self.qtgui_const_sink_x_0_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 3), (self.qtgui_time_sink_x_0_0, 2))
-        self.connect((self.digital_costas_loop_cc_0, 1), (self.qtgui_time_sink_x_0_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 2), (self.qtgui_time_sink_x_0_0, 1))
+        self.connect((self.digital_costas_loop_cc_0, 1), (self.qtgui_time_sink_x_0_0, 0))
         self.connect((self.digital_diff_decoder_bb_0_0, 0), (self.blocks_char_to_float_0_0, 0))
         self.connect((self.digital_diff_decoder_bb_0_0, 0), (self.epy_block_1, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 0), (self.digital_costas_loop_cc_0, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 0), (self.qtgui_const_sink_x_0_0_0, 0))
-        self.connect((self.digital_symbol_sync_xx_0_0, 1), (self.qtgui_time_sink_x_2, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 2), (self.qtgui_time_sink_x_2, 1))
         self.connect((self.digital_symbol_sync_xx_0_0, 3), (self.qtgui_time_sink_x_2, 2))
+        self.connect((self.digital_symbol_sync_xx_0_0, 1), (self.qtgui_time_sink_x_2, 0))
         self.connect((self.eclypse_z7_udp_source_0, 0), (self.low_pass_filter_0, 0))
         self.connect((self.eclypse_z7_udp_source_0, 0), (self.qtgui_freq_sink_x_0, 0))
         self.connect((self.fir_filter_xxx_0, 0), (self.blocks_multiply_xx_1, 0))

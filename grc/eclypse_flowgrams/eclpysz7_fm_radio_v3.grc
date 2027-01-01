@@ -656,6 +656,7 @@ blocks:
     maxoutbuf: '0'
     minoutbuf: '0'
     payload_big_endian: 'False'
+    scale_mode: fir24
   states:
     bus_sink: false
     bus_source: false
