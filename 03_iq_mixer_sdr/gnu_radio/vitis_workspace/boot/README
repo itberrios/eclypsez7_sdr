@@ -1,0 +1,4 @@
+Boot files for running Vitis App in standalone mode
+To use, copy the "BOOT.bin" file onto an SD Card and load onto the EclpyseZ7 and set jumper to "SD"
+
+(created with: bootgen -arch zynq -image boot.bif -o BOOT.BIN -w on)

@@ -1,0 +1,6 @@
+the_ROM_image:
+{
+    [bootloader] ./eclypse_z7_udp_platform/export/eclypse_z7_udp_platform/sw/boot/fsbl.elf
+    ./eclypse_z7_udp_platform/export/eclypse_z7_udp_platform/hw/sdt/design_1_wrapper.bit
+    ./sdr_udp_perf_client/build/sdr_udp_perf_client.elf
+}
