@@ -1,13 +1,19 @@
 # EclypseZ7 SDR Projects
-Projects for the Eclypse Z7 SDR Module
+Projects for the Eclypse Z7 SDR Module. 
 
+The projects in this repo show to setup the Zmod SDR Module with the Eclypse Z7 and build a full Software Defined Receiver pipeline inside of the Zynq7. Prjects 3 and 4 implement a Digital IQ Mixer while projects 5,6, and 7 implement a Polyphase Channelizer.
+
+Each project has a Tutorial on Medium that can be followed for extra guidance.
 
 #### Overview of Each Project
-00. [First Eclpyse Project](https://github.com/itberrios/eclypsez7_sdr/tree/main/00_first_project)
+00. [First Eclypse Project](https://github.com/itberrios/eclypsez7_sdr/tree/main/00_first_project)
 01. [Zmod SDR Setup](https://github.com/itberrios/eclypsez7_sdr/tree/main/01_zmod_sdr)
 02. [Zmod SDR Data Stream](https://github.com/itberrios/eclypsez7_sdr/tree/main/02_raw_sdr_stream)
 03. [Transform Eclypse into a Real Software Defined Radio receiver](https://github.com/itberrios/eclypsez7_sdr/tree/main/03_iq_mixer_sdr)
 04. [Use the Eclpyse as an advanced SDR with redcued 16 bit I/Q for faster Data Rates and Wider Bandwidth](https://github.com/itberrios/eclypsez7_sdr/tree/main/04_iq_mixer_sdr_16)
+05. FM Radio on the Eclpyse
+06. Polyphase Channelizer for Multiple simulatenaous FM Radio demodulation
+07. Polyphase Channelizer woith
 
 
 ## GNU Radio Usage
