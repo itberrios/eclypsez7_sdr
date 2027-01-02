@@ -248,7 +248,7 @@ blocks:
     options: '[4,8,16, 32,64,128,256,512,1024,2048]'
     orient: Qt.QVBoxLayout
     type: raw
-    value: '16'
+    value: '512'
     widget: combo_box
   states:
     bus_sink: false
@@ -1762,7 +1762,7 @@ blocks:
     fftsize: '4096'
     freqhalf: 'True'
     grid: 'True'
-    gui_hint: 11,1,6,4
+    gui_hint: 11,0,6,4
     label: Relative Gain
     label1: ''
     label10: ''''''

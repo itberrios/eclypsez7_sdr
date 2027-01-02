@@ -13,8 +13,8 @@ The projects use Scatter-Gather DMA to stream data over UDP. Real testing has sh
 01. [Zmod SDR Setup](https://github.com/itberrios/eclypsez7_sdr/tree/main/01_zmod_sdr)
 02. [Zmod SDR Data Stream](https://github.com/itberrios/eclypsez7_sdr/tree/main/02_raw_sdr_stream)
 03. [Transform the Eclypse into a Real Software Defined Radio receiver](https://github.com/itberrios/eclypsez7_sdr/tree/main/03_iq_mixer_sdr)
-04. [Use the Eclpyse as an advanced SDR with 16 bit I/Q for faster Data Rates and Wider Bandwidth](https://github.com/itberrios/eclypsez7_sdr/tree/main/04_iq_mixer_sdr_16)
-05. FM Radio on the Eclpyse
+04. [Use the Eclypse as an advanced SDR with 16 bit I/Q for faster Data Rates and Wider Bandwidth](https://github.com/itberrios/eclypsez7_sdr/tree/main/04_iq_mixer_sdr_16)
+05. FM Radio on the Eclypse
 06. Polyphase Channelizer for Multiple simulatenaous FM Radio demodulation
 07. Polyphase Channelizer for Spectrum Monitoring
 
@@ -25,7 +25,7 @@ This repo has both BOOT files and GNU Radio blocks that enable usage of the Ecly
 **The Eclypse IP Address is set to 192.168.1.10**
 
 ### How to setup for GNU Radio
-- Copy the "BOOT.bin" file onto an SD Card and load onto the EclpyseZ7 and set jumper to "SD"
+- Copy the "BOOT.bin" file onto an SD Card and load onto the EclypseZ7 and set jumper to "SD"
 - On your computer set your IP address to 192.168.1.## (the last number can be anything from 0-255 except for 10) and the netmask to 255.255.255.0
 - Place "<block_name>.py" and "<block_name>.block.yml" in ~/.grc_gnuradio
 - Ensure ~/.grc_gnuradio is on PYTHONPATH: export PYTHONPATH="$HOME/.grc_gnuradio:$PYTHONPATH"
@@ -40,7 +40,7 @@ This repo has both BOOT files and GNU Radio blocks that enable usage of the Ecly
 
 #### Alternate GNU Radio Setup (16 bit streaming)
 This 16 bit I/Q streaming supports twice the datarate and can stream over 12 MHz of spectrum across both channels 1 and 2
-- Altenate GNU Radio Block (16 bit I/Q stream) --> [Eclpyse Z7 UDP 16 bit](https://github.com/itberrios/eclypsez7_sdr/tree/main/gnuradio_blocks/eclypse_z7_udp_sc16)
+- Altenate GNU Radio Block (16 bit I/Q stream) --> [Eclypse Z7 UDP 16 bit](https://github.com/itberrios/eclypsez7_sdr/tree/main/gnuradio_blocks/eclypse_z7_udp_sc16)
 - [BOOT file](https://github.com/itberrios/eclypsez7_sdr/blob/main/04_iq_mixer_sdr_16/gnu_radio/vitis_workspace/boot/BOOT.BIN)
 - [Example Flowgraph](https://github.com/itberrios/eclypsez7_sdr/blob/main/grc/eclypse_flowgrams/eclypse_sc16_fm_radio/eclpysz7_fm_radio_sc16.py)
 
@@ -62,6 +62,6 @@ Most of the Projects have tutorial posts to help understand how they are built a
 ##### 02_raw_sdr_stream: *The Step-by-Step guide to the Eclypse Z7 SDR*
 - [Part 1 - How to setup the Eclypse Z7 to use Scatter-Gather DMA for SDR Data Streaming over Ethernet](https://medium.com/@itberrios6/the-step-by-step-guide-to-the-eclypse-z7-sdr-part-1-152ce1347e3b)
 - [Part 2 - How to make a Free RTOS UDP Client using Vitis](https://medium.com/@itberrios6/the-step-by-step-guide-to-the-eclypse-z7-sdr-part-2-3197b16d13d3)
-- [Part 3 - An introduction to Cyclic Scatter-Gather DMA for a FreeRTOS UDP Client on the Eclypse Z7](https://medium.com/@itberrios6/the-step-by-step-guide-to-the-eclypse-z7-sdr-part-3-bd6a1eba14f6)
+- [Part 3 - An introduction to Scatter-Gather DMA for a FreeRTOS UDP Client on the Eclypse Z7](https://medium.com/@itberrios6/the-step-by-step-guide-to-the-eclypse-z7-sdr-part-3-bd6a1eba14f6)
 
 

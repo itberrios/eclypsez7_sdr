@@ -74,7 +74,7 @@ class eclpysz7_fm_radio_sc16(gr.top_block, Qt.QWidget):
         self.freq_selected = freq_selected = 95.9e6
         self.nyquist_zone = nyquist_zone = int(freq_selected // nyquist) + 1
         self.fir_decimation_factor = fir_decimation_factor = 5/6
-        self.cic_decimation = cic_decimation = 16
+        self.cic_decimation = cic_decimation = 512
         self.working_samp_rate = working_samp_rate = 200e3
         self.samp_rate = samp_rate = (base_samp_rate/cic_decimation)*fir_decimation_factor
         self.rrc_taps = rrc_taps = firdes.root_raised_cosine(1.0, 19000,19000/8, 1.0, 151)
@@ -838,8 +838,8 @@ class eclpysz7_fm_radio_sc16(gr.top_block, Qt.QWidget):
         self.connect((self.analog_agc2_xx_0, 0), (self.qtgui_freq_sink_x_0_0, 0))
         self.connect((self.analog_agc2_xx_0, 0), (self.qtgui_time_sink_x_0, 0))
         self.connect((self.analog_agc_xx_0, 0), (self.blocks_multiply_xx_0, 0))
-        self.connect((self.analog_agc_xx_0, 0), (self.blocks_multiply_xx_0, 2))
         self.connect((self.analog_agc_xx_0, 0), (self.blocks_multiply_xx_0, 1))
+        self.connect((self.analog_agc_xx_0, 0), (self.blocks_multiply_xx_0, 2))
         self.connect((self.analog_wfm_rcv_0, 0), (self.fir_filter_xxx_0, 0))
         self.connect((self.analog_wfm_rcv_0, 0), (self.fir_filter_xxx_0_0, 0))
         self.connect((self.analog_wfm_rcv_0, 0), (self.qtgui_freq_sink_x_0_0_0_0, 0))
@@ -852,16 +852,16 @@ class eclpysz7_fm_radio_sc16(gr.top_block, Qt.QWidget):
         self.connect((self.digital_constellation_decoder_cb_0, 0), (self.digital_diff_decoder_bb_0_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 0), (self.digital_constellation_decoder_cb_0, 0))
         self.connect((self.digital_costas_loop_cc_0, 0), (self.qtgui_const_sink_x_0_0, 0))
-        self.connect((self.digital_costas_loop_cc_0, 3), (self.qtgui_time_sink_x_0_0, 2))
         self.connect((self.digital_costas_loop_cc_0, 2), (self.qtgui_time_sink_x_0_0, 1))
         self.connect((self.digital_costas_loop_cc_0, 1), (self.qtgui_time_sink_x_0_0, 0))
+        self.connect((self.digital_costas_loop_cc_0, 3), (self.qtgui_time_sink_x_0_0, 2))
         self.connect((self.digital_diff_decoder_bb_0_0, 0), (self.blocks_char_to_float_0_0, 0))
         self.connect((self.digital_diff_decoder_bb_0_0, 0), (self.epy_block_1, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 0), (self.digital_costas_loop_cc_0, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 0), (self.qtgui_const_sink_x_0_0_0, 0))
-        self.connect((self.digital_symbol_sync_xx_0_0, 2), (self.qtgui_time_sink_x_2, 1))
-        self.connect((self.digital_symbol_sync_xx_0_0, 1), (self.qtgui_time_sink_x_2, 0))
         self.connect((self.digital_symbol_sync_xx_0_0, 3), (self.qtgui_time_sink_x_2, 2))
+        self.connect((self.digital_symbol_sync_xx_0_0, 1), (self.qtgui_time_sink_x_2, 0))
+        self.connect((self.digital_symbol_sync_xx_0_0, 2), (self.qtgui_time_sink_x_2, 1))
         self.connect((self.eclypse_z7_udp_source_sc16_0, 0), (self.low_pass_filter_0, 0))
         self.connect((self.eclypse_z7_udp_source_sc16_0, 0), (self.qtgui_freq_sink_x_0, 0))
         self.connect((self.eclypse_z7_udp_source_sc16_0, 0), (self.qtgui_time_sink_x_1, 0))
